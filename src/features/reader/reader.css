@@ -220,22 +220,32 @@
 }
 
 /*
- * Brede skjermer uten marginnotater: bildene står i høyremargen ved siden av avsnittet de viser,
- * som marginalia i en bok. Teksten og margen står samlet midt på siden. Fargeplansjene står
- * fortsatt stort i teksten. Når notatene er slått på, tar de margen, og bildene står i teksten.
+ * Brede skjermer uten marginnotater: teksten fyller hele bredden, og der det står et bilde,
+ * bryter linjene rundt det, som i en illustrert bok. For at de lange linjene ikke skal bli for
+ * lange, er skriften litt større: omtrent 85 tegn over hele bredden og 55 ved siden av et bilde.
+ * Fargeplansjene står fortsatt stort midt i teksten. Med notatene på tar de margen, og bildene
+ * står i teksten som på mindre skjermer.
  */
 @media (min-width: 1200px) {
+  .reader.nonotes {
+    --wrap-fs: calc(var(--fs) * 1.16);
+    --wrap-measure: calc(var(--wrap-fs) * 42);
+    --wrap-side: 280px;
+  }
+
   .reader.nonotes .sec {
-    grid-template-columns:
-      minmax(0, 1fr) minmax(0, var(--measure)) calc(var(--side) + var(--side-gap))
-      minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--wrap-measure)) minmax(0, 1fr);
+  }
+
+  .reader.nonotes .txt {
+    font-size: var(--wrap-fs);
+    max-width: var(--wrap-measure);
   }
 
   .reader.nonotes .head,
   .reader.nonotes .next-stave,
   .reader.nonotes .the-end {
-    max-width: calc(var(--measure) + var(--side) + var(--side-gap));
-    padding-right: calc(var(--side) + var(--side-gap));
+    max-width: var(--wrap-measure);
   }
 
   .reader.nonotes .figs {
@@ -243,12 +253,13 @@
   }
 
   .reader.nonotes .figs .fig.plate {
+    clear: both;
     margin: 2em auto 2.2em;
-    max-width: min(100%, 440px);
+    max-width: min(100%, 460px);
   }
 
   .reader.nonotes .figs .fig.plate.wide {
-    max-width: min(100%, 640px);
+    max-width: min(100%, 680px);
   }
 
   .reader.nonotes .figs .fig.plate figcaption {
@@ -258,15 +269,20 @@
   .reader.nonotes .fig.side {
     float: right;
     clear: right;
-    width: var(--side);
+    width: var(--wrap-side);
     max-width: none;
-    margin: 6px calc(-1 * (var(--side) + var(--side-gap))) 28px 0;
+    margin: 0.35em 0 1.2em 36px;
     text-align: left;
+  }
+
+  .reader.nonotes .fig.side.wide {
+    width: calc(var(--wrap-side) + 60px);
   }
 
   .reader.nonotes .fig.side figcaption {
     margin-top: 8px;
     font-size: 13px;
+    line-height: 1.4;
   }
 }
 
