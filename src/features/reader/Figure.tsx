@@ -3,6 +3,11 @@ import type { Illustration } from '../../content';
 
 const dir = `${import.meta.env.BASE_URL}illustrations/`;
 
+const CREDIT = {
+  leech: 'John Leech, 1843',
+  rackham: 'Arthur Rackham, 1915',
+} as const;
+
 /** Lat lasting også i dialogen: bildet hentes først når det vises. */
 function Picture({ ill }: { ill: Illustration }) {
   const base = ill.file.replace(/\.jpg$/, '');
@@ -38,7 +43,7 @@ export function Figure({ illustration: ill }: { illustration: Illustration }) {
       </button>
       <figcaption>
         {ill.title}
-        <span> · John Leech, 1843</span>
+        <span> · {CREDIT[ill.artist ?? 'leech']}</span>
       </figcaption>
       {/* Tastaturet lukker med Esc (innebygd i <dialog>) eller Close-knappen; klikket er bare for mus. */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}

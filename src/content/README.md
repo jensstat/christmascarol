@@ -56,6 +56,13 @@ John Leechs illustrasjoner fra førsteutgaven (1843) ligger i `public/illustrati
 Project Gutenbergs utgave (ebook 46) og er fri for opphavsrett. Plasser dem der Gutenberg-utgaven har dem.
 Alt-teksten skal beskrive hva bildet viser, ikke bare gjenta tittelen.
 
+Arthur Rackhams illustrasjoner fra 1915-utgaven (`rackham-*.jpg`, `"artist": "rackham"`) er hentet fra
+Project Gutenberg (ebook 24022). Rackham døde i 1939, så de er fri for opphavsrett også i Norge.
+Tittelen er Rackhams egen bildetekst der han har en; ellers linjen i teksten bildet hører til.
+Hvert bilde står foran avsnittet det viser.
+
+Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
+
 ## Lydbok
 
 Hver stave kan ha en innlest lydbok i `audio/stave-N.json`. Uten den leser nettleseren høyt med syntetisk tale.

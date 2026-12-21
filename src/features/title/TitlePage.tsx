@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Link } from 'react-router';
 import front from '../../content/front.json';
 import { isAvailable, toc } from '../../content';
@@ -56,7 +56,12 @@ export function TitlePage() {
             <div key={c.label}>
               <dt>{c.label}</dt>
               <dd>
-                <a href={c.href}>{c.text}</a>
+                {c.links.map((l, i) => (
+                  <Fragment key={l.href + l.text}>
+                    {i > 0 && ' and '}
+                    <a href={l.href}>{l.text}</a>
+                  </Fragment>
+                ))}
               </dd>
             </div>
           ))}

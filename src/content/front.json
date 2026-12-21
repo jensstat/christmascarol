@@ -7,19 +7,35 @@
   "credits": [
     {
       "label": "Text",
-      "text": "Project Gutenberg, ebook 46",
-      "href": "https://www.gutenberg.org/ebooks/46"
+      "links": [
+        {
+          "text": "Project Gutenberg, ebook 46",
+          "href": "https://www.gutenberg.org/ebooks/46"
+        }
+      ]
     },
     {
       "label": "Illustrations",
-      "text": "John Leech, from the first edition of 1843",
-      "href": "https://www.gutenberg.org/ebooks/46"
+      "links": [
+        {
+          "text": "John Leech, 1843",
+          "href": "https://www.gutenberg.org/ebooks/46"
+        },
+        {
+          "text": "Arthur Rackham, 1915",
+          "href": "https://www.gutenberg.org/ebooks/24022"
+        }
+      ]
     },
     {
       "label": "Audiobook",
-      "text": "Read by Peter John Keeble for LibriVox",
-      "href": "https://archive.org/details/achristmascarol_2306_librivox"
+      "links": [
+        {
+          "text": "Read by Peter John Keeble for LibriVox",
+          "href": "https://archive.org/details/achristmascarol_2306_librivox"
+        }
+      ]
     }
   ],
-  "creditsNote": "All three are in the public domain."
+  "creditsNote": "All of them are in the public domain."
 }
