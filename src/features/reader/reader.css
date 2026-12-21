@@ -181,6 +181,37 @@
   text-align: center;
 }
 
+/* Samme øyeblikk tegnet av flere: side om side. */
+.fig-row {
+  display: grid;
+  gap: 28px 24px;
+  align-items: start;
+  margin: 2em 0 2.2em;
+}
+
+.fig-row.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fig-row.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fig-row .fig {
+  margin: 0;
+  max-width: none;
+}
+
+.fig-row figcaption {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .fig-row.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Liggende bilder får mer av kolonnebredden. */
 .fig.wide {
   max-width: min(100%, 640px);
@@ -195,6 +226,14 @@
 
 :root[data-theme='dark'] .fig-open img {
   filter: brightness(0.88);
+}
+
+.fig-scan {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: inherit;
+  text-underline-offset: 3px;
 }
 
 .fig figcaption {

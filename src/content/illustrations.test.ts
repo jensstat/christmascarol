@@ -24,4 +24,13 @@ describe('illustrasjonene', () => {
       expect(ill.alt.length, ill.file).toBeGreaterThan(ill.title.length + 20);
     }
   });
+
+  it('fra Victorian Web krediterer skanneren og lenker til siden sin', () => {
+    const vw = ['eytinge', 'abbey', 'barnard', 'furniss'];
+    for (const ill of staves.flatMap((st) => st.sections.flatMap((s) => s.illustrations ?? []))) {
+      if (!vw.includes(ill.artist ?? 'leech')) continue;
+      expect(ill.scan?.by, ill.file).toBeTruthy();
+      expect(ill.scan?.url, ill.file).toMatch(/^https:\/\/victorianweb\.org\//);
+    }
+  });
 });

@@ -24,7 +24,8 @@
         "It gave him no reply. The hand was pointed straight before them.",
         "“Lead on!” said Scrooge. “Lead on! The night is waning fast, and it is precious time to me, I know. Lead on, Spirit!”",
         "The Phantom moved away as it had come towards him. Scrooge followed in the shadow of its dress, which bore him up, he thought, and carried him along."
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "on-change",
@@ -49,6 +50,34 @@
         "Another laugh.",
         "“Well, I am the most disinterested among you, after all,” said the first speaker, “for I never wear {black-gloves|black gloves}, and I never eat lunch. But I’ll offer to go, if anybody else will. When I come to think of it, I’m not at all sure that I wasn’t his most particular friend; for we used to stop and speak whenever we met. Bye, bye!”",
         "Speakers and listeners strolled away, and mixed with other groups. Scrooge knew the men, and looked towards the Spirit for an explanation."
+      ],
+      "illustrations": [
+        {
+          "at": 2,
+          "file": "eytinge-on-change.jpg",
+          "title": "On ’Change",
+          "alt": "A wood engraving. Outside the columns of the Exchange, a very fat merchant with a monstrous chin and his hands in his pockets yawns, while two other men in top hats beside him look at a snuff-box.",
+          "width": 482,
+          "height": 627,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/44.html"
+          }
+        },
+        {
+          "at": 9,
+          "file": "barnard-a-general-laugh.jpg",
+          "title": "This pleasantry was received with a general laugh",
+          "alt": "A wood engraving. A crowd of businessmen in top hats and greatcoats stand about on the floor of the Exchange. In the middle a very fat, red-faced man with his thumbs in his waistcoat grins, and the men around him laugh.",
+          "width": 1000,
+          "height": 769,
+          "artist": "barnard",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/barnard/xmas/5.html"
+          }
+        }
       ]
     },
     {
@@ -112,6 +141,21 @@
         "“That’s your account,” said Joe, “and I wouldn’t give another sixpence, if I was to be boiled for not doing it. Who’s next?”",
         "Mrs. Dilber was next. Sheets and towels, a little wearing apparel, two old-fashioned silver teaspoons, a pair of {sugar-tongs|sugar-tongs}, and a few boots. Her account was stated on the wall in the same manner.",
         "“I always give too much to ladies. It’s a weakness of mine, and that’s the way I ruin myself,” said old Joe. “That’s your account. If you asked me for another penny, and made it an open question, I’d repent of being so liberal and knock off half-a-crown.”"
+      ],
+      "illustrations": [
+        {
+          "at": 15,
+          "file": "eytinge-old-joes.jpg",
+          "title": "Old Joe’s",
+          "alt": "A wood engraving. In Old Joe’s dim shop, by a single candle, the old man with a pipe in his mouth peers at a sheet he holds up, while the charwoman and the laundress sit close together with a bundle and the undertaker’s man stands behind them.",
+          "width": 482,
+          "height": 624,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/45.html"
+          }
+        }
       ]
     },
     {
@@ -149,6 +193,19 @@
           "width": 449,
           "height": 600,
           "artist": "rackham"
+        },
+        {
+          "at": 2,
+          "file": "barnard-bed-curtains.jpg",
+          "title": "“What do you call this?” said Joe. “Bed-curtains?”",
+          "alt": "A wood engraving. In Old Joe’s dark shop, the old man kneels on a heap of rags and holds up a bed-curtain. The charwoman sits beside him, chin in hand, the laundress stands grinning behind, and the undertaker’s man sits on a table to one side.",
+          "width": 1000,
+          "height": 779,
+          "artist": "barnard",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/barnard/xmas/6.html"
+          }
         }
       ]
     },
@@ -171,6 +228,21 @@
         "“I understand you,” Scrooge returned, “and I would do it, if I could. But I have not the power, Spirit. I have not the power.”",
         "Again it seemed to look upon him.",
         "“If there is any person in the town, who feels emotion caused by this man’s death,” said Scrooge quite agonised, “show that person to me, Spirit, I beseech you!”"
+      ],
+      "illustrations": [
+        {
+          "at": 5,
+          "file": "eytinge-deaths-dominion.jpg",
+          "title": "Death’s Dominion",
+          "alt": "A wood engraving. The black, hooded Phantom stands beside Scrooge, who clasps his hands in fear, in a bare room. Across the room a body lies covered with a sheet on a four-poster bed with no curtains.",
+          "width": 738,
+          "height": 569,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/43.html"
+          }
+        }
       ]
     },
     {
@@ -197,7 +269,8 @@
         "“I don’t know. But before that time we shall be ready with the money; and even though we were not, it would be a bad fortune indeed to find so merciless a {creditor|creditor} in his successor. We may sleep to-night with light hearts, Caroline!”",
         "Yes. Soften it as they would, their hearts were lighter. The children’s faces, hushed and clustered round to hear what they so little understood, were brighter; and it was a happier house for this man’s death! The only emotion that the Ghost could show him, caused by the event, was one of pleasure.",
         "“Let me see some tenderness connected with a death,” said Scrooge; “or that dark chamber, Spirit, which we left just now, will be for ever present to me.”"
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "the-quiet-house",
@@ -222,7 +295,8 @@
         "“And so have I,” cried Peter. “Often.”",
         "“And so have I,” exclaimed another. So had all.",
         "“But he was very light to carry,” she resumed, intent upon her work, “and his father loved him so, that it was no trouble: no trouble. And there is your father at the door!”"
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "bobs-return",
@@ -255,6 +329,21 @@
         "“No, never, father!” they all cried again.",
         "“I am very happy,” said little Bob, “I am very happy!”",
         "Mrs. Cratchit kissed him, his daughters kissed him, the two young Cratchits kissed him, and Peter and himself shook hands. Spirit of Tiny Tim, thy childish essence was from God!"
+      ],
+      "illustrations": [
+        {
+          "at": 5,
+          "file": "eytinge-poor-tiny-tim.jpg",
+          "title": "“Poor Tiny Tim!”",
+          "alt": "A wood engraving. In a small upstairs room hung with Christmas greenery, Bob Cratchit kneels by the bed where Tiny Tim lies still, his face buried in his hands. An empty chair stands by the bed.",
+          "width": 482,
+          "height": 649,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/46.html"
+          }
+        }
       ]
     },
     {
@@ -277,12 +366,38 @@
           "artist": "rackham"
         },
         {
-          "at": 15,
+          "at": 14,
+          "file": "furniss-the-last-of-the-spirits.jpg",
+          "title": "The Last of the Spirits",
+          "alt": "A pen drawing. In a churchyard, the tall black Phantom points down at a gravestone with the name Ebenezer Scrooge carved on it. Scrooge kneels in his nightshirt beside it and covers his head with his hands.",
+          "width": 660,
+          "height": 1000,
+          "artist": "furniss",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/furniss/63.html"
+          }
+        },
+        {
+          "at": 14,
           "file": "the-last-of-the-spirits.jpg",
           "title": "The Last of the Spirits",
           "width": 498,
           "height": 708,
           "alt": "In an overgrown churchyard walled in by houses, a tall figure in a black hooded robe points down at a gravestone. Scrooge kneels beside the grave in his nightgown, his hands over his face. The stone reads Ebenezer Scrooge."
+        },
+        {
+          "at": 19,
+          "file": "eytinge-in-the-churchyard.jpg",
+          "title": "In the Churchyard",
+          "alt": "A wood engraving. In a dark, weedy churchyard the tall, shrouded Phantom stands pointing down with one finger. Scrooge kneels at its feet in his nightclothes, clutching its robe and pleading.",
+          "width": 752,
+          "height": 988,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/47.html"
+          }
         }
       ],
       "paragraphs": [

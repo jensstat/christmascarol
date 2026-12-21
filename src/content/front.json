@@ -22,8 +22,24 @@
           "href": "https://www.gutenberg.org/ebooks/46"
         },
         {
+          "text": "Sol Eytinge Jr., 1868",
+          "href": "https://victorianweb.org/art/illustration/eytinge/cc.html"
+        },
+        {
+          "text": "E. A. Abbey, 1876",
+          "href": "https://victorianweb.org/art/illustration/abbey/index.html"
+        },
+        {
+          "text": "Fred Barnard, 1878",
+          "href": "https://victorianweb.org/art/illustration/barnard/xmas/index.html"
+        },
+        {
           "text": "George Alfred Williams, 1905",
           "href": "https://www.gutenberg.org/ebooks/19337"
+        },
+        {
+          "text": "Harry Furniss, 1910",
+          "href": "https://victorianweb.org/art/illustration/furniss/xmas.html"
         },
         {
           "text": "Arthur Rackham, 1915",
@@ -41,5 +57,5 @@
       ]
     }
   ],
-  "creditsNote": "All of them are in the public domain."
+  "creditsNote": "All of them are in the public domain. The scans of Eytinge, Abbey, Barnard and Furniss are from the Victorian Web, mostly by Philip V. Allingham; each picture links to its page there."
 }

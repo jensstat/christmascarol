@@ -5,7 +5,11 @@ const dir = `${import.meta.env.BASE_URL}illustrations/`;
 
 const CREDIT = {
   leech: 'John Leech, 1843',
+  eytinge: 'Sol Eytinge Jr., 1868',
+  abbey: 'E. A. Abbey, 1876',
+  barnard: 'Fred Barnard, 1878',
   williams: 'George Alfred Williams, 1905',
+  furniss: 'Harry Furniss, 1910',
   rackham: 'Arthur Rackham, 1915',
 } as const;
 
@@ -45,6 +49,12 @@ export function Figure({ illustration: ill }: { illustration: Illustration }) {
       <figcaption>
         {ill.title}
         <span> · {CREDIT[ill.artist ?? 'leech']}</span>
+        {ill.scan && (
+          <a className="fig-scan" href={ill.scan.url}>
+            Scan: {ill.scan.by}
+            {ill.scan.by !== 'The Victorian Web' && ', The Victorian Web'}
+          </a>
+        )}
       </figcaption>
       {/* Tastaturet lukker med Esc (innebygd i <dialog>) eller Close-knappen; klikket er bare for mus. */}
       {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
@@ -65,5 +75,22 @@ export function Figure({ illustration: ill }: { illustration: Illustration }) {
         </form>
       </dialog>
     </figure>
+  );
+}
+
+/**
+ * Bildene som står foran ett avsnitt. Flere tegnere har ofte tegnet samme øyeblikk;
+ * da står bildene side om side i én rad i stedet for etter hverandre i teksten.
+ */
+export function Figures({ illustrations, at }: { illustrations?: Illustration[]; at: number }) {
+  const here = illustrations?.filter((ill) => ill.at === at) ?? [];
+  if (here.length === 0) return null;
+  if (here.length === 1) return <Figure illustration={here[0]!} />;
+  return (
+    <div className={`fig-row cols-${here.length === 3 ? 3 : 2}`}>
+      {here.map((ill) => (
+        <Figure key={ill.file} illustration={ill} />
+      ))}
+    </div>
   );
 }

@@ -15,6 +15,21 @@
         "Gentlemen of the free-and-easy sort, who plume themselves on being acquainted with a move or two, and being usually equal to the time-of-day, express the wide range of their capacity for adventure by observing that they are good for anything from {pitch-and-toss|pitch-and-toss} to manslaughter; between which opposite extremes, no doubt, there lies a tolerably wide and comprehensive range of subjects. Without venturing for Scrooge quite as hardily as this, I don’t mind calling on you to believe that he was ready for a good broad field of strange appearances, and that nothing between a baby and rhinoceros would have astonished him very much.",
         "Now, being prepared for almost anything, he was not by any means prepared for nothing; and, consequently, when the Bell struck One, and no shape appeared, he was taken with a violent fit of trembling. Five minutes, ten minutes, a quarter of an hour went by, yet nothing came. All this time, he lay upon his bed, the very core and centre of a blaze of ruddy light, which streamed upon it when the clock proclaimed the hour; and which, being only light, was more alarming than a dozen ghosts, as he was powerless to make out what it meant, or would be at; and was sometimes apprehensive that he might be at that very moment an interesting case of {spontaneous-combustion|spontaneous combustion}, without having the consolation of knowing it. At last, however, he began to think — as you or I would have thought at first; for it is always the person not in the predicament who knows what ought to have been done in it, and would unquestionably have done it too — at last, I say, he began to think that the source and secret of this ghostly light might be in the adjoining room, from whence, on further tracing it, it seemed to shine. This idea taking full possession of his mind, he got up softly and shuffled in his slippers to the door.",
         "The moment Scrooge’s hand was on the lock, a strange voice called him by his name, and bade him enter. He obeyed."
+      ],
+      "illustrations": [
+        {
+          "at": 0,
+          "file": "eytinge-tiny-tims-ride.jpg",
+          "title": "Tiny Tim’s Ride",
+          "alt": "A wood engraving. Bob Cratchit, in a tall hat, walks along a snowy street past a tall iron railing, carrying Tiny Tim on his shoulder with the little crutch sticking up behind.",
+          "width": 758,
+          "height": 407,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/36.html"
+          }
+        }
       ]
     },
     {
@@ -26,6 +41,32 @@
         "Look at the scabbard with no sword in it. This Spirit comes in peace."
       ],
       "illustrations": [
+        {
+          "at": 0,
+          "file": "eytinge-the-spirit-of-christmas-present.jpg",
+          "title": "The Spirit of Christmas Present",
+          "alt": "A wood engraving. The Ghost of Christmas Present, a bearded giant crowned with holly and dressed in a fur-trimmed robe, sits on a heap of turkeys, geese and puddings with a steaming bowl of punch, holding up a glowing torch. Scrooge peeps in timidly at the door.",
+          "width": 482,
+          "height": 649,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/37.html"
+          }
+        },
+        {
+          "at": 3,
+          "file": "eytinge-scrooges-christmas-visitors.jpg",
+          "title": "Scrooge’s Christmas Visitors",
+          "alt": "A wood engraving, the frontispiece of the 1868 edition. The jolly, bearded Ghost of Christmas Present, crowned with holly and wrapped in a fur-trimmed robe, swoops over Scrooge’s bed holding a torch shaped like a horn of plenty; a small winged child-spirit floats beside him. Scrooge peers up from his pillow in his nightcap.",
+          "width": 482,
+          "height": 652,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/19.html"
+          }
+        },
         {
           "at": 5,
           "file": "scrooges-third-visitor.jpg",
@@ -103,7 +144,8 @@
         "“Forgive me if I am wrong. It has been done in your name, or at least in that of your family,” said Scrooge.",
         "“There are some upon this earth of yours,” returned the Spirit, “who lay claim to know us, and who do their deeds of passion, pride, ill-will, hatred, envy, bigotry, and selfishness in our name, who are as strange to us and all our {kith-and-kin|kith and kin}, as if they had never lived. Remember that, and charge their doings on themselves, not us.”",
         "Scrooge promised that he would; and they went on, invisible, as they had been before, into the suburbs of the town. It was a remarkable quality of the Ghost (which Scrooge had observed at the baker’s), that notwithstanding his gigantic size, he could accommodate himself to any place with ease; and that he stood beneath a low roof quite as gracefully and like a supernatural creature, as it was possible he could have done in any lofty hall."
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "the-cratchits",
@@ -135,6 +177,19 @@
       ],
       "illustrations": [
         {
+          "at": 10,
+          "file": "eytinge-bob-cratchit-at-home.jpg",
+          "title": "Bob Cratchit at Home",
+          "alt": "A wood engraving. Bob Cratchit comes in at the door in his tall hat with Tiny Tim on his shoulder, and the children crowd round him in the small, crowded room. A son blows on the fire under the saucepan, a cat sits on a stool, and Martha peeps out from behind a door on the right.",
+          "width": 482,
+          "height": 639,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/38.html"
+          }
+        },
+        {
           "at": 12,
           "file": "rackham-tims-blood-horse.jpg",
           "title": "He had been Tim’s blood-horse all the way from church",
@@ -142,6 +197,19 @@
           "width": 599,
           "height": 600,
           "artist": "rackham"
+        },
+        {
+          "at": 12,
+          "file": "barnard-tims-blood-horse.jpg",
+          "title": "He had been Tim’s blood-horse all the way from church, and had come home rampant",
+          "alt": "A wood engraving. In a busy London street, Bob Cratchit prances along in a tall hat with Tiny Tim riding on his shoulders, the crutch tucked under his arm. A boy carrying a steaming dish, a dog, ladies in bonnets and a little girl stop to watch.",
+          "width": 645,
+          "height": 900,
+          "artist": "barnard",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/barnard/xmas/1.html"
+          }
         }
       ]
     },
@@ -174,6 +242,19 @@
           "width": 495,
           "height": 650,
           "artist": "rackham"
+        },
+        {
+          "at": 3,
+          "file": "eytinge-the-wonderful-pudding.jpg",
+          "title": "The Wonderful Pudding",
+          "alt": "A wood engraving. Mrs. Cratchit, in an apron and a ribboned cap, carries the steaming pudding with a sprig of holly to the table, where Bob, Tiny Tim and the other children sit waiting and clapping.",
+          "width": 482,
+          "height": 641,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/39.html"
+          }
         }
       ]
     },
@@ -193,7 +274,8 @@
         "Scrooge hung his head to hear his own words quoted by the Spirit, and was overcome with penitence and grief.",
         "“Man,” said the Ghost, “if man you be in heart, not {adamant|adamant}, forbear that wicked {cant|cant} until you have discovered What the surplus is, and Where it is. Will you decide what men shall live, what men shall die? It may be, that in the sight of Heaven, you are more worthless and less fit to live than millions like this poor man’s child. Oh God! to hear the Insect on the leaf pronouncing on the too much life among his hungry brothers in the dust!”",
         "Scrooge bent before the Ghost’s rebuke, and trembling cast his eyes upon the ground. But he raised them speedily, on hearing his own name."
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "the-founder-of-the-feast",
@@ -212,6 +294,21 @@
         "The children drank the toast after her. It was the first of their proceedings which had no heartiness. Tiny Tim drank it last of all, but he didn’t care twopence for it. Scrooge was the Ogre of the family. The mention of his name cast a dark shadow on the party, which was not dispelled for full five minutes.",
         "After it had passed away, they were ten times merrier than before, from the mere relief of Scrooge the Baleful being done with. Bob Cratchit told them how he had a situation in his eye for Master Peter, which would bring in, if obtained, full five-and-sixpence weekly. The two young Cratchits laughed tremendously at the idea of Peter’s being a man of business; and Peter himself looked thoughtfully at the fire from between his collars, as if he were deliberating what particular investments he should favour when he came into the receipt of that bewildering income. Martha, who was a poor apprentice at a milliner’s, then told them what kind of work she had to do, and how many hours she worked at a stretch, and how she meant to lie abed to-morrow morning for a good long rest; to-morrow being a holiday she passed at home. Also how she had seen a countess and a lord some days before, and how the lord “was much about as tall as Peter;” at which Peter pulled up his collars so high that you couldn’t have seen his head if you had been there. All this time the chestnuts and the jug went round and round; and by-and-bye they had a song, about a lost child travelling in the snow, from Tiny Tim, who had a plaintive little voice, and sang it very well indeed.",
         "There was nothing of high mark in this. They were not a handsome family; they were not well dressed; their shoes were far from being water-proof; their clothes were scanty; and Peter might have known, and very likely did, the inside of a {pawnbroker|pawnbroker’s}. But, they were happy, grateful, pleased with one another, and contented with the time; and when they faded, and looked happier yet in the bright sprinklings of the Spirit’s torch at parting, Scrooge had his eye upon them, and especially on Tiny Tim, until the last."
+      ],
+      "illustrations": [
+        {
+          "at": 0,
+          "file": "abbey-the-founder-of-the-feast.jpg",
+          "title": "“Mr. Scrooge!” said Bob; “I’ll give you Mr. Scrooge, the Founder of the Feast!”",
+          "alt": "A wood engraving. Bob Cratchit sits by the fire and raises his glass high in a toast, with Tiny Tim leaning against his knee. Mrs. Cratchit and the children around the hearth look at him, startled and unwilling, one glass held halfway up.",
+          "width": 1000,
+          "height": 782,
+          "artist": "abbey",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/abbey/5.html"
+          }
+        }
       ]
     },
     {
@@ -232,6 +329,21 @@
         "Built upon a dismal reef of sunken rocks, some league or so from shore, on which the waters chafed and dashed, the wild year through, there stood a solitary lighthouse. Great heaps of sea-weed clung to its base, and storm-birds — born of the wind one might suppose, as sea-weed of the water — rose and fell about it, like the waves they skimmed.",
         "But even here, two men who watched the light had made a fire, that through the loophole in the thick stone wall shed out a ray of brightness on the awful sea. Joining their horny hands over the rough table at which they sat, they wished each other Merry Christmas in their can of {grog|grog}; and one of them: the elder, too, with his face all damaged and scarred with hard weather, as the {figure-head|figure-head} of an old ship might be: struck up a sturdy song that was like a Gale in itself.",
         "Again the Ghost sped on, above the black and heaving sea — on, on — until, being far away, as he told Scrooge, from any shore, they lighted on a ship. They stood beside the helmsman at the wheel, the look-out in the bow, the officers who had the watch; dark, ghostly figures in their several stations; but every man among them hummed a Christmas tune, or had a Christmas thought, or spoke below his breath to his companion of some bygone Christmas Day, with homeward hopes belonging to it. And every man on board, waking or sleeping, good or bad, had had a kinder word for another on that day than on any day in the year; and had shared to some extent in its festivities; and had remembered those he cared for at a distance, and had known that they delighted to remember him."
+      ],
+      "illustrations": [
+        {
+          "at": 9,
+          "file": "eytinge-over-the-sea.jpg",
+          "title": "Over the Sea",
+          "alt": "A wood engraving. On the deck of a ship at night, a bearded helmsman in an oilskin hat leans on the wheel and looks up at the moon breaking through the clouds, humming a Christmas tune.",
+          "width": 482,
+          "height": 653,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/40.html"
+          }
+        }
       ]
     },
     {
@@ -262,7 +374,8 @@
         "Scrooge’s nephew revelled in another laugh, and as it was impossible to keep the infection off; though the plump sister tried hard to do it with {aromatic-vinegar|aromatic vinegar}; his example was unanimously followed.",
         "“I was only going to say,” said Scrooge’s nephew, “that the consequence of his taking a dislike to us, and not making merry with us, is, as I think, that he loses some pleasant moments, which could do him no harm. I am sure he loses pleasanter companions than he can find in his own thoughts, either in his mouldy old office, or his dusty chambers. I mean to give him the same chance every year, whether he likes it or not, for I pity him. He may rail at Christmas till he dies, but he can’t help thinking better of it — I defy him — if he finds me going there, in good temper, year after year, and saying Uncle Scrooge, how are you? If it only puts him in the vein to leave his poor clerk fifty pounds, that’s something; and I think I shook him yesterday.”",
         "It was their turn to laugh now at the notion of his shaking Scrooge. But being thoroughly good-natured, and not much caring what they laughed at, so that they laughed at any rate, he encouraged them in their merriment, and passed the bottle joyously."
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "games",
@@ -297,6 +410,19 @@
           "width": 448,
           "height": 600,
           "artist": "rackham"
+        },
+        {
+          "at": 1,
+          "file": "eytinge-blind-mans-buff.jpg",
+          "title": "Blind Man’s Buff",
+          "alt": "A wood engraving. At Fred’s party, Topper, blindfolded, has caught the plump sister behind a curtain and holds on to her, while the other guests crowd round laughing and a small boy and a little dog look on.",
+          "width": 482,
+          "height": 657,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/41.html"
+          }
         }
       ]
     },
@@ -317,7 +443,8 @@
         "The chimes were ringing the three quarters past eleven at that moment.",
         "“Forgive me if I am not justified in what I ask,” said Scrooge, looking intently at the Spirit’s robe, “but I see something strange, and not belonging to yourself, protruding from your skirts. Is it a foot or a claw?”",
         "“It might be a claw, for the flesh there is upon it,” was the Spirit’s sorrowful reply. “Look here.”"
-      ]
+      ],
+      "illustrations": []
     },
     {
       "id": "ignorance-and-want",
@@ -335,6 +462,19 @@
           "width": 420,
           "height": 525,
           "alt": "Two thin, ragged children, a boy and a girl, stand barefoot in a dark street at the feet of the pale, ghostly Spirit. Scrooge, in his nightcap, leans towards them with an open hand, shocked."
+        },
+        {
+          "at": 5,
+          "file": "eytinge-want-and-ignorance.jpg",
+          "title": "Want and Ignorance",
+          "alt": "A wood engraving. The giant Ghost of Christmas Present stands in a dark, empty street with his head bowed, his robe drawn back. At his feet crouch two thin, ragged children. Scrooge, in his nightcap, stands beside him with his hand to his mouth in horror.",
+          "width": 482,
+          "height": 637,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/42.html"
+          }
         }
       ],
       "paragraphs": [
