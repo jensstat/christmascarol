@@ -1,9 +1,11 @@
 import { Fragment, useEffect } from 'react';
 import { Link } from 'react-router';
 import front from '../../content/front.json';
-import { findParagraph, isAvailable, toc } from '../../content';
+import { preloadStavePage } from '../../app/stavePageLoader';
+import { findParagraph, isAvailable, loadStave, toc } from '../../content';
 import { plainText } from '../../lib/markup';
 import { useReading, type Place } from '../../store/reading';
+import { useStaves } from '../../content/useStave';
 import './title.css';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
@@ -21,6 +23,8 @@ export function TitlePage() {
   const last = useReading((s) => s.last);
   const bookmarks = useReading((s) => s.bookmarks);
   const removeBookmark = useReading((s) => s.removeBookmark);
+  // Bare stavene som trengs til «Continue reading» og bokmerkene, lastes her.
+  useStaves([...(last ? [last.stave] : []), ...bookmarks.map((b) => b.stave)]);
   const lastInfo = last ? findParagraph(last.stave, last.id) : undefined;
   // Bokmerker i lesorden; de som ikke lenger finnes i teksten, hoppes over.
   const marks = bookmarks
@@ -30,6 +34,12 @@ export function TitlePage() {
   useEffect(() => {
     document.title = 'A Christmas Carol';
     window.scrollTo(0, 0);
+    // Hent lesesiden og staven man skal til når nettleseren har tid, så det går fort å begynne.
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    idle(() => {
+      void preloadStavePage();
+      void loadStave(useReading.getState().last?.stave ?? 1);
+    });
   }, []);
   return (
     <main id="main" className="title-page">

@@ -1,12 +1,8 @@
-import glossaryJson from './glossary.json';
 import tocJson from './staves.json';
-import type { Audio, Glossary, Stave, TocEntry } from './schema';
+import type { Audio, Stave, TocEntry } from './schema';
 
 export type { Audio, Glossary, GlossaryEntry, Illustration, Section, Stave, TocEntry } from './schema';
 
-const staveModules = import.meta.glob<Stave>('./staves/stave-*.json', { eager: true, import: 'default' });
-
-export const glossary: Glossary = glossaryJson;
 export const toc: TocEntry[] = tocJson;
 
 const audioModules = import.meta.glob<Audio>('./audio/stave-*.json', { eager: true, import: 'default' });
@@ -17,14 +13,39 @@ export function getAudio(n: number): Audio | undefined {
   return audio.get(n);
 }
 
-const staves = new Map<number, Stave>(Object.values(staveModules).map((s) => [s.number, s]));
+// Hver stave er sin egen fil som lastes først når den trengs, så forsiden slipper hele boka.
+const staveLoaders = new Map<number, () => Promise<Stave>>(
+  Object.entries(import.meta.glob<Stave>('./staves/stave-*.json', { import: 'default' })).map(
+    ([path, load]) => [Number(/stave-(\d+)/.exec(path)![1]), load],
+  ),
+);
+const staves = new Map<number, Stave>();
+const listeners = new Set<() => void>();
 
+/** Staven, hvis den er lastet. Bruk loadStave eller useStave for å laste den. */
 export function getStave(n: number): Stave | undefined {
   return staves.get(n);
 }
 
+export async function loadStave(n: number): Promise<Stave | undefined> {
+  const cached = staves.get(n);
+  if (cached) return cached;
+  const load = staveLoaders.get(n);
+  if (!load) return undefined;
+  const stave = await load();
+  staves.set(n, stave);
+  listeners.forEach((l) => l());
+  return stave;
+}
+
+/** Kalles når en stave er ferdig lastet (til useSyncExternalStore). */
+export function onStaveLoaded(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 export function isAvailable(n: number): boolean {
-  return staves.has(n);
+  return staveLoaders.has(n);
 }
 
 /** Stabil id for et avsnitt: seksjons-id + nummer i seksjonen, f.eks. `marley-was-dead-2`. */

@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { getAudio, getStave, isAvailable, toc } from '../../content';
+import { getAudio, isAvailable, toc } from '../../content';
+import { useStave } from '../../content/useStave';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
@@ -15,7 +16,7 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 export function StavePage() {
   const n = Number(useParams().n);
   const entry = toc.find((s) => s.number === n);
-  const stave = getStave(n);
+  const stave = useStave(n);
   const showNotes = useSettings((s) => s.showNotes);
   const { hash } = useLocation();
   const paragraphs = useMemo(() => (stave ? flatten(stave) : []), [stave]);
@@ -31,14 +32,28 @@ export function StavePage() {
       : 'A Christmas Carol';
   }, [entry, n]);
 
+  // Venter til staven er lastet, så avsnittet i lenken (#id) finnes.
+  const loaded = stave !== undefined;
   useEffect(() => {
+    if (!loaded) return;
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
     else window.scrollTo(0, 0);
-  }, [hash, n]);
+  }, [hash, n, loaded]);
 
   if (!entry) return <NotFound />;
   const label = `Stave ${ROMAN[n - 1]}`;
   const next = toc.find((s) => s.number === n + 1);
+
+  // Staven lastes (et øyeblikk): vis tittelen, så siden ikke hopper når teksten kommer.
+  if (!stave && isAvailable(n))
+    return (
+      <main id="main" className="reader" aria-busy="true">
+        <div className="head">
+          <p>{label}</p>
+          <h1>{entry.title}</h1>
+        </div>
+      </main>
+    );
 
   if (!stave)
     return (

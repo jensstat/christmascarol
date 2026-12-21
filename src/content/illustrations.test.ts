@@ -1,5 +1,7 @@
 import { existsSync } from 'node:fs';
-import { getStave, toc } from '.';
+import { getStave, loadStave, toc } from '.';
+
+await Promise.all(toc.map((s) => loadStave(s.number)));
 
 const staves = toc.map((s) => getStave(s.number)!);
 
