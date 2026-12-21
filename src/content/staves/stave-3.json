@@ -71,9 +71,10 @@
           "at": 5,
           "file": "scrooges-third-visitor.jpg",
           "title": "Scrooge’s Third Visitor",
-          "width": 504,
-          "height": 822,
-          "alt": "A huge, bearded Spirit in a green fur-trimmed robe and a holly crown sits on a heap of Christmas food, holding a blazing torch high. Scrooge, small in his nightcap and gown, stands at the side with his hands clasped."
+          "width": 491,
+          "height": 800,
+          "alt": "A huge, bearded Spirit in a green fur-trimmed robe and a holly crown sits on a heap of Christmas food, holding a blazing torch high. Scrooge, small in his nightcap and gown, stands at the side with his hands clasped.",
+          "plate": true
         }
       ],
       "paragraphs": [
@@ -203,8 +204,8 @@
           "file": "barnard-tims-blood-horse.jpg",
           "title": "He had been Tim’s blood-horse all the way from church, and had come home rampant",
           "alt": "A wood engraving. In a busy London street, Bob Cratchit prances along in a tall hat with Tiny Tim riding on his shoulders, the crutch tucked under his arm. A boy carrying a steaming dish, a dog, ladies in bonnets and a little girl stop to watch.",
-          "width": 645,
-          "height": 900,
+          "width": 573,
+          "height": 800,
           "artist": "barnard",
           "scan": {
             "by": "Philip V. Allingham",
@@ -301,8 +302,8 @@
           "file": "abbey-the-founder-of-the-feast.jpg",
           "title": "“Mr. Scrooge!” said Bob; “I’ll give you Mr. Scrooge, the Founder of the Feast!”",
           "alt": "A wood engraving. Bob Cratchit sits by the fire and raises his glass high in a toast, with Tiny Tim leaning against his knee. Mrs. Cratchit and the children around the hearth look at him, startled and unwilling, one glass held halfway up.",
-          "width": 1000,
-          "height": 782,
+          "width": 800,
+          "height": 626,
           "artist": "abbey",
           "scan": {
             "by": "Philip V. Allingham",
@@ -409,7 +410,8 @@
           "alt": "A colour plate. At a party under holly garlands, Topper, blindfolded with a red scarf, lunges after a laughing young woman in a white frilled dress, while the other guests scatter and giggle.",
           "width": 448,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 1,
@@ -461,7 +463,8 @@
           "title": "Ignorance and Want",
           "width": 420,
           "height": 525,
-          "alt": "Two thin, ragged children, a boy and a girl, stand barefoot in a dark street at the feet of the pale, ghostly Spirit. Scrooge, in his nightcap, leans towards them with an open hand, shocked."
+          "alt": "Two thin, ragged children, a boy and a girl, stand barefoot in a dark street at the feet of the pale, ghostly Spirit. Scrooge, in his nightcap, leans towards them with an open hand, shocked.",
+          "plate": true
         },
         {
           "at": 5,

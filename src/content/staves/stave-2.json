@@ -141,8 +141,8 @@
           "file": "furniss-the-first-of-the-three-spirits.jpg",
           "title": "The First of the Three Spirits",
           "alt": "A pen and wash drawing. The Ghost of Christmas Past, a barefoot child with long fair hair, holds a sprig of holly and carries its cap like a big black extinguisher. It looks at a lonely boy sitting on a school bench; behind them lie a snowy village and a little church.",
-          "width": 627,
-          "height": 969,
+          "width": 518,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
@@ -224,8 +224,8 @@
           "file": "furniss-the-fezziwigs-ball.jpg",
           "title": "The Fezziwigs’ Ball",
           "alt": "A pen drawing in a frame of goblins, holly and mistletoe. In the bright middle of the picture, round old Fezziwig and Mrs. Fezziwig dance among a crowd of young people under the mistletoe, while a fiddler plays. Scrooge watches from the dark edge on the left.",
-          "width": 650,
-          "height": 1000,
+          "width": 520,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
@@ -237,8 +237,8 @@
           "file": "abbey-well-done.jpg",
           "title": "Old Fezziwig, clapping his hands to stop the dance, cried out, “Well done!”",
           "alt": "A wood engraving. At Fezziwig’s ball a young couple dance hand in hand in the middle of the floor, watched by a crowd of smiling guests. Old Fezziwig, in spectacles, claps his hands, the fiddler plays behind him, and a stout woman sits in a chair in the foreground.",
-          "width": 1000,
-          "height": 780,
+          "width": 800,
+          "height": 624,
           "artist": "abbey",
           "scan": {
             "by": "Philip V. Allingham",
@@ -252,7 +252,8 @@
           "alt": "A colour plate. Old Fezziwig, white-haired and beaming, bows deeply with one arm flung out, while Mrs. Fezziwig, in a flowered gown and frilled cap, sweeps a curtsey on the bare wooden floor.",
           "width": 518,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 13,
@@ -260,7 +261,8 @@
           "title": "Mr. Fezziwig’s Ball",
           "width": 529,
           "height": 692,
-          "alt": "Under a bunch of mistletoe, a round, beaming Mr Fezziwig and his wife in a yellow dress dance hand in hand at the centre of a crowded room. A fiddler plays on the high desk behind them, and guests of all ages watch and clap."
+          "alt": "Under a bunch of mistletoe, a round, beaming Mr Fezziwig and his wife in a yellow dress dance hand in hand at the centre of a crowded room. A fiddler plays on the high desk behind them, and guests of all ages watch and clap.",
+          "plate": true
         },
         {
           "at": 13,
@@ -392,7 +394,8 @@
           "alt": "A colour plate. A young mother in a green dress is swarmed by laughing children in pink and yellow frocks, who tug at her and climb on her; toys, a doll’s house and a baby on the floor fill the cosy room.",
           "width": 436,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 5,
@@ -401,15 +404,16 @@
           "alt": "A colour plate. A father in a red scarf comes home with a porter carrying a big hamper, and the children leap at them both, climbing on a chair and clutching at his coat in delight.",
           "width": 493,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 5,
           "file": "eytinge-a-retrospect.jpg",
           "title": "A Retrospect",
           "alt": "A wood engraving. Scrooge, in his nightcap, stands half hidden by a curtain with his hands clasped, the glowing Ghost of Christmas Past at his shoulder holding its cap like an extinguisher. In the room beyond, Belle, now a married woman, sits by the fire while her husband stands beside her.",
-          "width": 710,
-          "height": 986,
+          "width": 576,
+          "height": 800,
           "artist": "eytinge",
           "scan": {
             "by": "Philip V. Allingham",
@@ -432,7 +436,8 @@
           "title": "Scrooge Extinguishes the First of the Three Spirits",
           "width": 321,
           "height": 408,
-          "alt": "Scrooge, in nightcap and nightgown, leans over and presses a tall cone-shaped cap down with both hands. Bright light spills out across the floor from underneath it."
+          "alt": "Scrooge, in nightcap and nightgown, leans over and presses a tall cone-shaped cap down with both hands. Bright light spills out across the floor from underneath it.",
+          "plate": true
         }
       ],
       "paragraphs": [
