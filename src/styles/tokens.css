@@ -1,0 +1,58 @@
+/*
+ * Designtokens. Alle tre temaer definerer de samme variablene.
+ * Kontrasten sjekkes mot WCAG AA i tokens.test.ts.
+ */
+:root {
+  --font-serif: Lora, Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
+  --fs: 19px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --tap: 44px;
+  --header-h: 120px;
+  --player-h: 96px;
+  color-scheme: light;
+}
+
+:root[data-theme='light'] {
+  --bg: #fbfaf7;
+  --paper: #ffffff;
+  --ink: #1d1b18;
+  --mute: #635d54;
+  --line: #e6e1d8;
+  --hl: #fff1c7;
+  --acc: #a3241b;
+  --holly: #1f4d3a;
+  --chip: #f1ede5;
+  --on-acc: #ffffff;
+  --on-holly: #ffffff;
+}
+
+:root[data-theme='sepia'] {
+  --bg: #efe4cf;
+  --paper: #f6ecd9;
+  --ink: #3a2c1c;
+  --mute: #66533e;
+  --line: #dccbab;
+  --hl: #f3d98f;
+  --acc: #9b2a1d;
+  --holly: #2b5a43;
+  --chip: #e7d8bb;
+  --on-acc: #ffffff;
+  --on-holly: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  --bg: #121614;
+  --paper: #1a1f1c;
+  --ink: #e9e4da;
+  --mute: #a39e94;
+  --line: #2c3430;
+  --hl: #4a3d16;
+  --acc: #ff7a6b;
+  --holly: #7fc4a2;
+  --chip: #242b27;
+  --on-acc: #1a1f1c;
+  --on-holly: #121614;
+  color-scheme: dark;
+}

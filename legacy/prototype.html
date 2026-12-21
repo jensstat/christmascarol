@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Christmas Carol reader</title>
+<meta name="claude:search" content="An interactive study reader for Charles Dickens' A Christmas Carol, Stave I. Readers tap highlighted Victorian words for definitions with Norwegian translations, read section summaries and study notes beside the text, and listen with a read-aloud player that highlights the current paragraph. Warm literary look with light, sepia and dark reading modes, similar to annotated Shakespeare readers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--fs:19px}
+body[data-read=light]{--bg:#fbfaf7;--paper:#fff;--ink:#1d1b18;--mute:#6b655c;--line:#e6e1d8;--hl:#fff1c7;--acc:#a3241b;--holly:#1f4d3a;--chip:#f1ede5}
+body[data-read=sepia]{--bg:#efe4cf;--paper:#f6ecd9;--ink:#3a2c1c;--mute:#7a6650;--line:#dccbab;--hl:#f3d98f;--acc:#9b2a1d;--holly:#2b5a43;--chip:#e7d8bb}
+body[data-read=dark]{--bg:#121614;--paper:#1a1f1c;--ink:#e9e4da;--mute:#9a958b;--line:#2c3430;--hl:#4a3d16;--acc:#ff7a6b;--holly:#7fc4a2;--chip:#242b27}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .2s}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-read="sepia">
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font:600 17px/1.1 Lora,serif;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand svg{color:var(--acc);flex:none}
+.brand small{display:block;font:400 12px Inter,sans-serif;color:var(--mute)}
+.ib{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px}
+.ib[aria-expanded=true]{border-color:var(--acc)}
+.panel{position:absolute;right:16px;top:60px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 12px 40px #0003;width:min(300px,calc(100vw - 32px));display:none}
+.panel.open{display:block}
+.panel h4{margin:0 0 6px;font-size:12px;color:var(--mute);font-weight:500}
+.seg{display:flex;gap:4px;margin-bottom:14px;background:var(--chip);padding:4px;border-radius:10px}
+.seg button{flex:1;min-height:40px;border:0;background:none;border-radius:8px}
+.seg button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px #0002;font-weight:600}
+.staves{max-width:1240px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto}
+.staves button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:13px;min-height:36px}
+.staves button[aria-current=true]{background:var(--holly);border-color:var(--holly);color:var(--bg);font-weight:600}
+.staves button:disabled{opacity:.45;cursor:default}
+</style>
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M9 6h6l-1 3h-4zM10 9c-3 1-5 4-5 7 0 2 3 4 7 4s7-2 7-4c0-3-2-6-5-7"/><circle cx="12" cy="15" r="1.5"/></svg>
+      <span>A Christmas Carol<small>Charles Dickens, 1843</small></span>
+    </div>
+    <button class="ib" id="notesBtn" aria-pressed="true" title="Show study notes">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><span>Notes</span></button>
+    <button class="ib" id="setBtn" aria-expanded="false" aria-controls="settings" title="Reading settings"><span style="font:600 16px Lora,serif">Aa</span></button>
+    <div class="panel" id="settings" role="dialog" aria-label="Reading settings">
+      <h4>Text size</h4>
+      <div class="seg" id="sizeSeg"><button data-v="17px">Small</button><button data-v="19px">Medium</button><button data-v="22px">Large</button></div>
+      <h4>Page</h4>
+      <div class="seg" id="themeSeg" style="margin:0"><button data-v="light">Light</button><button data-v="sepia">Sepia</button><button data-v="dark">Dark</button></div>
+    </div>
+  </div>
+  <nav class="staves" id="staves" aria-label="Staves"></nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:28px 16px 140px}
+.head{max-width:900px;margin-bottom:26px}
+.head p{margin:0;color:var(--acc);font-weight:600;font-size:13px}
+.head h1{font:600 clamp(34px,6vw,52px)/1.05 Lora,serif;margin:6px 0 10px}
+.head .lede{color:var(--mute);font-size:15px;max-width:62ch}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;padding:26px 0;border-top:1px solid var(--line)}
+body.nonotes .sec{grid-template-columns:minmax(0,1fr)}
+body.nonotes .note,body.nonotes .ntog{display:none}
+.txt{font:var(--fs)/1.75 Lora,Georgia,serif;max-width:68ch}
+.txt h2{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 10px}
+.para{position:relative;margin:0 0 1.1em;padding:4px 8px 4px 10px;margin-left:-10px;border-left:3px solid transparent;border-radius:4px;transition:background .25s}
+.para.on{background:var(--hl);border-left-color:var(--acc)}
+.para:first-of-type.drop::first-letter{font-size:3.3em;float:left;line-height:.85;padding:6px 8px 0 0;color:var(--acc);font-weight:600}
+.lfh{position:absolute;left:-40px;top:6px;width:30px;height:30px;border:0;border-radius:50%;background:none;color:var(--mute);opacity:0;display:flex;align-items:center;justify-content:center}
+.para:hover .lfh,.lfh:focus-visible,.para.on .lfh{opacity:1}
+.g{font:inherit;background:none;border:0;padding:0;border-bottom:2px dotted var(--acc);color:inherit;cursor:help}
+.g:hover,.g[aria-expanded=true]{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.note{position:sticky;top:130px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px}
+.note h3{font:600 17px/1.25 Lora,serif;margin:0 0 6px}
+.note .k{font-size:11px;font-weight:600;color:var(--holly);margin:12px 0 4px}
+.note p{margin:0}
+.note ul{margin:0;padding-left:18px}
+.note li{margin-bottom:6px}
+.ntog{display:none}
+@media(max-width:900px){
+  .sec{grid-template-columns:minmax(0,1fr);gap:8px}
+  .note{position:static;display:none}
+  .note.open{display:block}
+  .ntog{display:inline-flex;margin-bottom:8px;min-height:40px;font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:0 14px;align-items:center;gap:6px}
+  .lfh{position:static;opacity:1;display:inline-flex;width:28px;height:28px;vertical-align:-6px;margin-right:4px}
+  .para{margin-left:-8px}
+}
+</style>
+<main>
+  <div class="head">
+    <p>Stave I · Sample chapter</p>
+    <h1>Marley’s Ghost</h1>
+    <div class="lede">Tap any <span style="border-bottom:2px dotted var(--acc)">underlined word</span> for a modern meaning, Norwegian translation and historical context. Press play to hear the text read aloud — the paragraph being read lights up.</div>
+  </div>
+  <div id="book"></div>
+
+  <style>
+  .quiz{max-width:760px;margin-top:20px;border-top:1px solid var(--line);padding-top:26px}
+  .quiz h2{font:600 26px/1.15 Lora,serif;margin:0 0 4px}
+  .quiz>p{color:var(--mute);margin:0 0 16px}
+  .q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+  .q b{display:block;margin-bottom:10px;font:600 16px/1.4 Lora,serif}
+  .q button{display:block;width:100%;text-align:left;min-height:44px;margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:none}
+  .q button.right{border-color:var(--holly);background:color-mix(in srgb,var(--holly) 16%,transparent)}
+  .q button.wrong{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+  .q .why{margin-top:10px;font-size:14px;color:var(--mute);display:none}
+  .q.done .why{display:block}
+  </style>
+  <section class="quiz" aria-label="Check your understanding">
+    <h2>Check your understanding</h2>
+    <p>Three quick questions on the opening.</p>
+    <div id="quiz"></div>
+  </section>
+</main>
+
+<style>
+.pop{position:fixed;z-index:40;width:min(340px,calc(100vw - 24px));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 16px 50px #0004;font-size:14px;display:none}
+.pop.open{display:block}
+.pop h5{font:600 19px Lora,serif;margin:0 0 6px;padding-right:30px}
+.pop .no{display:inline-block;font-size:12px;background:var(--chip);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.pop .ctx{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--mute)}
+.pop .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;font-size:20px;color:var(--mute)}
+</style>
+<div class="pop" id="pop" role="dialog" aria-live="polite"></div>
+
+<style>
+.player{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0001}
+.pin{max-width:1240px;margin:0 auto;padding:8px 16px 10px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.ctl{display:flex;gap:4px;align-items:center}
+.ctl button{width:44px;height:44px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ctl #play{width:50px;height:50px;background:var(--acc);color:var(--paper)}
+.meta{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.meta b{color:var(--ink);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:20px;display:flex;align-items:center;cursor:pointer}
+.track div{height:5px;width:100%;background:var(--chip);border-radius:3px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--acc);border-radius:3px;width:0}
+.spd{min-height:40px;min-width:56px;border:1px solid var(--line);background:none;border-radius:999px;font-weight:600;font-size:13px}
+.demo{grid-column:1/-1;font-size:11px;color:var(--mute);margin:0}
+@media(max-width:560px){.pin{grid-template-columns:minmax(0,1fr) auto}.ctl{grid-column:1/-1;justify-content:center;order:3}.demo{order:4}}
+</style>
+<div class="player" role="region" aria-label="Audio player">
+  <div class="pin">
+    <div class="ctl">
+      <button id="back" title="Previous paragraph" aria-label="Previous paragraph"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-10-7z"/></svg></button>
+      <button id="play" title="Play" aria-label="Play"><svg id="pi" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+      <button id="fwd" title="Next paragraph" aria-label="Next paragraph"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l10-7z"/></svg></button>
+    </div>
+    <div>
+      <div class="meta"><b id="now">Stave I — Marley’s Ghost</b><span id="pos">¶ 1 / 7</span></div>
+      <div class="track" id="track" role="slider" aria-label="Position" tabindex="0"><div><i id="fill"></i></div></div>
+    </div>
+    <button class="spd" id="spd" title="Playback speed">1×</button>
+    <p class="demo">Demo uses your browser’s English voice. The full version swaps in LibriVox MP3s with paragraph timestamps.</p>
+  </div>
+</div>
+
+<script>
+{
+const G={
+change:{t:"'Change",no:"Børsen",d:"Short for the Royal Exchange, London’s centre of trade and banking.",c:"“Good upon ’Change” means merchants and bankers trusted his signature — Scrooge’s name was as good as money."},
+nail:{t:"door-nail",no:"steindød (dead as a door-nail)",d:"A large-headed nail hammered into old wooden doors.",c:"“Dead as a door-nail” was already an old saying in the 1300s. Dickens plays with it: what makes a nail especially dead?"},
+iron:{t:"ironmongery",no:"jernvarer",d:"Metal hardware: nails, locks, tools, hinges.",c:"The narrator jokes that a coffin-nail would be a more logical choice for the saying."},
+simile:{t:"simile",no:"sammenligning",d:"A comparison using “as” or “like”.",c:"Dickens names the device he is using — a playful, chatty narrator who talks about his own writing."},
+exec:{t:"executor",no:"bobestyrer",d:"The person named in a will to carry out its instructions.",c:"The list (executor, administrator, assign, legatee) is legal jargon: Scrooge is everything to Marley on paper, and nothing more."},
+legatee:{t:"residuary legatee",no:"universalarving",d:"The person who inherits everything left over after debts and other gifts are paid.",c:"In other words: Scrooge got all of Marley’s money."},
+cut:{t:"cut up",no:"knust, lei seg",d:"Informal: very upset or distressed.",c:"Scrooge was not so upset that it stopped him doing business on the day of the funeral."},
+hamlet:{t:"Hamlet’s Father",no:"Hamlets far",d:"The ghost of the murdered king in Shakespeare’s Hamlet, who walks the castle walls at night.",c:"Dickens’s point: a ghost story only works if the reader is sure the person is really dead."},
+pauls:{t:"Saint Paul’s Churchyard",no:"St Paul’s-kirkegården",d:"The busy, windy area around St Paul’s Cathedral in the City of London.",c:"A very ordinary place — a middle-aged man walking there at night would be nothing special unless he were a ghost."},
+grind:{t:"tight-fisted hand at the grindstone",no:"gnier og slavedriver",d:"Tight-fisted = mean with money. “Hand at the grindstone” = someone who makes others work hard.",c:"The famous list of verbs that follows (squeezing, wrenching, grasping…) piles up to show his greed."},
+covet:{t:"covetous",no:"grådig, havesyk",d:"Wanting greedily to have things, especially what belongs to others.",c:"Covetousness is one of the seven deadly sins — a hint of the moral story to come."},
+flint:{t:"flint",no:"flintestein",d:"A very hard stone. Struck with steel, it makes sparks to light a fire.",c:"No one has ever struck a “generous fire” (a spark of kindness) out of Scrooge."},
+oyster:{t:"solitary as an oyster",no:"lukket som en østers",d:"Completely alone and shut tight, like an oyster in its shell.",c:"Oysters were cheap street food in Victorian London — an everyday image for readers."},
+rime:{t:"rime",no:"rimfrost",d:"A layer of white frost.",c:"His grey hair and stubble are described as frost: Scrooge carries winter with him."},
+dog:{t:"dog-days",no:"hundedagene",d:"The hottest weeks of summer (July–August), named after Sirius, the Dog Star.",c:"He keeps his office icy even in summer, and doesn’t warm it “one degree” at Christmas."},
+down:{t:"came down handsomely",no:"ga rikelig",d:"A pun. Rain and snow “come down” (fall) heavily; a person who “comes down handsomely” pays out generously.",c:"The weather is generous in a way Scrooge never is."}
+};
+const S=[
+{title:"“Marley was dead: to begin with.”",sum:"The narrator insists — again and again — that Jacob Marley, Scrooge’s business partner, is dead. Scrooge signed the burial register and was his only mourner.",notes:["<b>Narrative voice:</b> a chatty, comic narrator who speaks straight to the reader (“Mind!”, “You will therefore permit me…”).","<b>Why repeat it?</b> A ghost story needs certainty that the person is dead — the Hamlet comparison makes this point.","<b>Money over grief:</b> Scrooge “solemnised” the funeral with a bargain."],q:"Why do you think Dickens opens a Christmas story with a death?",p:[
+"Marley was dead: to begin with. There is no doubt whatever about that. The register of his burial was signed by the clergyman, the clerk, the undertaker, and the chief mourner. Scrooge signed it: and Scrooge’s name was good upon {change|’Change}, for anything he chose to put his hand to. Old Marley was as dead as a {nail|door-nail}.",
+"Mind! I don’t mean to say that I know, of my own knowledge, what there is particularly dead about a door-nail. I might have been inclined, myself, to regard a coffin-nail as the deadest piece of {iron|ironmongery} in the trade. But the wisdom of our ancestors is in the {simile|simile}; and my unhallowed hands shall not disturb it, or the Country’s done for. You will therefore permit me to repeat, emphatically, that Marley was as dead as a door-nail.",
+"Scrooge knew he was dead? Of course he did. How could it be otherwise? Scrooge and he were partners for I don’t know how many years. Scrooge was his sole {exec|executor}, his sole administrator, his sole assign, his sole {legatee|residuary legatee}, his sole friend, and sole mourner. And even Scrooge was not so dreadfully {cut|cut up} by the sad event, but that he was an excellent man of business on the very day of the funeral, and solemnised it with an undoubted bargain.",
+"The mention of Marley’s funeral brings me back to the point I started from. There is no doubt that Marley was dead. This must be distinctly understood, or nothing wonderful can come of the story I am going to relate. If we were not perfectly convinced that {hamlet|Hamlet’s Father} died before the play began, there would be nothing more remarkable in his taking a stroll at night, in an easterly wind, upon his own ramparts, than there would be in any other middle-aged gentleman rashly turning out after dark in a breezy spot — say {pauls|Saint Paul’s Churchyard} for instance — literally to astonish his son’s weak mind."]},
+{title:"Scrooge and Marley",sum:"Years later, Scrooge has still not painted Marley’s name off the sign. He answers to either name — it makes no difference to him.",notes:["<b>Character:</b> repainting the sign would cost money, so he doesn’t bother.","<b>Identity:</b> Scrooge is so wrapped up in the business that he doesn’t care what he is called. Keep this in mind when Marley’s ghost appears."],q:"What does it tell us that Scrooge answers to Marley’s name?",p:[
+"Scrooge never painted out Old Marley’s name. There it stood, years afterwards, above the warehouse door: Scrooge and Marley. The firm was known as Scrooge and Marley. Sometimes people new to the business called Scrooge Scrooge, and sometimes Marley, but he answered to both names. It was all the same to him."]},
+{title:"The cold within him",sum:"The famous portrait of Scrooge: greedy, hard, secretive and lonely. He is colder than any weather, and carries the cold with him wherever he goes.",notes:["<b>Listing:</b> “squeezing, wrenching, grasping, scraping, clutching, covetous” — seven words that pile up like his grabbing hands.","<b>Cold imagery:</b> frost, ice, chill, sleet. Watch for warmth and fire later in the book as Scrooge changes.","<b>Similes:</b> “hard and sharp as flint”, “solitary as an oyster”.","<b>Humour:</b> the closing pun on “came down”."],q:"Find three images of cold in these paragraphs. What do they show about Scrooge?",p:[
+"Oh! But he was a {grind|tight-fisted hand at the grindstone}, Scrooge! a squeezing, wrenching, grasping, scraping, clutching, {covet|covetous}, old sinner! Hard and sharp as {flint|flint}, from which no steel had ever struck out generous fire; secret, and self-contained, and {oyster|solitary as an oyster}. The cold within him froze his old features, nipped his pointed nose, shrivelled his cheek, stiffened his gait; made his eyes red, his thin lips blue; and spoke out shrewdly in his grating voice. A frosty {rime|rime} was on his head, and on his eyebrows, and his wiry chin. He carried his own low temperature always about with him; he iced his office in the {dog|dog-days}; and didn’t thaw it one degree at Christmas.",
+"External heat and cold had little influence on Scrooge. No warmth could warm, no wintry weather chill him. No wind that blew was bitterer than he, no falling snow was more intent upon its purpose, no pelting rain less open to entreaty. Foul weather didn’t know where to have him. The heaviest rain, and snow, and hail, and sleet, could boast of the advantage over him in only one respect. They often “{down|came down}” handsomely, and Scrooge never did."]}
+];
+const QZ=[
+{q:"What does “Scrooge’s name was good upon ’Change” mean?",a:["Scrooge was popular with his neighbours","Merchants and bankers trusted his signature","Scrooge had changed his name"],r:1,w:"’Change is the Royal Exchange. His signature was trusted in business — his name was worth money."},
+{q:"Why does the narrator keep repeating that Marley was dead?",a:["Because the narrator is forgetful","So that the ghost later on is truly a ghost","Because Scrooge doubts it"],r:1,w:"“This must be distinctly understood, or nothing wonderful can come of the story.” — like Hamlet’s father, the dead must be dead for the ghost to matter."},
+{q:"In the pun “They often ‘came down’ handsomely, and Scrooge never did”, what does Scrooge never do?",a:["Fall over in bad weather","Give money generously","Come downstairs to his office"],r:1,w:"Rain “comes down” heavily; a generous person “comes down handsomely” with money. Scrooge never does."}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mark=t=>esc(t).replace(/\{(\w+)\|([^}]+)\}/g,(m,k,w)=>`<button class="g" data-k="${k}" aria-expanded="false">${w}</button>`);
+const plain=t=>t.replace(/\{\w+\|([^}]+)\}/g,'$1');
+const P=[];S.forEach((s,si)=>s.p.forEach(t=>P.push({si,t:plain(t)})));
+const ear='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let n=0;
+$('#book').innerHTML=S.map((s,si)=>`<section class="sec"><div class="txt"><h2>${si+1}. ${s.title}</h2>
+<button class="ntog" aria-expanded="false" data-s="${si}">Notes & summary</button>
+${s.p.map(t=>{const i=n++;return `<p class="para${i==0?' drop':''}" id="p${i}"><button class="lfh" data-i="${i}" aria-label="Listen from here" title="Listen from here">${ear}</button>${mark(t)}</p>`}).join('')}</div>
+<aside class="note" id="n${si}"><h3>Summary</h3><p>${s.sum}</p><div class="k">Notes</div><ul>${s.notes.map(x=>`<li>${x}</li>`).join('')}</ul><div class="k">Discuss</div><p>${s.q}</p></aside></section>`).join('');
+
+$('#staves').innerHTML=['I · Marley’s Ghost','II · The First of the Three Spirits','III · The Second of the Three Spirits','IV · The Last of the Spirits','V · The End of It'].map((t,i)=>`<button ${i?'disabled title="Coming soon"':'aria-current="true"'}>Stave ${t}</button>`).join('');
+
+$('#quiz').innerHTML=QZ.map((x,i)=>`<div class="q" data-q="${i}"><b>${i+1}. ${x.q}</b>${x.a.map((a,j)=>`<button data-j="${j}">${a}</button>`).join('')}<div class="why">${x.w}</div></div>`).join('');
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;const x=QZ[q.dataset.q];q.classList.add('done');q.querySelectorAll('button').forEach((o,j)=>{if(j==x.r)o.classList.add('right');else if(o==b)o.classList.add('wrong')})});
+
+/* glossary popover */
+const pop=$('#pop');let cur=null;
+function closePop(){pop.classList.remove('open');if(cur){cur.setAttribute('aria-expanded','false');cur=null}}
+function openPop(b){const g=G[b.dataset.k];if(!g)return;closePop();cur=b;b.setAttribute('aria-expanded','true');
+pop.innerHTML=`<button class="x" aria-label="Close">×</button><h5>${g.t}</h5><span class="no">Norsk: ${g.no}</span><div>${g.d}</div><div class="ctx">${g.c}</div>`;
+pop.classList.add('open');const r=b.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.bottom+8;if(y+h>innerHeight-110)y=Math.max(12,r.top-h-8);
+pop.style.left=x+'px';pop.style.top=y+'px';pop.querySelector('.x').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const g=e.target.closest('.g');if(g){e.stopPropagation();cur===g?closePop():openPop(g);return}
+if(e.target.closest('.x')||!e.target.closest('.pop'))closePop();
+if(!e.target.closest('#settings,#setBtn'))togSet(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){closePop();togSet(false)}});
+addEventListener('scroll',closePop,{passive:true});
+
+/* notes */
+$('#notesBtn').onclick=e=>{const on=document.body.classList.toggle('nonotes');e.currentTarget.setAttribute('aria-pressed',String(!on))};
+document.querySelectorAll('.ntog').forEach(b=>b.onclick=()=>{const o=$('#n'+b.dataset.s).classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Hide notes':'Notes & summary'});
+
+/* settings */
+const st=(()=>{try{return JSON.parse(localStorage.getItem('carol')||'{}')}catch(e){return{}}})();
+const dt=document.documentElement.dataset.theme;
+st.th=st.th||(dt=='dark'||(!dt&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'sepia');st.fs=st.fs||'19px';
+function apply(){document.body.dataset.read=st.th;document.documentElement.style.setProperty('--fs',st.fs);
+document.querySelectorAll('#sizeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==st.fs));
+document.querySelectorAll('#themeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==st.th));
+try{localStorage.setItem('carol',JSON.stringify(st))}catch(e){}}
+$('#sizeSeg').onclick=e=>{const b=e.target.closest('button');if(b){st.fs=b.dataset.v;apply()}};
+$('#themeSeg').onclick=e=>{const b=e.target.closest('button');if(b){st.th=b.dataset.v;apply()}};
+function togSet(o){$('#settings').classList.toggle('open',o);$('#setBtn').setAttribute('aria-expanded',o)}
+$('#setBtn').onclick=e=>{e.stopPropagation();togSet(!$('#settings').classList.contains('open'))};
+apply();
+
+/* read-aloud player (stand-in for LibriVox MP3 + timestamps) */
+const syn=window.speechSynthesis;let idx=0,playing=false,tok=0,rate=1,frac=0;const rates=[1,1.25,1.5];
+let voice=null;function pickVoice(){if(!syn)return;const v=syn.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/Daniel|Google UK|Arthur|Serena/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if(syn){pickVoice();syn.onvoiceschanged=pickVoice}
+const sents=t=>t.match(/[^.!?;:]+[.!?;:]+["”’]*\s*|[^.!?;:]+$/g)||[t];
+function ui(){document.querySelectorAll('.para.on').forEach(p=>p.classList.remove('on'));const el=$('#p'+idx);if(playing||frac>0)el.classList.add('on');
+$('#pos').textContent=`¶ ${idx+1} / ${P.length}`;$('#now').textContent=`Stave I — ${S[P[idx].si].title.replace(/[“”]/g,'')}`;
+$('#fill').style.width=((idx+frac)/P.length*100)+'%';
+$('#pi').innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';$('#play').setAttribute('aria-label',playing?'Pause':'Play')}
+function speak(i,s=0){if(!syn){$('.demo').textContent='Your browser has no speech voice — the real version uses MP3 audio.';return}
+tok++;const my=tok;syn.cancel();idx=i;const list=sents(P[i].t);
+if(s==0){frac=0;const el=$('#p'+i);const r=el.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-130)el.scrollIntoView({behavior:'smooth',block:'center'})}
+ui();const u=new SpeechSynthesisUtterance(list[s]);if(voice)u.voice=voice;u.lang='en-GB';u.rate=rate*0.95;
+u.onend=()=>{if(my!==tok||!playing)return;frac=(s+1)/list.length;if(s+1<list.length)speak(i,s+1);else if(i+1<P.length)speak(i+1,0);else{playing=false;frac=1;ui()}};
+setTimeout(()=>{if(my===tok)syn.speak(u)},60)}
+function go(i){idx=Math.max(0,Math.min(P.length-1,i));frac=0;if(playing)speak(idx);else ui()}
+$('#play').onclick=()=>{playing=!playing;if(playing)speak(idx);else{tok++;syn&&syn.cancel();ui()}};
+$('#back').onclick=()=>go(frac>0.15?idx:idx-1);
+$('#fwd').onclick=()=>go(idx+1);
+$('#spd').onclick=e=>{rate=rates[(rates.indexOf(rate)+1)%3];e.currentTarget.textContent=rate+'×';if(playing)speak(idx)};
+$('#track').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.floor((e.clientX-r.left)/r.width*P.length))};
+$('#track').onkeydown=e=>{if(e.key=='ArrowRight')go(idx+1);if(e.key=='ArrowLeft')go(idx-1)};
+document.addEventListener('click',e=>{const l=e.target.closest('.lfh');if(l){playing=true;speak(+l.dataset.i)}});
+addEventListener('pagehide',()=>syn&&syn.cancel());
+ui();
+}
+</script>
+</body>
+</html>

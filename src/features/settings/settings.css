@@ -1,0 +1,11 @@
+.settings {
+  width: min(300px, calc(100vw - 24px));
+}
+
+.settings .seg-wrap:last-child .seg {
+  margin-bottom: 0;
+}
+
+.aa {
+  font: 600 16px var(--font-serif);
+}

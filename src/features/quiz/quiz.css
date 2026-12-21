@@ -1,0 +1,89 @@
+.quiz {
+  max-width: 760px;
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+
+.quiz h2 {
+  font: 600 26px/1.15 var(--font-serif);
+  margin: 0 0 4px;
+}
+
+.quiz .intro {
+  color: var(--mute);
+  margin: 0 0 16px;
+}
+
+.q {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0 0 12px;
+}
+
+.q legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 0;
+  font: 600 16px/1.4 var(--font-serif);
+}
+
+.q button {
+  clear: both;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-height: var(--tap);
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: none;
+}
+
+.q button[aria-disabled='true'] {
+  cursor: default;
+}
+
+.q button.right {
+  border: 2px solid var(--holly);
+  background: color-mix(in srgb, var(--holly) 16%, transparent);
+}
+
+.q button.wrong {
+  border: 2px dashed var(--acc);
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+}
+
+.q .mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.q .why {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.q .why strong {
+  color: var(--ink);
+}
+
+.quiz-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,98 @@
+{
+  "change": {
+    "term": "’Change",
+    "no": "Børsen",
+    "definition": "Short for the Royal Exchange, London’s centre of trade and banking.",
+    "context": "“Good upon ’Change” means merchants and bankers trusted his signature — Scrooge’s name was as good as money."
+  },
+  "door-nail": {
+    "term": "door-nail",
+    "no": "steindød (dead as a door-nail)",
+    "definition": "A large-headed nail hammered into old wooden doors.",
+    "context": "“Dead as a door-nail” was already an old saying in the 1300s. Dickens plays with it: what makes a nail especially dead?"
+  },
+  "ironmongery": {
+    "term": "ironmongery",
+    "no": "jernvarer",
+    "definition": "Metal hardware: nails, locks, tools, hinges.",
+    "context": "The narrator jokes that a coffin-nail would be a more logical choice for the saying."
+  },
+  "simile": {
+    "term": "simile",
+    "no": "sammenligning",
+    "definition": "A comparison using “as” or “like”.",
+    "context": "Dickens names the device he is using — a playful, chatty narrator who talks about his own writing."
+  },
+  "executor": {
+    "term": "executor",
+    "no": "bobestyrer",
+    "definition": "The person named in a will to carry out its instructions.",
+    "context": "The list (executor, administrator, assign, legatee) is legal jargon: Scrooge is everything to Marley on paper, and nothing more."
+  },
+  "residuary-legatee": {
+    "term": "residuary legatee",
+    "no": "universalarving",
+    "definition": "The person who inherits everything left over after debts and other gifts are paid.",
+    "context": "In other words: Scrooge got all of Marley’s money."
+  },
+  "cut-up": {
+    "term": "cut up",
+    "no": "knust, lei seg",
+    "definition": "Informal: very upset or distressed.",
+    "context": "Scrooge was not so upset that it stopped him doing business on the day of the funeral."
+  },
+  "hamlets-father": {
+    "term": "Hamlet’s Father",
+    "no": "Hamlets far",
+    "definition": "The ghost of the murdered king in Shakespeare’s Hamlet, who walks the castle walls at night.",
+    "context": "Dickens’s point: a ghost story only works if the reader is sure the person is really dead."
+  },
+  "st-pauls": {
+    "term": "Saint Paul’s Churchyard",
+    "no": "St Paul’s-kirkegården",
+    "definition": "The busy, windy area around St Paul’s Cathedral in the City of London.",
+    "context": "A very ordinary place — a middle-aged man walking there at night would be nothing special unless he were a ghost."
+  },
+  "grindstone": {
+    "term": "tight-fisted hand at the grindstone",
+    "no": "gnier og slavedriver",
+    "definition": "Tight-fisted = mean with money. “Hand at the grindstone” = someone who makes others work hard.",
+    "context": "The famous list of verbs that follows (squeezing, wrenching, grasping…) piles up to show his greed."
+  },
+  "covetous": {
+    "term": "covetous",
+    "no": "grådig, havesyk",
+    "definition": "Wanting greedily to have things, especially what belongs to others.",
+    "context": "Covetousness is one of the seven deadly sins — a hint of the moral story to come."
+  },
+  "flint": {
+    "term": "flint",
+    "no": "flintestein",
+    "definition": "A very hard stone. Struck with steel, it makes sparks to light a fire.",
+    "context": "No one has ever struck a “generous fire” (a spark of kindness) out of Scrooge."
+  },
+  "oyster": {
+    "term": "solitary as an oyster",
+    "no": "lukket som en østers",
+    "definition": "Completely alone and shut tight, like an oyster in its shell.",
+    "context": "Oysters were cheap street food in Victorian London — an everyday image for readers."
+  },
+  "rime": {
+    "term": "rime",
+    "no": "rimfrost",
+    "definition": "A layer of white frost.",
+    "context": "His grey hair and stubble are described as frost: Scrooge carries winter with him."
+  },
+  "dog-days": {
+    "term": "dog-days",
+    "no": "hundedagene",
+    "definition": "The hottest weeks of summer (July–August), named after Sirius, the Dog Star.",
+    "context": "He keeps his office icy even in summer, and doesn’t warm it “one degree” at Christmas."
+  },
+  "came-down": {
+    "term": "came down handsomely",
+    "no": "ga rikelig",
+    "definition": "A pun. Rain and snow “come down” (fall) heavily; a person who “comes down handsomely” pays out generously.",
+    "context": "The weather is generous in a way Scrooge never is."
+  }
+}
