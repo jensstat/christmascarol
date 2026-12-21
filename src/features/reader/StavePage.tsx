@@ -7,6 +7,7 @@ import { NotFound } from '../../app/NotFound';
 import { Player } from '../audio/Player';
 import { flatten } from './flatten';
 import { SectionView } from './SectionView';
+import { useTrackPlace } from './useTrackPlace';
 import './reader.css';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
@@ -18,6 +19,7 @@ export function StavePage() {
   const showNotes = useSettings((s) => s.showNotes);
   const { hash } = useLocation();
   const paragraphs = useMemo(() => (stave ? flatten(stave) : []), [stave]);
+  useTrackPlace(n, stave !== undefined);
 
   useEffect(() => {
     usePlayer.getState().load(n);
