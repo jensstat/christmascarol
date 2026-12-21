@@ -802,5 +802,143 @@
     "no": "elendig",
     "definition": "Miserable and wretched.",
     "context": "Dickens piles up words to make us see the two children."
+  },
+  "gold-seals": {
+    "term": "seal",
+    "no": "signet",
+    "definition": "A small stamp, often worn on a watch-chain, for pressing a design into sealing wax.",
+    "context": "Rich merchants played with their gold seals while they talked."
+  },
+  "snuff": {
+    "term": "snuff",
+    "no": "snus",
+    "definition": "Powdered tobacco sniffed up the nose.",
+    "context": "Very fashionable among older gentlemen."
+  },
+  "excrescence": {
+    "term": "excrescence",
+    "no": "utvekst",
+    "definition": "A lump growing out of the skin.",
+    "context": "Dickens gives the greedy gentleman a wobbling lump on his nose like a turkey’s wattle."
+  },
+  "black-gloves": {
+    "term": "black gloves",
+    "no": "svarte hansker",
+    "definition": "Mourners at a Victorian funeral were often given black gloves.",
+    "context": "The businessman jokes that he does not need any."
+  },
+  "old-scratch": {
+    "term": "Old Scratch",
+    "no": "Gamle-Erik",
+    "definition": "A nickname for the Devil.",
+    "context": "The Devil “has got his own”: the dead man has gone where everyone expected."
+  },
+  "porch": {
+    "term": "the Porch",
+    "no": "portalen",
+    "definition": "The entrance to the Royal Exchange.",
+    "context": "Scrooge always stood in the same spot there at the same time of day."
+  },
+  "beetling": {
+    "term": "beetling",
+    "no": "overhengende",
+    "definition": "Jutting out over something, like heavy eyebrows.",
+    "context": "Old Joe’s shop seems to frown at the street."
+  },
+  "pent-house": {
+    "term": "pent-house",
+    "no": "skur",
+    "definition": "A sloping roof attached to the side of a building.",
+    "context": "Not a luxury flat: in 1843 it meant a lean-to shed."
+  },
+  "offal": {
+    "term": "offal",
+    "no": "innmat, avfall",
+    "definition": "The guts and leftover parts of an animal.",
+    "context": "Old Joe buys anything that can be sold again, however filthy."
+  },
+  "charwoman": {
+    "term": "charwoman",
+    "no": "vaskekone",
+    "definition": "A woman paid to clean houses or offices.",
+    "context": "She cleaned for the dead man, and took his things."
+  },
+  "undertakers-man": {
+    "term": "undertaker’s man",
+    "no": "begravelsesbyråets mann",
+    "definition": "A man working for the undertaker, who arranges funerals.",
+    "context": "He has taken a few small things from the body."
+  },
+  "screw": {
+    "term": "screw",
+    "no": "gnier",
+    "definition": "Slang for a mean, miserly person.",
+    "context": "“A wicked old screw.”"
+  },
+  "sleeve-buttons": {
+    "term": "sleeve-buttons",
+    "no": "mansjettknapper",
+    "definition": "Buttons or links for fastening shirt cuffs.",
+    "context": "Part of the undertaker’s man’s small haul."
+  },
+  "sugar-tongs": {
+    "term": "sugar-tongs",
+    "no": "sukkerklype",
+    "definition": "Small tongs for picking up lumps of sugar.",
+    "context": "Mrs Dilber took the dead man’s household things."
+  },
+  "calico": {
+    "term": "calico",
+    "no": "kalikoskjorte, bomullsstoff",
+    "definition": "A cheap plain cotton cloth.",
+    "context": "Good enough for a burial, says the charwoman, so she keeps the fine shirt."
+  },
+  "obscene-demons": {
+    "term": "obscene demons",
+    "no": "motbydelige demoner",
+    "definition": "Disgusting devils.",
+    "context": "Scrooge feels as if he is watching devils selling the corpse itself."
+  },
+  "creditor": {
+    "term": "creditor",
+    "no": "kreditor",
+    "definition": "Someone you owe money to.",
+    "context": "The young couple hope whoever inherits their debt will be kinder."
+  },
+  "and-he-took-a-child": {
+    "term": "“And He took a child…”",
+    "no": "«Og han tok et lite barn…»",
+    "definition": "A verse from the Gospel of Mark (9:36), where Jesus places a child in the middle of his disciples.",
+    "context": "Peter reads it aloud. Scrooge has heard it before: this is the reading that stops halfway."
+  },
+  "situation": {
+    "term": "situation",
+    "no": "stilling, jobb",
+    "definition": "A job.",
+    "context": "Bob hopes Fred might find Peter a better situation."
+  },
+  "keeping-company": {
+    "term": "keeping company",
+    "no": "kjæreste, gå ut med",
+    "definition": "Courting; having a sweetheart.",
+    "context": "His sisters tease Peter, and he grins."
+  },
+  "repleted": {
+    "term": "repleted",
+    "no": "overfylt",
+    "definition": "Over-full.",
+    "context": "The churchyard is “fat with repleted appetite”: too full of graves."
+  },
+  "intercourse": {
+    "term": "intercourse",
+    "no": "samvær",
+    "definition": "Old meaning: meeting and talking with someone.",
+    "context": "Scrooge means his night with the Spirits."
+  },
+  "sponge-away": {
+    "term": "sponge away",
+    "no": "viske ut",
+    "definition": "Wipe away, as with a wet sponge on a slate.",
+    "context": "Scrooge begs to wipe his name off the stone."
   }
 }
