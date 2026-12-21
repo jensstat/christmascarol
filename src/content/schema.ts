@@ -24,6 +24,8 @@ export const illustrationSchema = z.strictObject({
   alt: nonEmpty,
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  /** Hvem som tegnet bildet. Uten feltet: John Leech, førsteutgaven 1843. */
+  artist: z.enum(['leech', 'rackham']).optional(),
 });
 
 export const sectionSchema = z.strictObject({

@@ -114,6 +114,17 @@
         "“Why bless my soul!” cried Fred, “who’s that?”",
         "“It’s I. Your uncle Scrooge. I have come to dinner. Will you let me in, Fred?”",
         "Let him in! It is a mercy he didn’t shake his arm off. He was at home in five minutes. Nothing could be heartier. His niece looked just the same. So did Topper when he came. So did the plump sister when she came. So did every one when they came. Wonderful party, wonderful games, wonderful {unanimity|unanimity}, won-der-ful happiness!"
+      ],
+      "illustrations": [
+        {
+          "at": 10,
+          "file": "rackham-its-i-your-uncle-scrooge.jpg",
+          "title": "“It’s I, your uncle Scrooge. I have come to dinner. Will you let me in, Fred?”",
+          "alt": "A colour plate. Scrooge peers shyly round the door of a warm dining-room, and Fred and his young wife, in a white dress with a pink sash, come towards him with open arms past a table laid with fruit.",
+          "width": 415,
+          "height": 600,
+          "artist": "rackham"
+        }
       ]
     },
     {
@@ -125,6 +136,15 @@
         "Leech’s last picture shows them sharing a bowl of smoking bishop by a good fire."
       ],
       "illustrations": [
+        {
+          "at": 7,
+          "file": "rackham-not-going-to-stand-this.jpg",
+          "title": "“Now, I’ll tell you what, my friend,” said Scrooge. “I am not going to stand this sort of thing any longer.”",
+          "alt": "A colour plate. In the counting-house, Scrooge leans forward with a pen in one hand and a sly smile, while Bob Cratchit shrinks back against the door, alarmed.",
+          "width": 488,
+          "height": 600,
+          "artist": "rackham"
+        },
         {
           "at": 10,
           "file": "scrooge-and-bob-cratchit.jpg",
