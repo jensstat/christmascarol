@@ -54,10 +54,10 @@
     "context": "A very ordinary place — a middle-aged man walking there at night would be nothing special unless he were a ghost."
   },
   "grindstone": {
-    "term": "tight-fisted hand at the grindstone",
+    "term": "tight-fisted hand at the grind-stone",
     "no": "gnier og slavedriver",
-    "definition": "Tight-fisted = mean with money. “Hand at the grindstone” = someone who makes others work hard.",
-    "context": "The famous list of verbs that follows (squeezing, wrenching, grasping…) piles up to show his greed."
+    "definition": "Someone who is mean with money (tight-fisted) and keeps people working hard (nose to the grindstone).",
+    "context": "Dickens combines two idioms: Scrooge is both stingy and a slave-driver."
   },
   "covetous": {
     "term": "covetous",
@@ -94,5 +94,293 @@
     "no": "ga rikelig",
     "definition": "A pun. Rain and snow “come down” (fall) heavily; a person who “comes down handsomely” pays out generously.",
     "context": "The weather is generous in a way Scrooge never is."
+  },
+  "evil-eye": {
+    "term": "evil eye",
+    "no": "et ondt blikk",
+    "definition": "A look believed to bring bad luck or harm.",
+    "context": "The dogs “say” it is better to be blind than to meet Scrooge’s gaze."
+  },
+  "nuts": {
+    "term": "nuts",
+    "no": "en fryd",
+    "definition": "Old slang: something a person greatly enjoys.",
+    "context": "“Nuts to Scrooge” means he loved keeping people at a distance."
+  },
+  "counting-house": {
+    "term": "counting-house",
+    "no": "kontor (forretningskontor)",
+    "definition": "The office where a merchant kept accounts and did business.",
+    "context": "Scrooge and Marley are money-lenders and merchants; their office is the centre of Scrooge’s world."
+  },
+  "withal": {
+    "term": "withal",
+    "no": "i tillegg, dessuten",
+    "definition": "An old word meaning “as well” or “besides”.",
+    "context": "Already old-fashioned in 1843 — part of the narrator’s storytelling voice."
+  },
+  "tank": {
+    "term": "tank",
+    "no": "en liten bås",
+    "definition": "A small, cold, enclosed room — here a cramped cell for the clerk.",
+    "context": "Dickens calls it “the Tank” from now on, as if the clerk were kept in a cistern."
+  },
+  "comforter": {
+    "term": "comforter",
+    "no": "ullskjerf",
+    "definition": "A long woollen scarf.",
+    "context": "The clerk has no great-coat; his comforter is all that keeps him warm."
+  },
+  "humbug": {
+    "term": "humbug",
+    "no": "tøv, svindel",
+    "definition": "Nonsense, or a fraud meant to trick people.",
+    "context": "Scrooge’s famous word: he thinks Christmas cheer is a lie."
+  },
+  "stake-of-holly": {
+    "term": "stake of holly",
+    "no": "en påle av kristtorn",
+    "definition": "A sharp stick of holly wood.",
+    "context": "A joke on the old custom of burying suicides and supposed vampires with a stake through the heart."
+  },
+  "fellow-passengers": {
+    "term": "fellow-passengers to the grave",
+    "no": "medpassasjerer mot graven",
+    "definition": "People travelling together towards the same end: death.",
+    "context": "The nephew’s point: rich and poor share the same journey, so they should treat each other as equals."
+  },
+  "that-extremity": {
+    "term": "see him in that extremity",
+    "no": "se ham i helvete først",
+    "definition": "Short for “I’ll see you in hell first” — a rude refusal.",
+    "context": "The narrator is too polite to print the word, but says Scrooge used “the whole length of the expression”."
+  },
+  "bedlam": {
+    "term": "Bedlam",
+    "no": "galeanstalten",
+    "definition": "Bethlem Royal Hospital, London’s famous asylum for the mentally ill.",
+    "context": "“I’ll retire to Bedlam”: if a clerk on fifteen shillings a week can be merry, Scrooge feels he is living in a madhouse."
+  },
+  "liberality": {
+    "term": "liberality",
+    "no": "gavmildhet",
+    "definition": "Generosity, especially with money.",
+    "context": "An “ominous” word to Scrooge — he hears a request for money."
+  },
+  "union-workhouses": {
+    "term": "Union workhouses",
+    "no": "fattighus",
+    "definition": "Institutions where the poor had to live and work in exchange for food and shelter.",
+    "context": "After the 1834 Poor Law, parishes joined in “Unions” to run workhouses. Families were split up and conditions were deliberately harsh."
+  },
+  "treadmill": {
+    "term": "Treadmill",
+    "no": "tredemølle",
+    "definition": "A large wheel turned by prisoners walking on its steps, as punishment.",
+    "context": "Introduced in English prisons in 1818. Hard, pointless labour."
+  },
+  "poor-law": {
+    "term": "Poor Law",
+    "no": "fattigloven",
+    "definition": "The law that decided how the poor were helped — from 1834, mainly through workhouses.",
+    "context": "Dickens hated it; Oliver Twist (1838) also attacks the system."
+  },
+  "surplus-population": {
+    "term": "surplus population",
+    "no": "overskuddsbefolkning",
+    "definition": "People an economy supposedly has no use for.",
+    "context": "From Thomas Malthus, who argued population grows faster than food. Scrooge’s cruel use of the phrase comes back to haunt him in Stave III."
+  },
+  "links": {
+    "term": "links",
+    "no": "fakler",
+    "definition": "Torches made of tow and pitch.",
+    "context": "Boys earned pennies by carrying links in front of carriages in the fog."
+  },
+  "brazier": {
+    "term": "brazier",
+    "no": "glopanne",
+    "definition": "A metal basket holding burning coal, used for warmth outdoors.",
+    "context": "The ragged men gather round its warmth — a small picture of community."
+  },
+  "mansion-house": {
+    "term": "Mansion House",
+    "no": "Mansion House (borgermesterboligen)",
+    "definition": "The official home of the Lord Mayor of London.",
+    "context": "Contrast: the Lord Mayor has fifty cooks; the tailor stirs his pudding in a garret."
+  },
+  "garret": {
+    "term": "garret",
+    "no": "kvistrom, loftskammer",
+    "definition": "A small room right under the roof, often cold and cheap.",
+    "context": "Where the poorest Londoners lived."
+  },
+  "saint-dunstan": {
+    "term": "Saint Dunstan",
+    "no": "Sankt Dunstan",
+    "definition": "An English saint and blacksmith (900s).",
+    "context": "Legend says he seized the Devil by the nose with red-hot tongs."
+  },
+  "half-a-crown": {
+    "term": "half-a-crown",
+    "no": "en halv krone (2,5 shilling)",
+    "definition": "A coin worth two shillings and sixpence — one-eighth of a pound.",
+    "context": "The clerk earns fifteen shillings a week, so half-a-crown is almost a day’s pay."
+  },
+  "cornhill": {
+    "term": "Cornhill",
+    "no": "Cornhill",
+    "definition": "A street in the City of London, near the Royal Exchange.",
+    "context": "The clerk slides on the ice there like a schoolboy, in the middle of the business district."
+  },
+  "camden-town": {
+    "term": "Camden Town",
+    "no": "Camden Town",
+    "definition": "A district in north London, then on the edge of the city.",
+    "context": "Dickens lived there as a poor boy. It is where the clerk runs home to his family."
+  },
+  "blindmans-buff": {
+    "term": "blind man’s buff",
+    "no": "blindebukk",
+    "definition": "A game where a blindfolded player tries to catch the others.",
+    "context": "A favourite Victorian Christmas game. It will turn up again later in the book."
+  },
+  "chambers": {
+    "term": "chambers",
+    "no": "leilighet (ungkarsleilighet)",
+    "definition": "A set of rooms in a larger building, often rented by single men.",
+    "context": "Scrooge lives in Marley’s old rooms — he even inherited his home from him."
+  },
+  "fain": {
+    "term": "fain",
+    "no": "nødt til",
+    "definition": "Old word: obliged, or glad, to do something.",
+    "context": "Even Scrooge must feel his way in the dark yard."
+  },
+  "livery": {
+    "term": "the corporation, aldermen, and livery",
+    "no": "byens styre, rådmenn og laug",
+    "definition": "The government of the City of London and the members of its old trade guilds.",
+    "context": "A joke: City officials were thought to have even less imagination than Scrooge."
+  },
+  "pigtail": {
+    "term": "pigtail",
+    "no": "hårpisk",
+    "definition": "A plait of hair tied at the back of the head.",
+    "context": "Old-fashioned by 1843: Marley dresses like a man of the 1700s."
+  },
+  "coach-and-six": {
+    "term": "drive a coach-and-six through",
+    "no": "kjøre med seks hester gjennom",
+    "definition": "To find a huge loophole in a law.",
+    "context": "An old saying about badly written Acts of Parliament. Dickens jokes that the staircase is wide enough for a hearse."
+  },
+  "dip": {
+    "term": "dip",
+    "no": "talglys",
+    "definition": "A cheap candle made by dipping a wick in tallow.",
+    "context": "Scrooge will not pay for good light."
+  },
+  "gruel": {
+    "term": "gruel",
+    "no": "havresuppe, velling",
+    "definition": "A thin porridge of oats boiled in water or milk.",
+    "context": "Food for the sick and the poor. Rich Scrooge eats like a pauper."
+  },
+  "hob": {
+    "term": "hob",
+    "no": "kokeplate ved peisen",
+    "definition": "A shelf beside a fireplace for keeping a pan warm.",
+    "context": "Scrooge’s supper waits on the hob of his tiny fire."
+  },
+  "cravat": {
+    "term": "cravat",
+    "no": "halsbind",
+    "definition": "A neck-cloth worn by gentlemen, like an early tie.",
+    "context": "Scrooge takes off his day clothes piece by piece — an ordinary, cosy routine before the terror begins."
+  },
+  "dutch-tiles": {
+    "term": "Dutch tiles",
+    "no": "nederlandske fliser",
+    "definition": "Blue-and-white tiles from Delft, often showing Bible scenes.",
+    "context": "Popular around fireplaces in the 1600s and 1700s."
+  },
+  "prophets-rod": {
+    "term": "the ancient Prophet’s rod",
+    "no": "Arons stav",
+    "definition": "In Exodus, Aaron’s staff turns into a snake and swallows the staffs of Pharaoh’s magicians.",
+    "context": "Marley’s face “swallows up” all the other pictures in the same way."
+  },
+  "bowels": {
+    "term": "no bowels",
+    "no": "uten hjerte",
+    "definition": "Without pity. The bowels were once thought to be the seat of compassion.",
+    "context": "A dark joke: Marley is now transparent, so Scrooge can see he literally has no bowels."
+  },
+  "shade": {
+    "term": "shade",
+    "no": "gjenferd, skygge",
+    "definition": "A ghost.",
+    "context": "Scrooge nearly says “to a shade” (to a tiny degree) but makes a pun instead."
+  },
+  "waggish": {
+    "term": "waggish",
+    "no": "spøkefull",
+    "definition": "Playful and fond of jokes.",
+    "context": "Scrooge’s jokes are not real fun but a way of hiding his fear."
+  },
+  "very-deuce": {
+    "term": "play the very deuce with",
+    "no": "gjøre det helt av med",
+    "definition": "To cause great trouble or harm. “The deuce” is a polite word for the Devil.",
+    "context": "Scrooge feels that silence would be unbearable, so he keeps talking."
+  },
+  "fettered": {
+    "term": "fettered",
+    "no": "lenket",
+    "definition": "Bound with chains or shackles.",
+    "context": "Scrooge sees the chain but does not yet see that he is “fettered” too."
+  },
+  "fathoms": {
+    "term": "fathom",
+    "no": "favn",
+    "definition": "A unit of length (about 1.8 metres), used for ropes and the depth of water.",
+    "context": "Scrooge looks for fifty or sixty fathoms of chain around himself — over 100 metres."
+  },
+  "breeches": {
+    "term": "breeches",
+    "no": "knebukser",
+    "definition": "Trousers ending just below the knee.",
+    "context": "Hands in pockets is Scrooge’s thinking pose — perhaps he is reaching for his money."
+  },
+  "the-ward": {
+    "term": "the Ward",
+    "no": "bydelens vakthold",
+    "definition": "The local district of the City and its officials.",
+    "context": "A joke: the ghost is so noisy that the neighbourhood could take it to court for disturbing the peace."
+  },
+  "wise-men": {
+    "term": "the Wise Men",
+    "no": "de vise menn",
+    "definition": "The three magi who followed a star to find the baby Jesus.",
+    "context": "The star led them to “a poor abode”. Marley never looked up to see the poor around him."
+  },
+  "penance": {
+    "term": "penance",
+    "no": "botsøvelse",
+    "definition": "Suffering accepted as punishment for wrongdoing.",
+    "context": "Part of Marley’s punishment is to watch Scrooge, unseen, making the same mistakes."
+  },
+  "thankee": {
+    "term": "Thank’ee",
+    "no": "takk skal du ha",
+    "definition": "A casual way of saying “thank you”.",
+    "context": "Scrooge is polite to the ghost for the first time."
+  },
+  "dirge": {
+    "term": "dirge",
+    "no": "sorgsang",
+    "definition": "A slow, sad song for the dead.",
+    "context": "Marley joins the ghosts outside in a song of regret."
   }
 }

@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import { getStave } from '../../content';
 import { renderApp } from '../../test/render';
 
 describe('header og navigasjon', () => {
@@ -25,7 +26,7 @@ describe('header og navigasjon', () => {
 
   it('viser seksjoner med notater og drop cap på første avsnitt', () => {
     renderApp();
-    expect(screen.getAllByRole('complementary')).toHaveLength(3);
+    expect(screen.getAllByRole('complementary')).toHaveLength(getStave(1)!.sections.length);
     expect(document.querySelector('.para.drop')).toHaveTextContent(/^Marley was dead/);
     expect(document.querySelectorAll('.para.drop')).toHaveLength(1);
   });

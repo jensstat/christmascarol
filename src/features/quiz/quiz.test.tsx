@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import { getStave } from '../../content';
 import { renderApp } from '../../test/render';
 
 describe('quiz', () => {
@@ -16,8 +17,10 @@ describe('quiz', () => {
   it('teller riktige svar og kan prøves på nytt', async () => {
     const { user } = renderApp();
     const groups = screen.getAllByRole('group');
-    for (const g of groups) await user.click(within(g).getAllByRole('button')[1]!);
-    expect(screen.getByText('You got 3 of 3 right.')).toBeInTheDocument();
+    const quiz = getStave(1)!.quiz;
+    for (const [i, g] of groups.entries())
+      await user.click(within(g).getAllByRole('button')[quiz[i]!.answer]!);
+    expect(screen.getByText(`You got ${quiz.length} of ${quiz.length} right.`)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Try again' }));
     expect(screen.queryByText(/You got/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Correct!/)).not.toBeInTheDocument();

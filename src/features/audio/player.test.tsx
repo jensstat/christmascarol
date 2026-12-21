@@ -1,4 +1,5 @@
 import { act, screen } from '@testing-library/react';
+import { getStave } from '../../content';
 import { renderApp } from '../../test/render';
 import { sentences } from './speech';
 
@@ -56,9 +57,10 @@ describe('spiller', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '2');
     screen.getByRole('slider').focus();
     await user.keyboard('{End}');
-    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '7');
+    const total = getStave(1)!.sections.reduce((n, s) => n + s.paragraphs.length, 0);
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', String(total));
     await user.keyboard('{ArrowLeft}');
-    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '6');
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', String(total - 1));
   });
 
   it('bytter fart mellom 1×, 1,25× og 1,5×', async () => {
