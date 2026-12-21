@@ -940,5 +940,113 @@
     "no": "viske ut",
     "definition": "Wipe away, as with a wet sponge on a slate.",
     "context": "Scrooge begs to wipe his name off the stone."
+  },
+  "laocoon": {
+    "term": "Laocoön",
+    "no": "Laokoon",
+    "definition": "A priest in Greek legend who was strangled with his sons by giant sea serpents. A famous ancient statue shows them twisting in the snakes’ coils.",
+    "context": "Scrooge gets so tangled in his stockings that he looks like the statue."
+  },
+  "prize-turkey": {
+    "term": "prize turkey",
+    "no": "premiekalkun",
+    "definition": "The finest turkey in the shop, often shown in the window.",
+    "context": "Turkey was a luxury in 1843; most families, like the Cratchits, had goose."
+  },
+  "my-buck": {
+    "term": "my buck",
+    "no": "kompis",
+    "definition": "Old slang for a lively young man: “my lad”.",
+    "context": "Scrooge is enjoying himself enormously."
+  },
+  "walk-er": {
+    "term": "Walker!",
+    "no": "Den er god!",
+    "definition": "Victorian slang meaning “I don’t believe you!” or “Pull the other one!”",
+    "context": "The boy cannot believe this old man is serious."
+  },
+  "joe-miller": {
+    "term": "Joe Miller",
+    "no": "Joe Miller",
+    "definition": "An 18th-century comic actor whose name was given to a famous joke book.",
+    "context": "A “Joe Miller” came to mean an old joke."
+  },
+  "sealing-wax": {
+    "term": "sealing-wax",
+    "no": "segllakk",
+    "definition": "Wax melted to seal letters; it came in thin, brittle sticks.",
+    "context": "The turkey is so heavy its legs would snap like sticks of it."
+  },
+  "cab": {
+    "term": "cab",
+    "no": "drosje",
+    "definition": "A horse-drawn carriage for hire.",
+    "context": "Scrooge, who once grudged coal, pays for a cab for a turkey."
+  },
+  "sticking-plaister": {
+    "term": "sticking-plaister",
+    "no": "plaster",
+    "definition": "An old spelling of sticking plaster: a sticky bandage.",
+    "context": "Scrooge is shaking so much he might cut himself shaving, and he would not mind."
+  },
+  "farthing": {
+    "term": "farthing",
+    "no": "kvartpenny",
+    "definition": "The smallest English coin, a quarter of a penny.",
+    "context": "“Not a farthing less.”"
+  },
+  "back-payments": {
+    "term": "back-payments",
+    "no": "etterbetaling",
+    "definition": "Money owed from the past and paid late.",
+    "context": "Scrooge is making up for all the years he gave nothing."
+  },
+  "munificence": {
+    "term": "munificence",
+    "no": "gavmildhet",
+    "definition": "Great generosity.",
+    "context": "The gentleman cannot even finish the word before Scrooge stops him."
+  },
+  "unanimity": {
+    "term": "unanimity",
+    "no": "enighet",
+    "definition": "Everyone agreeing.",
+    "context": "Everyone at Fred’s party agrees: wonderful."
+  },
+  "strait-waistcoat": {
+    "term": "strait-waistcoat",
+    "no": "tvangstrøye",
+    "definition": "A jacket with long sleeves tied behind the back, used to restrain violent patients.",
+    "context": "Bob thinks his master has gone mad."
+  },
+  "smoking-bishop": {
+    "term": "smoking bishop",
+    "no": "varm krydret portvin",
+    "definition": "A hot punch of port wine, oranges, sugar and spices.",
+    "context": "A favourite Victorian Christmas drink. Dickens names it in the last speech of the story."
+  },
+  "coal-scuttle": {
+    "term": "coal-scuttle",
+    "no": "kullbøtte",
+    "definition": "A metal bucket for carrying coal to the fire.",
+    "context": "In Stave I, Scrooge kept the coal-box in his own room. Now Bob may buy another one."
+  },
+  "dot-another-i": {
+    "term": "before you dot another i",
+    "no": "før du setter prikken over en eneste i",
+    "definition": "Before you write another letter, right now.",
+    "context": "Bob is a copying clerk; dotting i’s is his work."
+  },
+  "borough": {
+    "term": "borough",
+    "no": "bydel, kommune",
+    "definition": "A town or district with its own council.",
+    "context": "Scrooge becomes as good a man as any city, town or borough knew."
+  },
+  "total-abstinence": {
+    "term": "the Total Abstinence Principle",
+    "no": "totalavholdsprinsippet",
+    "definition": "The rule of the temperance movement: never drink alcohol at all.",
+    "context": "A joke: Scrooge gives up spirits, meaning ghosts, not drink."
   }
 }
