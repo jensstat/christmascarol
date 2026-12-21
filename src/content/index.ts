@@ -31,3 +31,32 @@ export function isAvailable(n: number): boolean {
 export function paragraphId(sectionId: string, index: number): string {
   return `${sectionId}-${index + 1}`;
 }
+
+export interface ParagraphInfo {
+  stave: number;
+  staveTitle: string;
+  sectionTitle: string;
+  text: string;
+  /** Avsnittets plass i staven, fra 0, til sortering */
+  order: number;
+}
+
+/** Slår opp et avsnitt fra id-en, til «Continue reading» og bokmerkelisten. */
+export function findParagraph(stave: number, id: string): ParagraphInfo | undefined {
+  const st = staves.get(stave);
+  if (!st) return undefined;
+  let order = 0;
+  for (const section of st.sections) {
+    const i = section.paragraphs.findIndex((_, pi) => paragraphId(section.id, pi) === id);
+    if (i >= 0)
+      return {
+        stave,
+        staveTitle: st.title,
+        sectionTitle: section.title,
+        text: section.paragraphs[i]!,
+        order: order + i,
+      };
+    order += section.paragraphs.length;
+  }
+  return undefined;
+}

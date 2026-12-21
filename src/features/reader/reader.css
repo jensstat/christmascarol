@@ -544,3 +544,25 @@
   font: 16px var(--font-serif);
   cursor: pointer;
 }
+
+/* Bokmerket avsnitt: et lite merke i venstremargen. */
+.bm {
+  position: absolute;
+  left: -26px;
+  top: 0.45em;
+  color: var(--acc);
+  line-height: 0;
+}
+
+@media (hover: hover) and (min-width: 1321px) {
+  /* «Listen from here» står til venstre på så brede skjermer; merket står utenfor den. */
+  .bm {
+    left: -66px;
+  }
+}
+
+@media (max-width: 900px) {
+  .bm {
+    left: -14px;
+  }
+}

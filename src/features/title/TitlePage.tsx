@@ -1,13 +1,32 @@
 import { Fragment, useEffect } from 'react';
 import { Link } from 'react-router';
 import front from '../../content/front.json';
-import { isAvailable, toc } from '../../content';
+import { findParagraph, isAvailable, toc } from '../../content';
+import { plainText } from '../../lib/markup';
+import { useReading, type Place } from '../../store/reading';
 import './title.css';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 
 /** Tittelside med Dickens’ eget forord fra førsteutgaven, ordrett. */
+/** De første ordene i avsnittet, så man kjenner igjen stedet. */
+function excerpt(text: string, words = 14): string {
+  const all = plainText(text).split(/\s+/);
+  return all.length > words ? `${all.slice(0, words).join(' ')} …` : all.join(' ');
+}
+
+const href = (p: Place) => `/stave/${p.stave}#${p.id}`;
+
 export function TitlePage() {
+  const last = useReading((s) => s.last);
+  const bookmarks = useReading((s) => s.bookmarks);
+  const removeBookmark = useReading((s) => s.removeBookmark);
+  const lastInfo = last ? findParagraph(last.stave, last.id) : undefined;
+  // Bokmerker i lesorden; de som ikke lenger finnes i teksten, hoppes over.
+  const marks = bookmarks
+    .map((b) => ({ b, info: findParagraph(b.stave, b.id) }))
+    .filter((m) => m.info)
+    .sort((x, y) => x.b.stave - y.b.stave || x.info!.order - y.info!.order);
   useEffect(() => {
     document.title = 'A Christmas Carol';
     window.scrollTo(0, 0);
@@ -46,9 +65,47 @@ export function TitlePage() {
         </ol>
       </nav>
 
-      <p className="begin">
-        <Link to="/stave/1">Begin reading</Link>
-      </p>
+      {last && lastInfo ? (
+        <div className="begin">
+          <Link to={href(last)}>Continue reading</Link>
+          <p className="where">
+            Stave {ROMAN[last.stave - 1]}, {lastInfo.sectionTitle}
+          </p>
+          <p className="restart">
+            or <Link to="/stave/1">start from the beginning</Link>
+          </p>
+        </div>
+      ) : (
+        <p className="begin">
+          <Link to="/stave/1">Begin reading</Link>
+        </p>
+      )}
+
+      {marks.length > 0 && (
+        <section className="bookmarks" aria-labelledby="bookmarks">
+          <h2 id="bookmarks">Bookmarks</h2>
+          <ul>
+            {marks.map(({ b, info }) => (
+              <li key={`${b.stave}-${b.id}`}>
+                <Link to={href(b)}>
+                  <span className="num">
+                    Stave {ROMAN[b.stave - 1]}, {info!.sectionTitle}
+                  </span>
+                  <span className="ex">{excerpt(info!.text)}</span>
+                </Link>
+                <button
+                  type="button"
+                  className="rm"
+                  aria-label={`Remove bookmark: Stave ${ROMAN[b.stave - 1]}, ${info!.sectionTitle}`}
+                  onClick={() => removeBookmark(b)}
+                >
+                  Remove
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <footer className="credits">
         <dl>
