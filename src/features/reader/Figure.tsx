@@ -35,7 +35,11 @@ function Picture({ ill }: { ill: Illustration }) {
 export function Figure({ illustration: ill }: { illustration: Illustration }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <figure className={ill.width > ill.height ? 'fig wide' : 'fig'}>
+    <figure
+      className={['fig', ill.plate ? 'plate' : 'side', ill.width > ill.height && 'wide']
+        .filter(Boolean)
+        .join(' ')}
+    >
       <button
         type="button"
         className="fig-open"
@@ -79,15 +83,16 @@ export function Figure({ illustration: ill }: { illustration: Illustration }) {
 }
 
 /**
- * Bildene som står foran ett avsnitt. Flere tegnere har ofte tegnet samme øyeblikk;
- * da står bildene side om side i én rad i stedet for etter hverandre i teksten.
+ * Bildene som står foran ett avsnitt. På brede skjermer står de i høyremargen ved siden av
+ * avsnittet (unntatt de store fargeplansjene). Ellers står de i teksten, og flere bilder av
+ * samme øyeblikk står side om side i én rad.
  */
 export function Figures({ illustrations, at }: { illustrations?: Illustration[]; at: number }) {
   const here = illustrations?.filter((ill) => ill.at === at) ?? [];
   if (here.length === 0) return null;
-  if (here.length === 1) return <Figure illustration={here[0]!} />;
+  const cols = here.length === 1 ? 1 : here.length === 3 ? 3 : 2;
   return (
-    <div className={`fig-row cols-${here.length === 3 ? 3 : 2}`}>
+    <div className={`figs cols-${cols}`}>
       {here.map((ill) => (
         <Figure key={ill.file} illustration={ill} />
       ))}

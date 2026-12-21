@@ -93,13 +93,17 @@
 }
 
 .reader {
+  /* Linjelengden: omtrent 76 tegn i brødteksten, og den følger skriftstørrelsen. */
+  --measure: calc(var(--fs) * 37.3);
+  --side: 300px;
+  --side-gap: 48px;
   max-width: 1480px;
   margin: 0 auto;
   padding: 28px 16px calc(var(--player-h) + 48px);
 }
 
 .head {
-  max-width: 76ch;
+  max-width: var(--measure);
   margin: 24px auto 56px;
   text-align: center;
 }
@@ -127,7 +131,7 @@
 .sec {
   /* Teksten står midt på siden. Høyremargen er bare for marginnotatene, når de er slått på. */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 76ch) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure)) minmax(0, 1fr);
   padding: 0;
   scroll-margin-top: var(--header-h);
 }
@@ -146,7 +150,7 @@
 /* For smalt til notater i margen: teksten og notatene deler plassen, fortsatt midtstilt. */
 @media (min-width: 901px) and (max-width: 1420px) {
   .reader:not(.nonotes) .sec {
-    grid-template-columns: minmax(0, 76ch) 260px;
+    grid-template-columns: minmax(0, var(--measure)) 260px;
     justify-content: center;
     column-gap: 40px;
   }
@@ -181,34 +185,88 @@
   text-align: center;
 }
 
-/* Samme øyeblikk tegnet av flere: side om side. */
-.fig-row {
+/* I teksten: flere bilder av samme øyeblikk står side om side. */
+.figs.cols-2,
+.figs.cols-3 {
   display: grid;
   gap: 28px 24px;
   align-items: start;
   margin: 2em 0 2.2em;
 }
 
-.fig-row.cols-2 {
+.figs.cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.fig-row.cols-3 {
+.figs.cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.fig-row .fig {
+.figs.cols-2 .fig,
+.figs.cols-3 .fig {
   margin: 0;
   max-width: none;
 }
 
-.fig-row figcaption {
+.figs.cols-2 figcaption,
+.figs.cols-3 figcaption {
   font-size: 13px;
 }
 
 @media (max-width: 600px) {
-  .fig-row.cols-3 {
+  .figs.cols-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Brede skjermer uten marginnotater: bildene står i høyremargen ved siden av avsnittet de viser,
+ * som marginalia i en bok. Teksten og margen står samlet midt på siden. Fargeplansjene står
+ * fortsatt stort i teksten. Når notatene er slått på, tar de margen, og bildene står i teksten.
+ */
+@media (min-width: 1200px) {
+  .reader.nonotes .sec {
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, var(--measure)) calc(var(--side) + var(--side-gap))
+      minmax(0, 1fr);
+  }
+
+  .reader.nonotes .head,
+  .reader.nonotes .next-stave,
+  .reader.nonotes .the-end {
+    max-width: calc(var(--measure) + var(--side) + var(--side-gap));
+    padding-right: calc(var(--side) + var(--side-gap));
+  }
+
+  .reader.nonotes .figs {
+    display: contents;
+  }
+
+  .reader.nonotes .figs .fig.plate {
+    margin: 2em auto 2.2em;
+    max-width: min(100%, 440px);
+  }
+
+  .reader.nonotes .figs .fig.plate.wide {
+    max-width: min(100%, 640px);
+  }
+
+  .reader.nonotes .figs .fig.plate figcaption {
+    font-size: 15px;
+  }
+
+  .reader.nonotes .fig.side {
+    float: right;
+    clear: right;
+    width: var(--side);
+    max-width: none;
+    margin: 6px calc(-1 * (var(--side) + var(--side-gap))) 28px 0;
+    text-align: left;
+  }
+
+  .reader.nonotes .fig.side figcaption {
+    margin-top: 8px;
+    font-size: 13px;
   }
 }
 
@@ -244,7 +302,7 @@
 
 .txt {
   font: var(--fs) / 1.75 var(--font-serif);
-  max-width: 76ch;
+  max-width: var(--measure);
 }
 
 .txt h2 {
@@ -377,7 +435,7 @@
 }
 
 .next-stave {
-  max-width: 76ch;
+  max-width: var(--measure);
   margin: 72px auto 0;
   text-align: center;
 }
@@ -404,7 +462,7 @@
 }
 
 .the-end {
-  max-width: 76ch;
+  max-width: var(--measure);
   margin: 72px auto 0;
   text-align: center;
 }

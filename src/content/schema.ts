@@ -26,6 +26,8 @@ export const illustrationSchema = z.strictObject({
   height: z.number().int().positive(),
   /** Hvem som tegnet bildet. Uten feltet: John Leech, førsteutgaven 1843. */
   artist: z.enum(['leech', 'eytinge', 'abbey', 'barnard', 'williams', 'furniss', 'rackham']).optional(),
+  /** De store fargeplansjene (Leech og Rackham) står alltid i teksten. De andre står i høyremargen når det er plass. */
+  plate: z.boolean().optional(),
   /**
    * For skanninger fra Victorian Web: hvem som skannet bildet, og siden det ligger på.
    * Vilkårene deres krever at begge vises ved bildet.

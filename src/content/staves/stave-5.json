@@ -155,15 +155,16 @@
           "alt": "A colour plate. Scrooge peers shyly round the door of a warm dining-room, and Fred and his young wife, in a white dress with a pink sash, come towards him with open arms past a table laid with fruit.",
           "width": 415,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 10,
           "file": "abbey-your-uncle-scrooge.jpg",
           "title": "“It’s I. Your uncle Scrooge. I have come to dinner. Will you let me in, Fred?”",
           "alt": "A wood engraving. Scrooge, holding his hat, peeps smiling round the edge of a door. Fred strides towards him with both arms held out, and Fred’s wife stands behind him by a chair, looking surprised.",
-          "width": 1000,
-          "height": 788,
+          "width": 800,
+          "height": 630,
           "artist": "abbey",
           "scan": {
             "by": "The Victorian Web",
@@ -188,7 +189,8 @@
           "alt": "A colour plate. In the counting-house, Scrooge leans forward with a pen in one hand and a sly smile, while Bob Cratchit shrinks back against the door, alarmed.",
           "width": 488,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 9,
@@ -209,7 +211,8 @@
           "title": "Scrooge and Bob Cratchit",
           "width": 415,
           "height": 478,
-          "alt": "In a room hung with holly and mistletoe, a smiling Scrooge ladles hot punch from a bowl by the fire. Bob Cratchit sits at a small table beside him, glass in hand, looking pleased and a little surprised."
+          "alt": "In a room hung with holly and mistletoe, a smiling Scrooge ladles hot punch from a bowl by the fire. Bob Cratchit sits at a small table beside him, glass in hand, looking pleased and a little surprised.",
+          "plate": true
         }
       ],
       "paragraphs": [

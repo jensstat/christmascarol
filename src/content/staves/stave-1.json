@@ -124,8 +124,8 @@
           "file": "furniss-scrooge-objects-to-christmas.jpg",
           "title": "Scrooge Objects to Christmas",
           "alt": "A pen drawing of several scenes on one page. Scrooge, hunched over his desk, glares at the two portly gentlemen; his nephew Fred walks away hat in hand; Bob Cratchit warms his hands in his tiny office; and at the top a pudding-man is tossed upside down beside a sprig of holly, while ghostly figures dance.",
-          "width": 656,
-          "height": 1000,
+          "width": 525,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
@@ -210,8 +210,8 @@
           "file": "eytinge-the-philanthropists.jpg",
           "title": "The Philanthropists",
           "alt": "A wood engraving. Two portly gentlemen stand in Scrooge’s office, one with spectacles and his hat in his hand, the other writing in a notebook. Scrooge sits at his desk with a quill in his mouth and looks at them coldly.",
-          "width": 734,
-          "height": 994,
+          "width": 591,
+          "height": 800,
           "artist": "eytinge",
           "scan": {
             "by": "Philip V. Allingham",
@@ -257,8 +257,8 @@
           "file": "barnard-its-not-convenient.jpg",
           "title": "“It’s not convenient,” said Scrooge",
           "alt": "A wood engraving. In the bare counting-house by a frosty window, Scrooge, in a broad-brimmed hat with his umbrella behind his back, leans towards Bob Cratchit and glares. Bob, hat in hand and his worn comforter hanging down, looks back nervously.",
-          "width": 778,
-          "height": 1000,
+          "width": 622,
+          "height": 800,
           "artist": "barnard",
           "scan": {
             "by": "Philip V. Allingham",
@@ -272,15 +272,16 @@
           "alt": "A colour plate. Under a lit street lamp, a grinning Bob Cratchit in a tall hat slides along the icy pavement arm in arm with a row of boys in caps and red scarves, while an old man with a stick and umbrella looks on.",
           "width": 433,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 8,
           "file": "abbey-a-slide-on-cornhill.jpg",
           "title": "Went down a slide on Cornhill twenty times, in honour of its being Christmas Eve",
           "alt": "A wood engraving. On a dark street, Bob Cratchit in a tall hat and a long comforter slides along the icy pavement among a crowd of boys, who wave their caps and cheer, while passers-by look in at a lit shop window.",
-          "width": 1000,
-          "height": 797,
+          "width": 800,
+          "height": 638,
           "artist": "abbey",
           "scan": {
             "by": "Philip V. Allingham",
@@ -312,8 +313,8 @@
           "file": "furniss-scrooges-solitary-dinner.jpg",
           "title": "Scrooge’s Solitary Dinner",
           "alt": "A pen drawing of several scenes on one page. Scrooge eats his dinner alone in a high-backed tavern seat with his newspaper and banker’s book. Around him, Bob Cratchit leaps along the street with his comforter flying, a boy sings a carol through the keyhole, a poor mother holds her baby, and a church tower rises in the fog.",
-          "width": 689,
-          "height": 1000,
+          "width": 551,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
@@ -325,8 +326,8 @@
           "file": "furniss-the-ghostly-knocker.jpg",
           "title": "The Ghostly Knocker",
           "alt": "A pen drawing. Scrooge, in his top hat and long coat, steps back from his door with his key held out, staring up at the knocker, which has become Marley’s huge, pale face with spectacles pushed up on its forehead. The sign beside the door reads “Scrooge and Marley”.",
-          "width": 716,
-          "height": 1100,
+          "width": 521,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
@@ -370,7 +371,8 @@
           "alt": "A colour plate. Scrooge, still in his hat and greatcoat, creeps along a dim passage and reaches a bony hand towards his red dressing-gown, which hangs on a hook against the wall like a figure standing in the shadows.",
           "width": 410,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         }
       ]
     },
@@ -388,15 +390,16 @@
           "title": "Marley’s Ghost",
           "width": 517,
           "height": 712,
-          "alt": "Scrooge, in nightcap and dressing-gown, sits rigid in his armchair by the fire with his bowl of gruel. Across the room, beside a candle on a small table, stands Marley’s Ghost, wrapped in a long chain hung with cash-boxes and keys."
+          "alt": "Scrooge, in nightcap and dressing-gown, sits rigid in his armchair by the fire with his bowl of gruel. Across the room, beside a candle on a small table, stands Marley’s Ghost, wrapped in a long chain hung with cash-boxes and keys.",
+          "plate": true
         },
         {
           "at": 5,
           "file": "barnard-marleys-ghost.jpg",
           "title": "Marley’s Ghost",
           "alt": "A wood engraving. Scrooge, in nightcap and dressing-gown, sits by a small table with a candle and gapes. Before him stands Marley’s Ghost, pale and glowing, with a bandage tied round his head and his long chain of cash-boxes, keys and padlocks piled on the floor beside him.",
-          "width": 782,
-          "height": 999,
+          "width": 626,
+          "height": 800,
           "artist": "barnard",
           "scan": {
             "by": "Philip V. Allingham",
@@ -408,8 +411,8 @@
           "file": "furniss-marleys-ghost.jpg",
           "title": "Marley’s Ghost",
           "alt": "A pen drawing. Scrooge, in nightcap and dressing-gown, cowers in his armchair by the fireplace next to his bowl of gruel and a candle. Marley’s Ghost, white and see-through, stands stiffly beside the table with a bandage round his jaw, his long chain of keys and cash-boxes lying on the floor.",
-          "width": 650,
-          "height": 966,
+          "width": 538,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
@@ -473,15 +476,16 @@
           "alt": "A colour plate. Marley’s Ghost, pale green and transparent, stands in Scrooge’s room with one hand raised high and the other at his chin, cash-boxes and ledgers hanging from his chain. Scrooge, in a red patterned dressing-gown and nightcap, sits in his armchair and eyes him sourly.",
           "width": 448,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 0,
           "file": "abbey-what-do-you-want-with-me.jpg",
           "title": "“What do you want with me?”",
           "alt": "A wood engraving. Marley’s Ghost, transparent and outlined in white, stands on the bare floorboards with his chain trailing behind him. Scrooge, in nightcap and dressing-gown, sits in a high-backed chair by the tiled fireplace with his saucepan of gruel, staring at him.",
-          "width": 1000,
-          "height": 688,
+          "width": 800,
+          "height": 550,
           "artist": "abbey",
           "scan": {
             "by": "Philip V. Allingham",
@@ -598,7 +602,8 @@
           "alt": "A colour plate. Grey, ghostly old men laden with chains, safes and cash-boxes tumble through the air past a brick house, wringing their hands. Above, Scrooge watches from a lit window with his arms folded.",
           "width": 461,
           "height": 600,
-          "artist": "rackham"
+          "artist": "rackham",
+          "plate": true
         },
         {
           "at": 5,
@@ -606,15 +611,16 @@
           "title": "Ghosts of Departed Usurers",
           "width": 408,
           "height": 583,
-          "alt": "A crowd of wailing ghosts drifts through the night sky beside a church railing. In front, a stout old ghost has an iron safe chained to his ankle. Below him, a poor woman sits huddled on a doorstep with her baby."
+          "alt": "A crowd of wailing ghosts drifts through the night sky beside a church railing. In front, a stout old ghost has an iron safe chained to his ankle. Below him, a poor woman sits huddled on a doorstep with her baby.",
+          "plate": true
         },
         {
           "at": 5,
           "file": "furniss-phantoms-in-the-street.jpg",
           "title": "Phantoms in the Street",
           "alt": "A pen and wash drawing. Grey ghosts tumble through the foggy air above a street, one dragging a heavy iron safe. Below, Scrooge hurries away bent double, while a poor woman with a baby huddles on a doorstep beside a thin dog.",
-          "width": 705,
-          "height": 1100,
+          "width": 513,
+          "height": 800,
           "artist": "furniss",
           "scan": {
             "by": "Philip V. Allingham",
