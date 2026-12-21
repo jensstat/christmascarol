@@ -1,0 +1,4 @@
+#!/bin/sh
+# Formaterer og linter filene som committes. Slå på med:
+#   git config core.hooksPath .githooks
+exec npx --no-install lint-staged

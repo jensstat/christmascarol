@@ -1,6 +1,6 @@
 # A Christmas Carol reader
 
-Interaktiv leser for Charles Dickens' *A Christmas Carol* (Stave I – «Marley's Ghost»).
+Interaktiv leser for Charles Dickens' _A Christmas Carol_ (Stave I – «Marley's Ghost»).
 
 ## Funksjoner
 
