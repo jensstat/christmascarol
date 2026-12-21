@@ -4,6 +4,7 @@ import type { Illustration } from '../../content';
 const dir = `${import.meta.env.BASE_URL}illustrations/`;
 
 const CREDIT = {
+  dickens: 'Dickens’ manuscript, 1843',
   leech: 'John Leech, 1843',
   eytinge: 'Sol Eytinge Jr., 1868',
   abbey: 'E. A. Abbey, 1876',

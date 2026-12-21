@@ -24,8 +24,10 @@ export const illustrationSchema = z.strictObject({
   alt: nonEmpty,
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  /** Hvem som tegnet bildet. Uten feltet: John Leech, førsteutgaven 1843. */
-  artist: z.enum(['leech', 'eytinge', 'abbey', 'barnard', 'williams', 'furniss', 'rackham']).optional(),
+  /** Hvem som tegnet bildet (`dickens` = en side av manuset). Uten feltet: John Leech, førsteutgaven 1843. */
+  artist: z
+    .enum(['dickens', 'leech', 'eytinge', 'abbey', 'barnard', 'williams', 'furniss', 'rackham'])
+    .optional(),
   /** De store fargeplansjene (Leech og Rackham) står alltid i teksten. De andre står i høyremargen når det er plass. */
   plate: z.boolean().optional(),
   /**

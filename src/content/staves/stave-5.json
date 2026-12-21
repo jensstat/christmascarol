@@ -68,7 +68,17 @@
         "The boy was off like a shot. He must have had a steady hand at a trigger who could have got a shot off half so fast.",
         "“I’ll send it to Bob Cratchit’s!” whispered Scrooge, rubbing his hands, and splitting with a laugh. “He sha’n’t know who sends it. It’s twice the size of Tiny Tim. {joe-miller|Joe Miller} never made such a joke as sending it to Bob’s will be!”"
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 0,
+          "file": "manuscript-page-62.jpg",
+          "title": "Page 62",
+          "alt": "Page 62 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “He was checked in his transports by the churches …”",
+          "width": 491,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "a-wonderful-knocker",
@@ -123,7 +133,17 @@
         "“Thank’ee,” said Scrooge. “I am much obliged to you. I thank you fifty times. Bless you!”",
         "He went to church, and walked about the streets, and watched the people hurrying to and fro, and patted children on the head, and questioned beggars, and looked down into the kitchens of houses, and up to the windows, and found that everything could yield him pleasure. He had never dreamed that any walk — that anything — could give him so much happiness. In the afternoon he turned his steps towards his nephew’s house."
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 4,
+          "file": "manuscript-page-64.jpg",
+          "title": "Page 64",
+          "alt": "Page 64 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “… Mr. Scrooge, are you serious?” “If you please,” said …”",
+          "width": 492,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "dinner-with-fred",
@@ -240,7 +260,17 @@
         "Scrooge was better than his word. He did it all, and infinitely more; and to Tiny Tim, who did NOT die, he was a second father. He became as good a friend, as good a master, and as good a man, as the good old city knew, or any other good old city, town, or {borough|borough}, in the good old world. Some people laughed to see the alteration in him, but he let them laugh, and little heeded them; for he was wise enough to know that nothing ever happened on this globe, for good, at which some people did not have their fill of laughter in the outset; and knowing that such as these would be blind anyway, he thought it quite as well that they should wrinkle up their eyes in grins, as have the malady in less attractive forms. His own heart laughed: and that was quite enough for him.",
         "He had no further intercourse with Spirits, but lived upon the {total-abstinence|Total Abstinence Principle}, ever afterwards; and it was always said of him, that he knew how to keep Christmas well, if any man alive possessed the knowledge. May that be truly said of us, and all of us! And so, as Tiny Tim observed, God bless Us, Every One!"
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 0,
+          "file": "manuscript-page-66.jpg",
+          "title": "Page 66 of 66",
+          "alt": "Page 66 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The last page, only partly filled, begins: “… that such as these would be blind anyway, he …”",
+          "width": 487,
+          "height": 265,
+          "artist": "dickens"
+        }
+      ]
     }
   ]
 }
