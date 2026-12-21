@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react';
 import { paragraphId, type Section } from '../../content';
 import { NotesPanel } from '../notes/NotesPanel';
-import { Figure } from './Figure';
+import { Figures } from './Figure';
 import { Paragraph } from './Paragraph';
 
 interface Props {
@@ -39,11 +39,7 @@ export function SectionView({ section, firstIndex }: Props) {
         )}
         {section.paragraphs.map((p, i) => (
           <Fragment key={i}>
-            {section.illustrations
-              ?.filter((ill) => ill.at === i)
-              .map((ill) => (
-                <Figure key={ill.file} illustration={ill} />
-              ))}
+            <Figures illustrations={section.illustrations} at={i} />
             <Paragraph
               id={paragraphId(section.id, i)}
               index={firstIndex + i}
@@ -52,11 +48,7 @@ export function SectionView({ section, firstIndex }: Props) {
             />
           </Fragment>
         ))}
-        {section.illustrations
-          ?.filter((ill) => ill.at === section.paragraphs.length)
-          .map((ill) => (
-            <Figure key={ill.file} illustration={ill} />
-          ))}
+        <Figures illustrations={section.illustrations} at={section.paragraphs.length} />
       </div>
       <NotesPanel id={notesId} section={section} open={notesOpen} />
     </section>

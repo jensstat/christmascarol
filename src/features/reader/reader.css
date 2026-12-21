@@ -93,14 +93,15 @@
 }
 
 .reader {
-  max-width: 1240px;
+  max-width: 1480px;
   margin: 0 auto;
   padding: 28px 16px calc(var(--player-h) + 48px);
 }
 
 .head {
-  max-width: 900px;
-  margin-bottom: 44px;
+  max-width: 76ch;
+  margin: 24px auto 56px;
+  text-align: center;
 }
 
 .head > p:first-child {
@@ -109,9 +110,11 @@
   font: 400 18px var(--font-serif);
 }
 
+/* Som kapitteltitler i en trykt bok: midtstilt og uten fet skrift. */
 .head h1 {
-  font: 600 clamp(34px, 6vw, 52px) / 1.05 var(--font-serif);
-  margin: 6px 0 10px;
+  font: 400 clamp(30px, 5vw, 44px) / 1.15 var(--font-serif);
+  margin: 8px 0 0;
+  text-wrap: balance;
 }
 
 .head .lede {
@@ -121,45 +124,42 @@
   margin: 0 0 10px;
 }
 
-.hint {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  color: var(--mute);
-  font-size: 14px;
-  max-width: 62ch;
-  margin: 14px 0 0;
-  padding: 10px 10px 10px 14px;
-  background: var(--chip);
-  border-radius: var(--radius-sm);
-}
-
-.hint p {
-  margin: 0;
-  padding-top: 2px;
-}
-
-.hint button {
-  flex: none;
-  min-height: 32px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--paper);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.g-sample {
-  border-bottom: 2px dotted var(--acc);
-}
-
 .sec {
+  /* Teksten står midt på siden. Høyremargen er bare for marginnotatene, når de er slått på. */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  column-gap: 40px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 76ch) minmax(0, 1fr);
   padding: 0;
   scroll-margin-top: var(--header-h);
+}
+
+.sec > .txt,
+.sec > .orn {
+  grid-column: 2;
+}
+
+.sec > .note {
+  grid-column: 3;
+  max-width: 260px;
+  margin-left: 40px;
+}
+
+/* For smalt til notater i margen: teksten og notatene deler plassen, fortsatt midtstilt. */
+@media (min-width: 901px) and (max-width: 1420px) {
+  .reader:not(.nonotes) .sec {
+    grid-template-columns: minmax(0, 76ch) 260px;
+    justify-content: center;
+    column-gap: 40px;
+  }
+
+  .reader:not(.nonotes) .sec > .txt,
+  .reader:not(.nonotes) .sec > .orn {
+    grid-column: 1;
+  }
+
+  .reader:not(.nonotes) .sec > .note {
+    grid-column: 2;
+    margin-left: 0;
+  }
 }
 
 .sec:first-of-type {
@@ -168,8 +168,6 @@
 
 /* Skille mellom seksjoner, som i en trykt bok. */
 .orn {
-  grid-column: 1 / -1;
-  max-width: 68ch;
   margin: 1em 0 1.8em;
   text-align: center;
   color: var(--mute);
@@ -183,6 +181,42 @@
   text-align: center;
 }
 
+/* Samme øyeblikk tegnet av flere: side om side. */
+.fig-row {
+  display: grid;
+  gap: 28px 24px;
+  align-items: start;
+  margin: 2em 0 2.2em;
+}
+
+.fig-row.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fig-row.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fig-row .fig {
+  margin: 0;
+  max-width: none;
+}
+
+.fig-row figcaption {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .fig-row.cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Liggende bilder får mer av kolonnebredden. */
+.fig.wide {
+  max-width: min(100%, 640px);
+}
+
 .fig img {
   display: block;
   width: 100%;
@@ -194,19 +228,23 @@
   filter: brightness(0.88);
 }
 
+.fig-scan {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .fig figcaption {
   margin-top: 10px;
   font: 15px/1.4 var(--font-serif);
   color: var(--mute);
 }
 
-.reader.nonotes .sec {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 .txt {
   font: var(--fs) / 1.75 var(--font-serif);
-  max-width: 68ch;
+  max-width: 76ch;
 }
 
 .txt h2 {
@@ -244,8 +282,7 @@
   float: left;
   line-height: 0.85;
   padding: 6px 8px 0 0;
-  color: var(--acc);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .lfh {
@@ -300,6 +337,14 @@
     gap: 8px;
   }
 
+  .sec > .txt,
+  .sec > .orn,
+  .sec > .note {
+    grid-column: 1;
+    margin-left: 0;
+    max-width: none;
+  }
+
   .para {
     margin-left: -8px;
   }
@@ -332,8 +377,9 @@
 }
 
 .next-stave {
-  max-width: 760px;
-  margin-top: 56px;
+  max-width: 76ch;
+  margin: 72px auto 0;
+  text-align: center;
 }
 
 .next-stave p {
@@ -344,7 +390,7 @@
 
 .next-stave a,
 .next-stave span {
-  font: 600 24px/1.25 var(--font-serif);
+  font: 400 24px/1.25 var(--font-serif);
 }
 
 .next-stave a {
@@ -358,8 +404,8 @@
 }
 
 .the-end {
-  max-width: 68ch;
-  margin-top: 64px;
+  max-width: 76ch;
+  margin: 72px auto 0;
   text-align: center;
 }
 

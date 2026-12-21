@@ -16,14 +16,11 @@ interface SettingsState {
   /** Om ordlisteordene er understreket og kan trykkes på. */
   wordHelp: boolean;
   rate: Rate;
-  /** Om bruksanvisningen øverst i staven er lukket. */
-  hintDismissed: boolean;
   setTheme: (theme: Theme) => void;
   setFontSize: (size: FontSize) => void;
   toggleNotes: () => void;
   setWordHelp: (on: boolean) => void;
   cycleRate: () => void;
-  dismissHint: () => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -34,13 +31,11 @@ export const useSettings = create<SettingsState>()(
       showNotes: false,
       wordHelp: true,
       rate: 1,
-      hintDismissed: false,
       setTheme: (theme) => set({ theme }),
       setFontSize: (fontSize) => set({ fontSize }),
       toggleNotes: () => set((s) => ({ showNotes: !s.showNotes })),
       setWordHelp: (wordHelp) => set({ wordHelp }),
       cycleRate: () => set((s) => ({ rate: RATES[(RATES.indexOf(s.rate) + 1) % RATES.length]! })),
-      dismissHint: () => set({ hintDismissed: true }),
     }),
     { name: 'carol-settings', version: 1 },
   ),

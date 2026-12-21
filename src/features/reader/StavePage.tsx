@@ -16,8 +16,6 @@ export function StavePage() {
   const entry = toc.find((s) => s.number === n);
   const stave = getStave(n);
   const showNotes = useSettings((s) => s.showNotes);
-  const hintDismissed = useSettings((s) => s.hintDismissed);
-  const dismissHint = useSettings((s) => s.dismissHint);
   const { hash } = useLocation();
   const paragraphs = useMemo(() => (stave ? flatten(stave) : []), [stave]);
 
@@ -62,19 +60,6 @@ export function StavePage() {
         <div className="head">
           <p>{label}</p>
           <h1>{stave.title}</h1>
-          <p className="lede">{stave.lede}</p>
-          {!hintDismissed && (
-            <div className="hint">
-              <p>
-                Tap any <span className="g-sample">underlined word</span> for a modern meaning, Norwegian
-                translation and historical context. Press play to hear the text read aloud — the paragraph
-                being read lights up.
-              </p>
-              <button type="button" onClick={dismissHint}>
-                Got it
-              </button>
-            </div>
-          )}
         </div>
         {stave.sections.map((section, i) => (
           <SectionView key={section.id} section={section} firstIndex={firstIndex[i]!} />

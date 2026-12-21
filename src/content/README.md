@@ -61,6 +61,18 @@ Project Gutenberg (ebook 24022). Rackham døde i 1939, så de er fri for opphavs
 Tittelen er Rackhams egen bildetekst der han har en; ellers linjen i teksten bildet hører til.
 Hvert bilde står foran avsnittet det viser.
 
+George Alfred Williams’ penntegninger fra 1905 (`williams-*.jpg`, `"artist": "williams"`) er fra Project Gutenberg
+(ebook 19337). Williams døde i 1932, så de er også fri for opphavsrett.
+
+Sol Eytinge Jr. (1868), E. A. Abbey (1876), Fred Barnard (1878) og Harry Furniss (1910) er hentet fra
+[The Victorian Web](https://victorianweb.org/victorian/authors/dickens/xmas/ccillustrations.html). Tegningene er
+fri for opphavsrett, men skanningene er deres. Vilkårene: bruk «for any scholarly or educational purpose» er
+tillatt uten å spørre, så lenge den som skannet bildet krediteres og bildet lenker til siden sin. Derfor har hvert
+av disse bildene feltet `scan` (`by` og `url`), og bildeteksten viser begge. Rene ornamenter og tittelsider er
+utelatt.
+
+Når flere tegnere har tegnet samme øyeblikk, står bildene ved samme avsnitt (`at`) og vises side om side.
+
 Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
 
 ## Lydbok
