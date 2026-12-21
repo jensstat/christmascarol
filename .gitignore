@@ -40,3 +40,6 @@ pnpm-debug.log*
 # Misc
 coverage/
 *.tmp
+
+# GitHub-token for Claude (finkornet, kun dette repoet)
+.gh-token

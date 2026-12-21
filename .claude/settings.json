@@ -22,8 +22,11 @@
       "Bash(brew *)"
     ]
   },
-  "sandbox": {
+    "sandbox": {
     "enabled": true,
-    "allowUnsandboxedCommands": false
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": ["registry.npmjs.org", "github.com", "api.github.com"]
+    }
   }
 }
