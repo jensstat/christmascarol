@@ -19,7 +19,11 @@ export function SectionView({ section, number, firstIndex }: Props) {
       <div className="txt">
         <h2 id={headingId}>
           <a href={`#${headingId}`} className="anchor">
-            {number}. {section.title}
+            <span className="n">
+              {number}
+              <span className="visually-hidden">.</span>
+            </span>
+            {section.title}
           </a>
         </h2>
         <button

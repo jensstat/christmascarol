@@ -12,7 +12,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 15px/1.5 var(--font-sans);
+  font: 15px/1.5 var(--font-serif);
   overflow-x: clip;
   transition: background 0.2s;
 }

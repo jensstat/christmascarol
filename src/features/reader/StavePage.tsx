@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { getStave, toc } from '../../content';
+import { getStave, isAvailable, toc } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
@@ -17,6 +17,8 @@ export function StavePage() {
   const entry = toc.find((s) => s.number === n);
   const stave = getStave(n);
   const showNotes = useSettings((s) => s.showNotes);
+  const hintDismissed = useSettings((s) => s.hintDismissed);
+  const dismissHint = useSettings((s) => s.dismissHint);
   const { hash } = useLocation();
   const paragraphs = useMemo(() => (stave ? flatten(stave) : []), [stave]);
 
@@ -37,6 +39,7 @@ export function StavePage() {
 
   if (!entry) return <NotFound />;
   const label = `Stave ${ROMAN[n - 1]}`;
+  const next = toc.find((s) => s.number === n + 1);
 
   if (!stave)
     return (
@@ -61,16 +64,33 @@ export function StavePage() {
           <p>{label}</p>
           <h1>{stave.title}</h1>
           <p className="lede">{stave.lede}</p>
-          <p className="hint">
-            Tap any <span className="g-sample">underlined word</span> for a modern meaning, Norwegian
-            translation and historical context. Press play to hear the text read aloud — the paragraph being
-            read lights up.
-          </p>
+          {!hintDismissed && (
+            <div className="hint">
+              <p>
+                Tap any <span className="g-sample">underlined word</span> for a modern meaning, Norwegian
+                translation and historical context. Press play to hear the text read aloud — the paragraph
+                being read lights up.
+              </p>
+              <button type="button" onClick={dismissHint}>
+                Got it
+              </button>
+            </div>
+          )}
         </div>
         {stave.sections.map((section, i) => (
           <SectionView key={section.id} section={section} number={i + 1} firstIndex={firstIndex[i]!} />
         ))}
         <Quiz stave={n} questions={stave.quiz} />
+        {next && (
+          <nav className="next-stave" aria-label="Next stave">
+            <p>Next: Stave {ROMAN[next.number - 1]}</p>
+            {isAvailable(next.number) ? (
+              <Link to={`/stave/${next.number}`}>{next.title} →</Link>
+            ) : (
+              <span>{next.title} (coming soon)</span>
+            )}
+          </nav>
+        )}
       </main>
       <Player staveLabel={label} paragraphs={paragraphs} />
     </>

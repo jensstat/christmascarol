@@ -2,25 +2,25 @@
   position: sticky;
   top: calc(var(--header-h) + 12px);
   align-self: start;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px 18px;
+  padding-top: 6px;
   font-size: 14px;
+  line-height: 1.55;
+  color: var(--mute);
 }
 
-.note h3 {
-  font: 600 17px/1.25 var(--font-serif);
-  margin: 0 0 6px;
+.note strong {
+  color: var(--ink);
+}
+
+.note h3,
+.note .k {
+  font: 600 15px/1.3 var(--font-serif);
+  color: var(--ink);
+  margin: 0 0 4px;
 }
 
 .note .k {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--holly);
-  margin: 12px 0 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  margin-top: 14px;
 }
 
 .note p {
@@ -49,6 +49,9 @@
   .note {
     position: static;
     display: none;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
   }
 
   .note.open {
@@ -62,7 +65,7 @@
     font-size: 13px;
     border: 1px solid var(--line);
     background: var(--paper);
-    border-radius: 999px;
+    border-radius: 6px;
     padding: 0 14px;
     align-items: center;
     gap: 6px;
