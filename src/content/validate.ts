@@ -1,7 +1,7 @@
 import { findNodeAtLocation, parseTree, type Node } from 'jsonc-parser';
 import type { z } from 'zod';
 import { malformedMarkup, termKeys } from '../lib/markup';
-import { glossarySchema, staveSchema, tocSchema } from './schema';
+import { audioSchema, glossarySchema, staveSchema, tocSchema, type Stave } from './schema';
 
 export interface ContentError {
   file: string;
@@ -59,9 +59,11 @@ export function validateContent(files: Record<string, string>): ContentError[] {
   if (tocFile) check(tocFile[0], tocFile[1], tocSchema, errors);
 
   const used = new Set<string>();
-  for (const [file, text] of entries.filter(([f]) => /stave-\d+\.json$/.test(f))) {
+  const staves = new Map<number, Stave>();
+  for (const [file, text] of entries.filter(([f]) => /staves\/stave-\d+\.json$/.test(f))) {
     const stave = check(file, text, staveSchema, errors);
     if (!stave) continue;
+    staves.set(stave.number, stave);
     const tree = parseTree(text);
     const expected = Number(/stave-(\d+)\.json$/.exec(file)?.[1]);
     if (stave.number !== expected)
@@ -98,6 +100,30 @@ export function validateContent(files: Record<string, string>): ContentError[] {
             errors.push({ file, line, message: `ordliste-nøkkelen «${key}» finnes ikke i glossary.json` });
         }
       });
+    });
+  }
+
+  for (const [file, text] of entries.filter(([f]) => /audio\/stave-\d+\.json$/.test(f))) {
+    const audio = check(file, text, audioSchema, errors);
+    if (!audio) continue;
+    const tree = parseTree(text);
+    const at = (path: (string | number)[]) => lineOf(text, tree, path);
+    const stave = staves.get(audio.number);
+    const count = stave?.sections.reduce((n, s) => n + s.paragraphs.length, 0);
+    if (!stave) errors.push({ file, line: at(['number']), message: `stave ${audio.number} finnes ikke` });
+    else if (audio.starts.length !== count)
+      errors.push({
+        file,
+        line: at(['starts']),
+        message: `starts har ${audio.starts.length} tider, men staven har ${count} avsnitt`,
+      });
+    audio.starts.forEach((t, i) => {
+      if ((i > 0 && t < audio.starts[i - 1]!) || t >= audio.duration)
+        errors.push({
+          file,
+          line: at(['starts', i]),
+          message: `starttiden ${t} for avsnitt ${i + 1} er i feil rekkefølge eller etter slutten`,
+        });
     });
   }
 

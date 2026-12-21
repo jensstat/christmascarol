@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { getStave, isAvailable, toc } from '../../content';
+import { getAudio, getStave, isAvailable, toc } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
@@ -90,7 +90,7 @@ export function StavePage() {
           </nav>
         )}
       </main>
-      <Player staveLabel={label} paragraphs={paragraphs} />
+      <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} />
     </>
   );
 }

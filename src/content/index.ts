@@ -1,13 +1,21 @@
 import glossaryJson from './glossary.json';
 import tocJson from './staves.json';
-import type { Glossary, Stave, TocEntry } from './schema';
+import type { Audio, Glossary, Stave, TocEntry } from './schema';
 
-export type { Glossary, GlossaryEntry, Illustration, Section, Stave, TocEntry } from './schema';
+export type { Audio, Glossary, GlossaryEntry, Illustration, Section, Stave, TocEntry } from './schema';
 
 const staveModules = import.meta.glob<Stave>('./staves/stave-*.json', { eager: true, import: 'default' });
 
 export const glossary: Glossary = glossaryJson;
 export const toc: TocEntry[] = tocJson;
+
+const audioModules = import.meta.glob<Audio>('./audio/stave-*.json', { eager: true, import: 'default' });
+const audio = new Map<number, Audio>(Object.values(audioModules).map((a) => [a.number, a]));
+
+/** Lydboken for staven, hvis den finnes. Ellers leser nettleseren høyt. */
+export function getAudio(n: number): Audio | undefined {
+  return audio.get(n);
+}
 
 const staves = new Map<number, Stave>(Object.values(staveModules).map((s) => [s.number, s]));
 

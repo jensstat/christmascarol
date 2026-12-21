@@ -56,6 +56,29 @@ John Leechs illustrasjoner fra førsteutgaven (1843) ligger i `public/illustrati
 Project Gutenbergs utgave (ebook 46) og er fri for opphavsrett. Plasser dem der Gutenberg-utgaven har dem.
 Alt-teksten skal beskrive hva bildet viser, ikke bare gjenta tittelen.
 
+## Lydbok
+
+Hver stave kan ha en innlest lydbok i `audio/stave-N.json`. Uten den leser nettleseren høyt med syntetisk tale.
+
+```jsonc
+{
+  "number": 1,
+  "reader": "Peter John Keeble",
+  "source": "https://archive.org/details/achristmascarol_2306_librivox", // LibriVox-siden
+  "src": "https://archive.org/download/…/christmascarol_01_dickens_64kb.mp3",
+  "duration": 2918.4, // sekunder
+  "starts": [21.3, 38.9], // starttid for hvert avsnitt, i samme rekkefølge som i staven
+}
+```
+
+Opptakene er fra [LibriVox](https://librivox.org) og fri for opphavsrett. Vi bruker Peter John Keebles innlesning
+(version 14) for alle staves, så stemmen er den samme gjennom hele boka.
+
+Starttidene lages med forced alignment: Whisper (faster-whisper, modellen small.en) skriver ut lyden med
+tidsstempel per ord, og ordene matches mot bokteksten. Hvert avsnitt får tiden til sitt første ord.
+Valideringen sjekker at det er én tid per avsnitt, at tidene stiger, og at ingen er etter slutten.
+Endres avsnittsinndelingen, må tidene lages på nytt.
+
 ## Markup
 
 - `{nøkkel|ord}` – `ord` vises understreket og åpner ordliste-oppslaget `nøkkel` fra `glossary.json`.

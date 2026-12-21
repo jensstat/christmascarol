@@ -1,6 +1,6 @@
 import { formatErrors, validateContent } from './validate';
 
-const raw = import.meta.glob<string>(['./*.json', './staves/*.json'], {
+const raw = import.meta.glob<string>(['./*.json', './staves/*.json', './audio/*.json'], {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -50,6 +50,24 @@ describe('validateContent', () => {
     const missing = errors.find((e) => e.message.includes('«steel»'));
     expect(missing?.file).toBe('staves/stave-1.json');
     expect(s.split('\n')[missing!.line - 1]).toContain('{steel|steel}');
+  });
+
+  it('finner lydbok-tider som ikke passer med avsnittene', () => {
+    const audio = (starts: number[]) =>
+      JSON.stringify({
+        number: 1,
+        reader: 'R',
+        source: 'https://example.org/a',
+        src: 'https://example.org/a.mp3',
+        duration: 10,
+        starts,
+      });
+    const base = { 'glossary.json': glossary, 'staves/stave-1.json': stave() };
+    expect(validateContent({ ...base, 'audio/stave-1.json': audio([1]) })).toEqual([]);
+    const messages = (starts: number[]) =>
+      validateContent({ ...base, 'audio/stave-1.json': audio(starts) }).map((e) => e.message);
+    expect(messages([1, 2])).toContainEqual(expect.stringContaining('starts har 2 tider, men staven har 1'));
+    expect(messages([12])).toContainEqual(expect.stringContaining('etter slutten'));
   });
 
   it('finner tomme seksjoner', () => {

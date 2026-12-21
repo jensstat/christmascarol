@@ -42,6 +42,20 @@ export const staveSchema = z.strictObject({
   sections: z.array(sectionSchema).min(1),
 });
 
+/** Lydbok for én stave: et LibriVox-opptak og starttiden til hvert avsnitt. */
+export const audioSchema = z.strictObject({
+  number: z.number().int().min(1).max(5),
+  reader: nonEmpty,
+  /** Side for opptaket hos LibriVox / Internet Archive */
+  source: z.url(),
+  /** MP3-filen */
+  src: z.url(),
+  /** Lengde i sekunder */
+  duration: z.number().positive(),
+  /** Starttid i sekunder for hvert avsnitt, i samme rekkefølge som i staven */
+  starts: z.array(z.number().min(0)),
+});
+
 export const tocSchema = z
   .array(z.strictObject({ number: z.number().int().min(1).max(5), title: nonEmpty }))
   .length(5);
@@ -51,4 +65,5 @@ export type Glossary = z.infer<typeof glossarySchema>;
 export type Section = z.infer<typeof sectionSchema>;
 export type Illustration = z.infer<typeof illustrationSchema>;
 export type Stave = z.infer<typeof staveSchema>;
+export type Audio = z.infer<typeof audioSchema>;
 export type TocEntry = z.infer<typeof tocSchema>[number];
