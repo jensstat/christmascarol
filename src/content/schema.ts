@@ -15,33 +15,45 @@ export const glossarySchema = z.record(
   glossaryEntrySchema,
 );
 
+export const illustrationSchema = z.strictObject({
+  /** Står foran avsnitt nummer `at` (fra 0) i seksjonen. Lik antall avsnitt = etter siste avsnitt. */
+  at: z.number().int().min(0),
+  /** Filnavn i public/illustrations/ */
+  file: z.string().regex(/^[a-z0-9-]+\.(jpg|png|webp)$/),
+  title: nonEmpty,
+  alt: nonEmpty,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
 export const sectionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, 'id skrives med små bokstaver, tall og bindestrek'),
   title: nonEmpty,
-  summary: nonEmpty,
-  notes: z.array(nonEmpty).min(1),
-  discuss: nonEmpty,
+  /** Marginnotater: kort om det som er verdt å legge merke til og nyte. Kan være tom. */
+  notes: z.array(nonEmpty),
+  illustrations: z.array(illustrationSchema).optional(),
   paragraphs: z.array(nonEmpty).min(1, 'seksjonen må ha minst ett avsnitt'),
 });
-
-export const quizQuestionSchema = z
-  .strictObject({
-    question: nonEmpty,
-    options: z.array(nonEmpty).min(2, 'minst to svaralternativer'),
-    answer: z.number().int().min(0),
-    explanation: nonEmpty,
-  })
-  .refine((q) => q.answer < q.options.length, {
-    message: 'answer peker på et svaralternativ som ikke finnes',
-    path: ['answer'],
-  });
 
 export const staveSchema = z.strictObject({
   number: z.number().int().min(1).max(5),
   title: nonEmpty,
   lede: nonEmpty,
   sections: z.array(sectionSchema).min(1),
-  quiz: z.array(quizQuestionSchema),
+});
+
+/** Lydbok for én stave: et LibriVox-opptak og starttiden til hvert avsnitt. */
+export const audioSchema = z.strictObject({
+  number: z.number().int().min(1).max(5),
+  reader: nonEmpty,
+  /** Side for opptaket hos LibriVox / Internet Archive */
+  source: z.url(),
+  /** MP3-filen */
+  src: z.url(),
+  /** Lengde i sekunder */
+  duration: z.number().positive(),
+  /** Starttid i sekunder for hvert avsnitt, i samme rekkefølge som i staven */
+  starts: z.array(z.number().min(0)),
 });
 
 export const tocSchema = z
@@ -51,6 +63,7 @@ export const tocSchema = z
 export type GlossaryEntry = z.infer<typeof glossaryEntrySchema>;
 export type Glossary = z.infer<typeof glossarySchema>;
 export type Section = z.infer<typeof sectionSchema>;
-export type QuizQuestion = z.infer<typeof quizQuestionSchema>;
+export type Illustration = z.infer<typeof illustrationSchema>;
 export type Stave = z.infer<typeof staveSchema>;
+export type Audio = z.infer<typeof audioSchema>;
 export type TocEntry = z.infer<typeof tocSchema>[number];

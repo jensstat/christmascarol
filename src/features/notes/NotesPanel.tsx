@@ -10,20 +10,15 @@ interface Props {
 }
 
 export function NotesPanel({ id, section, open }: Props) {
+  if (section.notes.length === 0) return null;
   return (
-    <aside id={id} className={`note${open ? ' open' : ''}`} aria-label={`Notes: ${section.title}`}>
-      <h3>Summary</h3>
-      <p>{section.summary}</p>
-      <h4 className="k">Notes</h4>
-      <ul>
-        {section.notes.map((n, i) => (
-          <li key={i}>
-            <Markup text={n} />
-          </li>
-        ))}
-      </ul>
-      <h4 className="k">Discuss</h4>
-      <p>{section.discuss}</p>
+    <aside id={id} className={`note${open ? ' open' : ''}`} aria-label={`Margin notes: ${section.title}`}>
+      <p className="ntitle">{section.title}</p>
+      {section.notes.map((n, i) => (
+        <p key={i}>
+          <Markup text={n} />
+        </p>
+      ))}
     </aside>
   );
 }

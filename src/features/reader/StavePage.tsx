@@ -1,11 +1,10 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
-import { getStave, isAvailable, toc } from '../../content';
+import { getAudio, getStave, isAvailable, toc } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
 import { Player } from '../audio/Player';
-import { Quiz } from '../quiz/Quiz';
 import { flatten } from './flatten';
 import { SectionView } from './SectionView';
 import './reader.css';
@@ -78,9 +77,8 @@ export function StavePage() {
           )}
         </div>
         {stave.sections.map((section, i) => (
-          <SectionView key={section.id} section={section} number={i + 1} firstIndex={firstIndex[i]!} />
+          <SectionView key={section.id} section={section} firstIndex={firstIndex[i]!} />
         ))}
-        <Quiz stave={n} questions={stave.quiz} />
         {next && (
           <nav className="next-stave" aria-label="Next stave">
             <p>Next: Stave {ROMAN[next.number - 1]}</p>
@@ -91,8 +89,14 @@ export function StavePage() {
             )}
           </nav>
         )}
+        {!next && (
+          <footer className="the-end">
+            <p>The End</p>
+            <Link to="/">Back to the title page</Link>
+          </footer>
+        )}
       </main>
-      <Player staveLabel={label} paragraphs={paragraphs} />
+      <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} />
     </>
   );
 }

@@ -22,7 +22,7 @@ async function violations() {
 }
 
 describe('tilgjengelighet (axe)', () => {
-  it.each(['/stave/1', '/stave/2', '/finnes-ikke'])('%s har ingen funn', async (path) => {
+  it.each(['/', '/stave/1', '/stave/2', '/finnes-ikke'])('%s har ingen funn', async (path) => {
     renderApp(path);
     expect(await violations()).toEqual([]);
   });

@@ -34,6 +34,11 @@ påvirker lesingen.
 - **Neste stave:** lenke til neste stave nederst, under quizen.
 - **Bruksanvisning:** kan lukkes med «Got it», og valget huskes.
 
+## Senere endringer
+
+- **Quizen er fjernet**, sammen med sammendrag og diskusjonsspørsmål i notatene. Siden er ment for å
+  nyte boka, ikke for å studere den. Notatene er nå korte marginnotater om det som er verdt å legge merke til.
+
 ## Unngå dette: kjennetegn på «AI-laget» design
 
 Lista bygger på hva designere og brukere peker på som tegn på at et grensesnitt er laget av AI uten
@@ -78,6 +83,23 @@ brukes overalt uten grunn. Vi bruker lista som en sjekk før designendringer.
 - Alt toner inn ved scrolling med samme timing.
 - Bare den lykkelige stien: ingen tomtilstander, lastetilstander eller forståelige feilmeldinger.
 
+**Den andre bølgen (2026): den «smakfulle» AI-looken**
+
+Da modellene lærte å unngå lilla gradienter, kom nye standardvalg. Disse nevnes nå som kjennetegn:
+
+- Krem- eller beige bakgrunn med terrakotta-, rust- eller oransje aksentfarge. Kalles ofte «Claude-looken»,
+  fordi det ligner AI-selskapenes egne merkevarer.
+- Serif-overskrifter, gjerne med ett ord i kursiv eller i en annen farge.
+- Små etiketter i sperrede versaler eller monospace over overskrifter.
+- Tynne linjer overalt, og «avis-kostyme» (lekker spalter og rammer uten grunn).
+- Nesten svart bakgrunn med én syregrønn aksent i mørk modus.
+- At alt er travelt og polert på en gang. Brukere på Hacker News peker på dette som det tydeligste tegnet,
+  oftere enn noen enkeltfarge.
+
+Kildene er uenige om krem og serif alltid er galt. Det er standardvalget ingen har tenkt over, som avslører
+siden. For oss betyr det: serif i bokteksten er et bevisst valg (det er en bok fra 1843), men resten av
+uttrykket skal ikke se ut som en AI-mal.
+
 ### Status for christmascarol
 
 | Mønster                             | Status                                                                                                                                           |
@@ -89,13 +111,24 @@ brukes overalt uten grunn. Vi bruker lista som en sjekk før designendringer.
 | Samme kort, ramme og radius overalt | Notater og quizspørsmål står uten kort. Ordliste-popover og menyer beholder kortform, fordi de ligger over teksten.                              |
 | Emoji som ikoner                    | Finnes ikke. Ikonene er ett eget SVG-sett.                                                                                                       |
 | Inter som standard sans-serif       | Fjernet. Lora brukes overalt, også i knapper, notater og spiller. Det gir ett typografisk uttrykk og tre fontfiler i stedet for seks.            |
-| Kremfarget bakgrunn                 | Beholdt bevisst: sepia er et lesetema som etterligner papir, og brukeren velger det selv.                                                        |
+| Kremfarget bakgrunn                 | Lyst tema er nå standard. Sepia er fortsatt et valg for dem som vil ha papirfarge.                                                               |
+| Terrakotta- eller rustrød aksent    | Byttet til kristtorngrønn i alle tre temaene. Før var aksenten rustrød i lyst og sepia og korall i mørkt.                                        |
+| Kursiv i ingresser og undertitler   | Fjernet: ingressen og undertittelen på tittelsiden står i vanlig skrift i dempet farge.                                                          |
+| Tynne linjer overalt                | Linjen under stave-fanene og over «Next» er fjernet. Det er bare én linje under headeren og én over spilleren.                                   |
+| Syregrønt på svart i mørk modus     | Den grønne aksenten i mørkt tema er en dempet salviegrønn, ikke syregrønn, og ingenting gløder.                                                  |
 | Tankestreker i notater og ingresser | Dickens bruker tankestreker selv, men notatene våre har mange. Retningslinje for Stave II–V: skriv kortere setninger og bruk tankestrek sjelden. |
 
 ### Kilder
+
+Reddit blokkerer verktøyene jeg bruker, så trådene der kunne ikke leses direkte. Hacker News-tråden er den
+nærmeste brukerdiskusjonen.
 
 - [60 signs of AI slop in UI design](https://supercharge.design/blog/60-signs-of-ai-slop-in-ui-design) (Supercharge Design)
 - [7 Signs a UI Has Been Vibe Coded](https://www.thefountaininstitute.com/blog/signs-vibe-coded-ui) (The Fountain Institute)
 - [Spot the Slop: a UI designer’s guide to fixing AI defaults](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c) (Kosta Canatselis)
 - [Why every AI-built website looks the same](https://dev.to/alanwest/why-every-ai-built-website-looks-the-same-blame-tailwinds-indigo-500-3h2p) (DEV Community)
 - [AI Slop Fonts and Gradients: The Tells That Give Away AI Design](https://www.925studios.co/blog/ai-slop-design-tells) (925 Studios)
+- [Hacker News: diskusjon om AI-estetikk (beige, oransje, serif)](https://news.ycombinator.com/item?id=49117565)
+- [avoid-ai-design: katalog over 90 kjennetegn](https://github.com/funboy322/avoid-ai-design) (GitHub)
+- [AI UI Design Tells](https://codexdesign.io/guides/ai-ui-design-tells) (Codex Design)
+- [How to Tell If a Website Looks AI-Generated](https://sitepeel.dev/guides/check-if-website-looks-ai-generated/) (Sitepeel)

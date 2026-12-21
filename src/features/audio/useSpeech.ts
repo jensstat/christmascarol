@@ -1,19 +1,20 @@
 import { useEffect } from 'react';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
+import { scrollIntoViewIfNeeded } from './scroll';
 import { pickVoice, sentences, speechSupported } from './speech';
 
 /**
  * Leser stavens avsnitt høyt med Web Speech API og holder spillerlageret oppdatert.
  * Starter på nytt når brukeren spoler (seek), endrer fart eller trykker play.
  */
-export function useSpeech(paragraphs: { id: string; text: string }[]) {
+export function useSpeech(paragraphs: { id: string; text: string }[], enabled = true) {
   const playing = usePlayer((s) => s.playing);
   const seek = usePlayer((s) => s.seek);
   const rate = useSettings((s) => s.rate);
 
   useEffect(() => {
-    if (!playing || !speechSupported()) return;
+    if (!enabled || !playing || !speechSupported()) return;
     const syn = window.speechSynthesis;
     const { progress, finish } = usePlayer.getState();
     let cancelled = false;
@@ -58,7 +59,7 @@ export function useSpeech(paragraphs: { id: string; text: string }[]) {
       clearTimeout(timer);
       syn.cancel();
     };
-  }, [playing, seek, rate, paragraphs]);
+  }, [enabled, playing, seek, rate, paragraphs]);
 
   useEffect(
     () => () => {
@@ -66,14 +67,4 @@ export function useSpeech(paragraphs: { id: string; text: string }[]) {
     },
     [],
   );
-}
-
-function scrollIntoViewIfNeeded(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const r = el.getBoundingClientRect();
-  if (r.top < 130 || r.bottom > window.innerHeight - 130) {
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-  }
 }

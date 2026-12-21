@@ -1,30 +1,44 @@
-import type { KeyboardEvent, MouseEvent } from 'react';
+import { useMemo, type KeyboardEvent, type MouseEvent } from 'react';
 import { Icon } from '../../components/Icon';
+import type { Audio } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import type { FlatParagraph } from '../reader/flatten';
+import { formatTime, positionAt, timeAt } from './audiobook';
 import { speechSupported } from './speech';
+import { useAudiobook } from './useAudiobook';
 import { useSpeech } from './useSpeech';
 import './player.css';
 
 interface Props {
   staveLabel: string;
   paragraphs: FlatParagraph[];
+  /** Innlest lydbok. Uten den leser nettleseren høyt med syntetisk tale. */
+  audio?: Audio;
 }
 
-export function Player({ staveLabel, paragraphs }: Props) {
-  useSpeech(paragraphs);
+export function Player({ staveLabel, paragraphs, audio }: Props) {
+  const ids = useMemo(() => paragraphs.map((p) => p.id), [paragraphs]);
+  useAudiobook(audio, ids);
+  useSpeech(paragraphs, !audio);
   const { index, playing, fraction, play, pause, goTo } = usePlayer();
   const rate = useSettings((s) => s.rate);
   const cycleRate = useSettings((s) => s.cycleRate);
-  const supported = speechSupported();
+  const supported = audio !== undefined || speechSupported();
   const total = paragraphs.length;
   const current = paragraphs[index];
   const clamp = (i: number) => Math.max(0, Math.min(total - 1, i));
 
+  const time = audio ? timeAt(audio, index, Math.min(fraction, 1)) : 0;
+  const progressRatio = audio ? time / audio.duration : (index + Math.min(fraction, 1)) / total;
+
   const onTrack = (e: MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    goTo(clamp(Math.floor(((e.clientX - r.left) / r.width) * total)));
+    const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    if (audio) {
+      const pos = positionAt(audio, ratio * audio.duration);
+      goTo(pos.index, pos.fraction);
+    } else goTo(clamp(Math.floor(ratio * total)));
   };
   const onTrackKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const next = {
@@ -70,7 +84,16 @@ export function Player({ staveLabel, paragraphs }: Props) {
               {staveLabel} — {current?.sectionTitle.replace(/[“”]/g, '')}
             </b>
             <span>
-              ¶ {index + 1} / {total}
+              {audio ? (
+                <>
+                  {formatTime(time)} / {formatTime(audio.duration)}
+                  <span className="by"> · Read by {audio.reader}</span>
+                </>
+              ) : (
+                <>
+                  ¶ {index + 1} / {total}
+                </>
+              )}
             </span>
           </div>
           <div
@@ -81,12 +104,16 @@ export function Player({ staveLabel, paragraphs }: Props) {
             aria-valuemin={1}
             aria-valuemax={total}
             aria-valuenow={index + 1}
-            aria-valuetext={`Paragraph ${index + 1} of ${total}`}
+            aria-valuetext={
+              audio
+                ? `Paragraph ${index + 1} of ${total}, ${formatTime(time)} of ${formatTime(audio.duration)}`
+                : `Paragraph ${index + 1} of ${total}`
+            }
             onClick={onTrack}
             onKeyDown={onTrackKey}
           >
             <div>
-              <i style={{ width: `${((index + Math.min(fraction, 1)) / total) * 100}%` }} />
+              <i style={{ width: `${progressRatio * 100}%` }} />
             </div>
           </div>
         </div>
@@ -94,7 +121,11 @@ export function Player({ staveLabel, paragraphs }: Props) {
           type="button"
           className="spd"
           aria-label={`Playback speed ${rate}×`}
-          title="Read aloud by your browser’s English voice"
+          title={
+            audio
+              ? `Audiobook read by ${audio.reader} for LibriVox`
+              : 'Read aloud by your browser’s English voice'
+          }
           onClick={cycleRate}
         >
           {rate}×

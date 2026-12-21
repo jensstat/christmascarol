@@ -1,0 +1,148 @@
+.title-page {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 64px 20px 96px;
+  text-align: center;
+  font-family: var(--font-serif);
+}
+
+.title-page h1 {
+  font: 600 clamp(40px, 9vw, 64px) / 1.05 var(--font-serif);
+  margin: 0;
+}
+
+.title-page .sub {
+  font: 20px/1.4 var(--font-serif);
+  color: var(--mute);
+  margin: 14px 0 0;
+}
+
+.title-page .by {
+  margin: 28px 0 0;
+  font-size: 18px;
+  color: var(--mute);
+}
+
+.title-page h2 {
+  font: 600 15px var(--font-serif);
+  color: var(--mute);
+  margin: 0 0 14px;
+}
+
+.preface {
+  margin: 64px 0 0;
+  font-size: var(--fs);
+  line-height: 1.75;
+}
+
+.preface p {
+  margin: 0;
+  text-align: left;
+  hyphens: auto;
+}
+
+.preface .sig {
+  margin-top: 18px;
+  text-align: right;
+}
+
+.preface .sig span {
+  display: block;
+}
+
+.contents {
+  margin: 64px 0 0;
+}
+
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contents li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+}
+
+.contents .num {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.contents a,
+.contents .soon {
+  font-size: 20px;
+}
+
+.contents a {
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.contents a:hover {
+  text-decoration-color: var(--acc);
+}
+
+.contents .soon {
+  color: var(--mute);
+}
+
+.contents small {
+  font-size: 14px;
+}
+
+.begin {
+  margin: 48px 0 0;
+}
+
+.begin a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 22px;
+  border-radius: 6px;
+  background: var(--acc);
+  color: var(--on-acc);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.credits {
+  margin: 72px auto 0;
+  max-width: 34em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.credits dl {
+  margin: 0;
+}
+
+.credits div {
+  display: flex;
+  gap: 0.4em;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.credits dt::after {
+  content: ':';
+}
+
+.credits dd {
+  margin: 0;
+}
+
+.credits a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.credits p {
+  margin: 8px 0 0;
+}

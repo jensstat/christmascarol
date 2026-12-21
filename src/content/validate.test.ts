@@ -1,6 +1,6 @@
 import { formatErrors, validateContent } from './validate';
 
-const raw = import.meta.glob<string>(['./*.json', './staves/*.json'], {
+const raw = import.meta.glob<string>(['./*.json', './staves/*.json', './audio/*.json'], {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -30,13 +30,10 @@ describe('validateContent', () => {
           {
             id: 'a',
             title: 'A',
-            summary: 'S',
             notes: ['n'],
-            discuss: 'd',
             paragraphs: ['Hard as {flint|flint}.'],
           },
         ],
-        quiz: [{ question: 'Q', options: ['x', 'y'], answer: 1, explanation: 'e' }],
         ...patch,
       },
       null,
@@ -55,16 +52,27 @@ describe('validateContent', () => {
     expect(s.split('\n')[missing!.line - 1]).toContain('{steel|steel}');
   });
 
-  it('finner quizsvar som ikke finnes', () => {
-    const s = stave({ quiz: [{ question: 'Q', options: ['x', 'y'], answer: 2, explanation: 'e' }] });
-    const errors = validateContent({ 'glossary.json': glossary, 'staves/stave-1.json': s });
-    expect(errors.map((e) => e.message).join()).toMatch(/answer peker på et svaralternativ som ikke finnes/);
-    expect(s.split('\n')[errors[0]!.line - 1]).toContain('"answer": 2');
+  it('finner lydbok-tider som ikke passer med avsnittene', () => {
+    const audio = (starts: number[]) =>
+      JSON.stringify({
+        number: 1,
+        reader: 'R',
+        source: 'https://example.org/a',
+        src: 'https://example.org/a.mp3',
+        duration: 10,
+        starts,
+      });
+    const base = { 'glossary.json': glossary, 'staves/stave-1.json': stave() };
+    expect(validateContent({ ...base, 'audio/stave-1.json': audio([1]) })).toEqual([]);
+    const messages = (starts: number[]) =>
+      validateContent({ ...base, 'audio/stave-1.json': audio(starts) }).map((e) => e.message);
+    expect(messages([1, 2])).toContainEqual(expect.stringContaining('starts har 2 tider, men staven har 1'));
+    expect(messages([12])).toContainEqual(expect.stringContaining('etter slutten'));
   });
 
   it('finner tomme seksjoner', () => {
     const s = stave({
-      sections: [{ id: 'a', title: 'A', summary: 'S', notes: ['n'], discuss: 'd', paragraphs: [] }],
+      sections: [{ id: 'a', title: 'A', notes: ['n'], paragraphs: [] }],
     });
     const messages = validateContent({ 'glossary.json': glossary, 'staves/stave-1.json': s }).map(
       (e) => e.message,

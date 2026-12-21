@@ -15,7 +15,7 @@ interface PlayerState {
   load: (stave: number) => void;
   play: (index?: number) => void;
   pause: () => void;
-  goTo: (index: number) => void;
+  goTo: (index: number, fraction?: number) => void;
   progress: (index: number, fraction: number) => void;
   finish: () => void;
 }
@@ -38,7 +38,8 @@ export const usePlayer = create<PlayerState>()((set) => ({
       seek: s.seek + 1,
     })),
   pause: () => set({ playing: false }),
-  goTo: (index) => set((s) => ({ index, fraction: 0, seek: s.seek + 1, active: s.active || s.playing })),
+  goTo: (index, fraction = 0) =>
+    set((s) => ({ index, fraction, seek: s.seek + 1, active: s.active || s.playing })),
   progress: (index, fraction) => set({ index, fraction }),
   finish: () => set({ playing: false, fraction: 1 }),
 }));

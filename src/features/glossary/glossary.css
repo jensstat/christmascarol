@@ -3,14 +3,16 @@
   background: none;
   border: 0;
   padding: 0;
-  border-bottom: 2px dotted var(--acc);
+  border-bottom: 1px dotted color-mix(in srgb, var(--acc) 55%, transparent);
   color: inherit;
   cursor: help;
   text-align: inherit;
 }
 
 .g:hover,
+.g:focus-visible,
 .g[aria-expanded='true'] {
+  border-bottom-color: var(--acc);
   background: color-mix(in srgb, var(--acc) 14%, transparent);
 }
 

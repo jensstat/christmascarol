@@ -20,7 +20,7 @@
   --mute: #635d54;
   --line: #e6e1d8;
   --hl: #fff1c7;
-  --acc: #a3241b;
+  --acc: #1f4d3a;
   --holly: #1f4d3a;
   --chip: #f1ede5;
   --on-acc: #ffffff;
@@ -34,7 +34,7 @@
   --mute: #66533e;
   --line: #dccbab;
   --hl: #f3d98f;
-  --acc: #9b2a1d;
+  --acc: #2b5a43;
   --holly: #2b5a43;
   --chip: #e7d8bb;
   --on-acc: #ffffff;
@@ -48,10 +48,10 @@
   --mute: #a39e94;
   --line: #2c3430;
   --hl: #4a3d16;
-  --acc: #ff7a6b;
+  --acc: #7fc4a2;
   --holly: #7fc4a2;
   --chip: #242b27;
-  --on-acc: #1a1f1c;
+  --on-acc: #121614;
   --on-holly: #121614;
   color-scheme: dark;
 }

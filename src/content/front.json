@@ -1,0 +1,25 @@
+{
+  "title": "A Christmas Carol",
+  "subtitle": "In Prose, Being a Ghost Story of Christmas",
+  "author": "Charles Dickens",
+  "preface": "I have endeavoured in this Ghostly little book, to raise the Ghost of an Idea, which shall not put my readers out of humour with themselves, with each other, with the season, or with me. May it haunt their houses pleasantly, and no one wish to lay it.",
+  "signature": ["Their faithful Friend and Servant,", "C. D.", "December, 1843."],
+  "credits": [
+    {
+      "label": "Text",
+      "text": "Project Gutenberg, ebook 46",
+      "href": "https://www.gutenberg.org/ebooks/46"
+    },
+    {
+      "label": "Illustrations",
+      "text": "John Leech, from the first edition of 1843",
+      "href": "https://www.gutenberg.org/ebooks/46"
+    },
+    {
+      "label": "Audiobook",
+      "text": "Read by Peter John Keeble for LibriVox",
+      "href": "https://archive.org/details/achristmascarol_2306_librivox"
+    }
+  ],
+  "creditsNote": "All three are in the public domain."
+}

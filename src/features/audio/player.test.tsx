@@ -1,6 +1,32 @@
 import { act, screen } from '@testing-library/react';
+import { getAudio, getStave } from '../../content';
 import { renderApp } from '../../test/render';
+import { formatTime, paragraphAt, positionAt } from './audiobook';
 import { sentences } from './speech';
+
+// Lydboken kan slås av per test, så nettleserstemmen (reserven) også testes.
+const flags = vi.hoisted(() => ({ audiobook: true }));
+vi.mock('../../content', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../../content')>();
+  return { ...real, getAudio: (n: number) => (flags.audiobook ? real.getAudio(n) : undefined) };
+});
+
+class FakeAudio extends EventTarget {
+  static last: FakeAudio;
+  currentTime = 0;
+  readyState = 1;
+  playbackRate = 1;
+  preload = '';
+  src = '';
+  play = vi.fn(() => Promise.resolve());
+  pause = vi.fn();
+  load = vi.fn();
+  removeAttribute = vi.fn();
+  constructor() {
+    super();
+    FakeAudio.last = this;
+  }
+}
 
 class FakeUtterance {
   onend: (() => void) | null = null;
@@ -21,6 +47,46 @@ function installSpeech() {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.useRealTimers();
+  flags.audiobook = true;
+});
+
+describe('lydbok', () => {
+  const audio = getAudio(1)!;
+
+  it('finner avsnittet ut fra tiden', () => {
+    expect(paragraphAt([0, 10, 20], 15)).toBe(1);
+    expect(paragraphAt([5, 10, 20], 0)).toBe(0);
+    expect(positionAt({ ...audio, starts: [0, 10, 20], duration: 30 }, 25)).toEqual({
+      index: 2,
+      fraction: 0.5,
+    });
+    expect(formatTime(3725)).toBe('1:02:05');
+    expect(formatTime(65)).toBe('1:05');
+  });
+
+  it('«lytt herfra» spoler til avsnittet og spiller innlesningen', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const { user } = renderApp();
+    expect(screen.getByRole('region', { name: 'Read-aloud player' })).toHaveTextContent(
+      `Read by ${audio.reader}`,
+    );
+    await user.click(screen.getAllByRole('button', { name: 'Listen from here' })[2]!);
+    expect(FakeAudio.last.currentTime).toBe(audio.starts[2]);
+    expect(FakeAudio.last.play).toHaveBeenCalled();
+    expect(document.getElementById('marley-was-dead-3')).toHaveClass('on');
+  });
+
+  it('markerer avsnittet som leses når tiden går', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    act(() => {
+      FakeAudio.last.currentTime = audio.starts[5]! + 0.5;
+      FakeAudio.last.dispatchEvent(new Event('timeupdate'));
+    });
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '6');
+    expect(document.getElementById('the-cold-within-him-1')).toHaveClass('on');
+  });
 });
 
 describe('sentences', () => {
@@ -29,7 +95,11 @@ describe('sentences', () => {
   });
 });
 
-describe('spiller', () => {
+describe('spiller med nettleserstemme', () => {
+  beforeEach(() => {
+    flags.audiobook = false;
+  });
+
   it('viser en melding når nettleseren mangler stemme', () => {
     renderApp();
     expect(screen.getByRole('status')).toHaveTextContent(/no speech voice/);
@@ -56,9 +126,10 @@ describe('spiller', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '2');
     screen.getByRole('slider').focus();
     await user.keyboard('{End}');
-    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '7');
+    const total = getStave(1)!.sections.reduce((n, s) => n + s.paragraphs.length, 0);
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', String(total));
     await user.keyboard('{ArrowLeft}');
-    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '6');
+    expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', String(total - 1));
   });
 
   it('bytter fart mellom 1×, 1,25× og 1,5×', async () => {
