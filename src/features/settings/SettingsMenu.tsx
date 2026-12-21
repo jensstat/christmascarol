@@ -84,6 +84,9 @@ export function SettingsMenu() {
                 { value: 'off', label: 'Off' },
               ]}
             />
+            <p className="set-note">
+              Underlined words give a modern meaning, a Norwegian translation and a little history.
+            </p>
           </div>
         </FloatingFocusManager>
       )}
