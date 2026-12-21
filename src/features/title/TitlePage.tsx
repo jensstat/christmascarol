@@ -49,6 +49,20 @@ export function TitlePage() {
       <p className="begin">
         <Link to="/stave/1">Begin reading</Link>
       </p>
+
+      <footer className="credits">
+        <dl>
+          {front.credits.map((c) => (
+            <div key={c.label}>
+              <dt>{c.label}</dt>
+              <dd>
+                <a href={c.href}>{c.text}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p>{front.creditsNote}</p>
+      </footer>
     </main>
   );
 }

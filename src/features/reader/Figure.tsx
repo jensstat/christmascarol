@@ -1,21 +1,63 @@
+import { useRef } from 'react';
 import type { Illustration } from '../../content';
 
-/** En av John Leechs illustrasjoner fra førsteutgaven (1843). */
-export function Figure({ illustration: ill }: { illustration: Illustration }) {
+const dir = `${import.meta.env.BASE_URL}illustrations/`;
+
+/** Lat lasting også i dialogen: bildet hentes først når det vises. */
+function Picture({ ill }: { ill: Illustration }) {
+  const base = ill.file.replace(/\.jpg$/, '');
   return (
-    <figure className="fig">
+    <picture>
+      <source srcSet={`${dir}${base}.avif`} type="image/avif" />
       <img
-        src={`${import.meta.env.BASE_URL}illustrations/${ill.file}`}
+        src={`${dir}${ill.file}`}
         alt={ill.alt}
         width={ill.width}
         height={ill.height}
         loading="lazy"
         decoding="async"
       />
+    </picture>
+  );
+}
+
+/** En av John Leechs illustrasjoner fra førsteutgaven (1843). Klikk for å forstørre. */
+export function Figure({ illustration: ill }: { illustration: Illustration }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return (
+    <figure className="fig">
+      <button
+        type="button"
+        className="fig-open"
+        aria-haspopup="dialog"
+        onClick={() => dialog.current?.showModal()}
+      >
+        {/* Knappens navn blir alt-teksten pluss «Enlarge», så beskrivelsen går ikke tapt. */}
+        <Picture ill={ill} />
+        <span className="visually-hidden">Enlarge</span>
+      </button>
       <figcaption>
         {ill.title}
         <span> · John Leech, 1843</span>
       </figcaption>
+      {/* Tastaturet lukker med Esc (innebygd i <dialog>) eller Close-knappen; klikket er bare for mus. */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}
+      <dialog
+        ref={dialog}
+        className="fig-zoom"
+        aria-label={ill.title}
+        onClick={(e) => {
+          // Klikk utenfor bildet (på bakgrunnen) lukker, som Esc.
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+      >
+        <Picture ill={ill} />
+        <form method="dialog">
+          <button type="submit" className="fig-close">
+            Close
+          </button>
+        </form>
+      </dialog>
     </figure>
   );
 }
