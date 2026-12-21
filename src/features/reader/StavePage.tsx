@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { useLocation, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 import { getStave, toc } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
@@ -44,7 +44,9 @@ export function StavePage() {
         <div className="head">
           <p>{label}</p>
           <h1>{entry.title}</h1>
-          <p className="lede">This stave is coming soon. Start with Stave I in the meantime.</p>
+          <p className="lede">
+            This stave is coming soon. In the meantime, <Link to="/stave/1">start with Stave I</Link>.
+          </p>
         </div>
       </main>
     );

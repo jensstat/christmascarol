@@ -13,6 +13,7 @@ describe('ruting', () => {
       screen.getByRole('heading', { level: 1, name: 'The First of the Three Spirits' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/coming soon/i, { selector: 'p' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'start with Stave I' })).toHaveAttribute('href', '/stave/1');
   });
 
   it.each(['/finnes-ikke', '/stave/9', '/stave/abc'])('viser 404 for %s', (path) => {
