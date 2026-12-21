@@ -34,6 +34,11 @@ påvirker lesingen.
 - **Neste stave:** lenke til neste stave nederst, under quizen.
 - **Bruksanvisning:** kan lukkes med «Got it», og valget huskes.
 
+## Senere endringer
+
+- **Quizen er fjernet**, sammen med sammendrag og diskusjonsspørsmål i notatene. Siden er ment for å
+  nyte boka, ikke for å studere den. Notatene er nå korte marginnotater om det som er verdt å legge merke til.
+
 ## Unngå dette: kjennetegn på «AI-laget» design
 
 Lista bygger på hva designere og brukere peker på som tegn på at et grensesnitt er laget av AI uten

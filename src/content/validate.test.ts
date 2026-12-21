@@ -30,13 +30,10 @@ describe('validateContent', () => {
           {
             id: 'a',
             title: 'A',
-            summary: 'S',
             notes: ['n'],
-            discuss: 'd',
             paragraphs: ['Hard as {flint|flint}.'],
           },
         ],
-        quiz: [{ question: 'Q', options: ['x', 'y'], answer: 1, explanation: 'e' }],
         ...patch,
       },
       null,
@@ -55,16 +52,9 @@ describe('validateContent', () => {
     expect(s.split('\n')[missing!.line - 1]).toContain('{steel|steel}');
   });
 
-  it('finner quizsvar som ikke finnes', () => {
-    const s = stave({ quiz: [{ question: 'Q', options: ['x', 'y'], answer: 2, explanation: 'e' }] });
-    const errors = validateContent({ 'glossary.json': glossary, 'staves/stave-1.json': s });
-    expect(errors.map((e) => e.message).join()).toMatch(/answer peker på et svaralternativ som ikke finnes/);
-    expect(s.split('\n')[errors[0]!.line - 1]).toContain('"answer": 2');
-  });
-
   it('finner tomme seksjoner', () => {
     const s = stave({
-      sections: [{ id: 'a', title: 'A', summary: 'S', notes: ['n'], discuss: 'd', paragraphs: [] }],
+      sections: [{ id: 'a', title: 'A', notes: ['n'], paragraphs: [] }],
     });
     const messages = validateContent({ 'glossary.json': glossary, 'staves/stave-1.json': s }).map(
       (e) => e.message,

@@ -1,5 +1,4 @@
 import { usePlayer } from './player';
-import { useProgress } from './progress';
 import { resolveTheme, useSettings } from './settings';
 
 describe('settings', () => {
@@ -19,15 +18,6 @@ describe('settings', () => {
   it('går gjennom farten 1×, 1,25×, 1,5×', () => {
     const rates = [1, 2, 3].map(() => (useSettings.getState().cycleRate(), useSettings.getState().rate));
     expect(rates).toEqual([1.25, 1.5, 1]);
-  });
-});
-
-describe('progress', () => {
-  it('husker og nullstiller quizsvar', () => {
-    useProgress.getState().answer(1, 0, 2);
-    expect(useProgress.getState().quiz[1]).toEqual({ 0: 2 });
-    useProgress.getState().resetQuiz(1);
-    expect(useProgress.getState().quiz[1]).toBeUndefined();
   });
 });
 

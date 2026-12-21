@@ -37,7 +37,7 @@ describe('header og navigasjon', () => {
 
   it('notatpanelet kan felles ut', async () => {
     const { user } = renderApp();
-    const [toggle] = screen.getAllByRole('button', { name: 'Notes & summary' });
+    const [toggle] = screen.getAllByRole('button', { name: 'Show notes' });
     await user.click(toggle!);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(document.getElementById(toggle!.getAttribute('aria-controls')!)).toHaveClass('open');

@@ -12,28 +12,8 @@
   color: var(--ink);
 }
 
-.note h3,
-.note .k {
-  font: 600 15px/1.3 var(--font-serif);
-  color: var(--ink);
-  margin: 0 0 4px;
-}
-
-.note .k {
-  margin-top: 14px;
-}
-
 .note p {
-  margin: 0;
-}
-
-.note ul {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.note li {
-  margin-bottom: 6px;
+  margin: 0 0 12px;
 }
 
 .ntog {

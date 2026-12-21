@@ -26,15 +26,17 @@ export function SectionView({ section, number, firstIndex }: Props) {
             {section.title}
           </a>
         </h2>
-        <button
-          type="button"
-          className="ntog"
-          aria-expanded={notesOpen}
-          aria-controls={notesId}
-          onClick={() => setNotesOpen((o) => !o)}
-        >
-          {notesOpen ? 'Hide notes' : 'Notes & summary'}
-        </button>
+        {section.notes.length > 0 && (
+          <button
+            type="button"
+            className="ntog"
+            aria-expanded={notesOpen}
+            aria-controls={notesId}
+            onClick={() => setNotesOpen((o) => !o)}
+          >
+            {notesOpen ? 'Hide notes' : 'Show notes'}
+          </button>
+        )}
         {section.paragraphs.map((p, i) => (
           <Paragraph
             key={i}

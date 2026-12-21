@@ -5,11 +5,11 @@ Innholdet valideres av `validate.test.ts`, som kjører med `npm test` og i CI.
 
 ## Filer
 
-| Fil                   | Innhold                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------- |
-| `staves.json`         | Innholdsfortegnelse: nummer og tittel på alle fem staves                           |
-| `staves/stave-N.json` | Én stave: tekst i seksjoner, notater og quiz. Finnes filen, er staven tilgjengelig |
-| `glossary.json`       | Ordlisten, felles for alle staves                                                  |
+| Fil                   | Innhold                                                                             |
+| --------------------- | ----------------------------------------------------------------------------------- |
+| `staves.json`         | Innholdsfortegnelse: nummer og tittel på alle fem staves                            |
+| `staves/stave-N.json` | Én stave: tekst i seksjoner med marginnotater. Finnes filen, er staven tilgjengelig |
+| `glossary.json`       | Ordlisten, felles for alle staves                                                   |
 
 ## Stave
 
@@ -22,22 +22,27 @@ Innholdet valideres av `validate.test.ts`, som kjører med `npm test` og i CI.
     {
       "id": "marley-was-dead", // unik i staven; brukes i lenker (#marley-was-dead-2)
       "title": "…",
-      "summary": "Sammendrag",
-      "notes": ["**Fet overskrift:** notat"],
-      "discuss": "Diskusjonsspørsmål",
+      "notes": ["Marginnotat"], // kan være tom
       "paragraphs": ["Tekst med {door-nail|ordliste-oppslag}."],
     },
-  ],
-  "quiz": [
-    { "question": "…", "options": ["a", "b", "c"], "answer": 1, "explanation": "…" }, // answer teller fra 0
   ],
 }
 ```
 
+## Prinsipper
+
+- **Bokteksten endres aldri.** Den hentes ordrett fra Project Gutenberg (ebook 46). Det eneste som endres, er
+  typografi: krøllete anførselstegn, tankestrek i stedet for `--`, og vanlige bokstaver i det første ordet i
+  staven (Gutenberg har `MARLEY`).
+- **Siden er for å nyte boka, ikke for å studere den.** Marginnotatene peker på det som er verdt å legge
+  merke til: humor, bilder, historisk bakgrunn og fakta om boka. Ingen pensumspråk, sammendrag eller
+  oppgaver.
+- **Skriv enkelt.** Korte setninger, få tankestreker (se «Unngå dette» i `docs/ux-gjennomgang.md`).
+
 ## Markup
 
 - `{nøkkel|ord}` – `ord` vises understreket og åpner ordliste-oppslaget `nøkkel` fra `glossary.json`.
-- `**tekst**` – fet tekst (brukes i notater).
+- `**tekst**` – fet tekst.
 - Alt annet er ren tekst. HTML blir ikke tolket.
 
 ## Ordliste

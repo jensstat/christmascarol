@@ -5,7 +5,6 @@ import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
 import { Player } from '../audio/Player';
-import { Quiz } from '../quiz/Quiz';
 import { flatten } from './flatten';
 import { SectionView } from './SectionView';
 import './reader.css';
@@ -80,7 +79,6 @@ export function StavePage() {
         {stave.sections.map((section, i) => (
           <SectionView key={section.id} section={section} number={i + 1} firstIndex={firstIndex[i]!} />
         ))}
-        <Quiz stave={n} questions={stave.quiz} />
         {next && (
           <nav className="next-stave" aria-label="Next stave">
             <p>Next: Stave {ROMAN[next.number - 1]}</p>

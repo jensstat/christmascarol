@@ -2,7 +2,7 @@ import glossaryJson from './glossary.json';
 import tocJson from './staves.json';
 import type { Glossary, Stave, TocEntry } from './schema';
 
-export type { Glossary, GlossaryEntry, QuizQuestion, Section, Stave, TocEntry } from './schema';
+export type { Glossary, GlossaryEntry, Section, Stave, TocEntry } from './schema';
 
 const staveModules = import.meta.glob<Stave>('./staves/stave-*.json', { eager: true, import: 'default' });
 
