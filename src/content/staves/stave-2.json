@@ -29,7 +29,17 @@
         "“Ding, dong!”",
         "“The hour itself,” said Scrooge, triumphantly, “and nothing else!”"
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 7,
+          "file": "manuscript-page-18.jpg",
+          "title": "Page 18",
+          "alt": "Page 18 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “… warned him of a visitation when the bell tolled …”",
+          "width": 488,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "a-strange-figure",
@@ -319,7 +329,17 @@
         "“No,” said Scrooge, “No. I should like to be able to say a word or two to my clerk just now. That’s all.”",
         "His former self turned down the lamps as he gave utterance to the wish; and Scrooge and the Ghost again stood side by side in the open air."
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 11,
+          "file": "manuscript-page-27.jpg",
+          "title": "Page 27",
+          "alt": "Page 27 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “His former self turned down the lamps as he …”",
+          "width": 490,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "a-golden-idol",

@@ -25,7 +25,17 @@
         "“Lead on!” said Scrooge. “Lead on! The night is waning fast, and it is precious time to me, I know. Lead on, Spirit!”",
         "The Phantom moved away as it had come towards him. Scrooge followed in the shadow of its dress, which bore him up, he thought, and carried him along."
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 12,
+          "file": "manuscript-page-50.jpg",
+          "title": "Page 50",
+          "alt": "Page 50 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “The Phantom moved away as it had come towards …”",
+          "width": 493,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "on-change",
@@ -272,7 +282,17 @@
         "Yes. Soften it as they would, their hearts were lighter. The children’s faces, hushed and clustered round to hear what they so little understood, were brighter; and it was a happier house for this man’s death! The only emotion that the Ghost could show him, caused by the event, was one of pleasure.",
         "“Let me see some tenderness connected with a death,” said Scrooge; “or that dark chamber, Spirit, which we left just now, will be for ever present to me.”"
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 3,
+          "file": "manuscript-page-56.jpg",
+          "title": "Page 56",
+          "alt": "Page 56 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “… (which was not until after a long silence), he …”",
+          "width": 491,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "the-quiet-house",
@@ -298,7 +318,17 @@
         "“And so have I,” exclaimed another. So had all.",
         "“But he was very light to carry,” she resumed, intent upon her work, “and his father loved him so, that it was no trouble: no trouble. And there is your father at the door!”"
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 7,
+          "file": "manuscript-page-57.jpg",
+          "title": "Page 57",
+          "alt": "Page 57 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “… weak by candle-light; and I wouldn’t show weak eyes …”",
+          "width": 493,
+          "height": 600,
+          "artist": "dickens"
+        }
+      ]
     },
     {
       "id": "bobs-return",

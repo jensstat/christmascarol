@@ -71,6 +71,10 @@ tillatt uten å spørre, så lenge den som skannet bildet krediteres og bildet l
 av disse bildene feltet `scan` (`by` og `url`), og bildeteksten viser begge. Rene ornamenter og tittelsider er
 utelatt.
 
+Sider fra Dickens’ eget manus (`manuscript-page-NN.jpg`, `"artist": "dickens"`) er fra faksimilen i Project
+Gutenberg (ebook 30368); manuset ligger i Morgan Library i New York. De står i seksjonene som ellers ikke har bilder,
+ved avsnittet der siden begynner (eller i starten av seksjonen når den ligger midt på en side).
+
 Når flere tegnere har tegnet samme øyeblikk, står bildene ved samme avsnitt (`at`) og vises side om side.
 
 Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
