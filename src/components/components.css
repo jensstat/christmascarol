@@ -1,0 +1,58 @@
+.ib {
+  min-height: var(--tap);
+  min-width: var(--tap);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.ib[aria-expanded='true'],
+.ib[aria-pressed='true'] {
+  border-color: var(--acc);
+}
+
+.seg-wrap h3 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--mute);
+  font-weight: 500;
+}
+
+.seg {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 14px;
+  background: var(--chip);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.seg button {
+  flex: 1;
+  min-height: var(--tap);
+  border: 0;
+  background: none;
+  border-radius: 8px;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--paper);
+  box-shadow: 0 1px 3px #0002;
+  font-weight: 600;
+}
+
+.popover {
+  z-index: 40;
+  width: min(340px, calc(100vw - 24px));
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: 0 16px 50px #0004;
+  font-size: 14px;
+}

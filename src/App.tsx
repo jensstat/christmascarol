@@ -1,7 +1,10 @@
+import { BrowserRouter } from 'react-router';
+import { AppRoutes } from './app/AppRoutes';
+
 export function App() {
   return (
-    <main>
-      <h1>A Christmas Carol</h1>
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }

@@ -1,0 +1,134 @@
+.player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px #0001;
+}
+
+.pin {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 16px 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: center;
+}
+
+.ctl {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.ctl button {
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ctl .play {
+  width: 50px;
+  height: 50px;
+  background: var(--acc);
+  color: var(--on-acc);
+}
+
+.ctl .play:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--mute);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.meta b {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta span {
+  flex: none;
+}
+
+.track {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.track div {
+  height: 5px;
+  width: 100%;
+  background: var(--chip);
+  border-radius: 3px;
+  position: relative;
+}
+
+.track i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--acc);
+  border-radius: 3px;
+}
+
+.spd {
+  min-height: var(--tap);
+  min-width: 56px;
+  border: 1px solid var(--line);
+  background: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.demo {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  color: var(--mute);
+  margin: 0;
+}
+
+@media (max-width: 560px) {
+  .pin {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ctl {
+    grid-column: 1 / -1;
+    justify-content: center;
+    order: 3;
+  }
+
+  .demo {
+    order: 4;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --player-h: 150px;
+  }
+}

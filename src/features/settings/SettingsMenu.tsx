@@ -1,0 +1,83 @@
+import {
+  autoUpdate,
+  FloatingFocusManager,
+  offset,
+  shift,
+  useClick,
+  useDismiss,
+  useFloating,
+  useInteractions,
+  useRole,
+} from '@floating-ui/react';
+import { useState } from 'react';
+import { SegmentedControl } from '../../components/SegmentedControl';
+import { useSystemDark } from '../../lib/useSystemDark';
+import { resolveTheme, useSettings, type FontSize, type Theme } from '../../store/settings';
+import './settings.css';
+
+export function SettingsMenu() {
+  const [open, setOpen] = useState(false);
+  const { theme, fontSize, setTheme, setFontSize } = useSettings();
+  const systemDark = useSystemDark();
+  const { refs, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement: 'bottom-end',
+    middleware: [offset(8), shift({ padding: 12 })],
+    whileElementsMounted: autoUpdate,
+  });
+  const { setReference, setFloating } = refs;
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    useClick(context),
+    useDismiss(context),
+    useRole(context, { role: 'dialog' }),
+  ]);
+
+  return (
+    <>
+      <button
+        ref={setReference}
+        type="button"
+        className="ib"
+        aria-label="Reading settings"
+        {...getReferenceProps()}
+      >
+        <span className="aa" aria-hidden="true">
+          Aa
+        </span>
+      </button>
+      {open && (
+        <FloatingFocusManager context={context} modal={false} returnFocus>
+          <div
+            ref={setFloating}
+            style={floatingStyles}
+            className="popover settings"
+            aria-label="Reading settings"
+            {...getFloatingProps()}
+          >
+            <SegmentedControl<FontSize>
+              label="Text size"
+              value={fontSize}
+              onChange={setFontSize}
+              options={[
+                { value: 'small', label: 'Small' },
+                { value: 'medium', label: 'Medium' },
+                { value: 'large', label: 'Large' },
+              ]}
+            />
+            <SegmentedControl<Theme>
+              label="Page"
+              value={resolveTheme(theme, systemDark)}
+              onChange={setTheme}
+              options={[
+                { value: 'light', label: 'Light' },
+                { value: 'sepia', label: 'Sepia' },
+                { value: 'dark', label: 'Dark' },
+              ]}
+            />
+          </div>
+        </FloatingFocusManager>
+      )}
+    </>
+  );
+}
