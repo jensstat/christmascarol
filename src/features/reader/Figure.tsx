@@ -5,6 +5,7 @@ const dir = `${import.meta.env.BASE_URL}illustrations/`;
 
 const CREDIT = {
   leech: 'John Leech, 1843',
+  williams: 'George Alfred Williams, 1905',
   rackham: 'Arthur Rackham, 1915',
 } as const;
 
@@ -30,7 +31,7 @@ function Picture({ ill }: { ill: Illustration }) {
 export function Figure({ illustration: ill }: { illustration: Illustration }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
-    <figure className="fig">
+    <figure className={ill.width > ill.height ? 'fig wide' : 'fig'}>
       <button
         type="button"
         className="fig-open"

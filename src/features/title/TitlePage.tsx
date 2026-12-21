@@ -58,7 +58,7 @@ export function TitlePage() {
               <dd>
                 {c.links.map((l, i) => (
                   <Fragment key={l.href + l.text}>
-                    {i > 0 && ' and '}
+                    {i > 0 && (i === c.links.length - 1 ? ' and ' : ', ')}
                     <a href={l.href}>{l.text}</a>
                   </Fragment>
                 ))}

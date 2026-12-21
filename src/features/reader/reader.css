@@ -181,6 +181,11 @@
   text-align: center;
 }
 
+/* Liggende bilder får mer av kolonnebredden. */
+.fig.wide {
+  max-width: min(100%, 640px);
+}
+
 .fig img {
   display: block;
   width: 100%;

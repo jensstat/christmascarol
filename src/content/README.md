@@ -61,6 +61,9 @@ Project Gutenberg (ebook 24022). Rackham døde i 1939, så de er fri for opphavs
 Tittelen er Rackhams egen bildetekst der han har en; ellers linjen i teksten bildet hører til.
 Hvert bilde står foran avsnittet det viser.
 
+George Alfred Williams’ penntegninger fra 1905 (`williams-*.jpg`, `"artist": "williams"`) er fra Project Gutenberg
+(ebook 19337). Williams døde i 1932, så de er også fri for opphavsrett.
+
 Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
 
 ## Lydbok

@@ -76,6 +76,17 @@
         "“Nephew!” returned the uncle sternly, “keep Christmas in your own way, and let me keep it in mine.”",
         "“Keep it!” repeated Scrooge’s nephew. “But you don’t keep it.”",
         "“Let me leave it alone, then,” said Scrooge. “Much good may it do you! Much good it has ever done you!”"
+      ],
+      "illustrations": [
+        {
+          "at": 0,
+          "file": "williams-a-merry-christmas-uncle.jpg",
+          "title": "“A merry Christmas, uncle! God save you!” cried a cheerful voice.",
+          "alt": "A pen drawing. In the dim counting-house, old Scrooge sits hunched at his high desk reading a ledger, while his young nephew Fred bounds up the steps into the room, top hat in hand and a basket on his arm.",
+          "width": 415,
+          "height": 624,
+          "artist": "williams"
+        }
       ]
     },
     {
@@ -310,6 +321,15 @@
           "width": 448,
           "height": 600,
           "artist": "rackham"
+        },
+        {
+          "at": 17,
+          "file": "williams-fixed-glazed-eyes.jpg",
+          "title": "To sit, staring at those fixed glazed eyes, in silence for a moment, would play, Scrooge felt, the very deuce with him.",
+          "alt": "A pen drawing. Scrooge’s gloomy bedroom by firelight: Scrooge sits stiffly in his armchair by the fireplace, and Marley’s Ghost sits facing him in another chair. Beyond them stand the curtained bed and a small table, with odds and ends scattered on the bare floor.",
+          "width": 639,
+          "height": 420,
+          "artist": "williams"
         }
       ]
     },
