@@ -586,5 +586,221 @@
     "no": "lysslukker",
     "definition": "A metal cone placed over a candle flame to put it out.",
     "context": "Scrooge tries to snuff out the light of memory."
+  },
+  "pitch-and-toss": {
+    "term": "from pitch-and-toss to manslaughter",
+    "no": "fra kronestykke-spill til drap",
+    "definition": "A joke meaning “anything at all”, from a coin-throwing street game to the most serious crime.",
+    "context": "The narrator teases men who boast that nothing surprises them."
+  },
+  "spontaneous-combustion": {
+    "term": "spontaneous combustion",
+    "no": "selvantennelse",
+    "definition": "The idea that a person can suddenly burst into flames.",
+    "context": "Many Victorians believed it could happen. Dickens used it for a famous death in Bleak House (1853)."
+  },
+  "brawn": {
+    "term": "brawn",
+    "no": "sylte",
+    "definition": "Meat from a pig’s head, set in its own jelly.",
+    "context": "A traditional Christmas dish in England."
+  },
+  "twelfth-cakes": {
+    "term": "Twelfth-cake",
+    "no": "trettendagskake",
+    "definition": "A large decorated cake eaten on Twelfth Night, 6 January.",
+    "context": "A bean was baked inside; whoever found it was king for the night."
+  },
+  "scabbard": {
+    "term": "scabbard",
+    "no": "sverdslire",
+    "definition": "The sheath that holds a sword.",
+    "context": "The Spirit’s scabbard is empty and rusty: Christmas is a time of peace."
+  },
+  "aught": {
+    "term": "aught",
+    "no": "noe",
+    "definition": "An old word for “anything”.",
+    "context": "Scrooge is ready to learn now."
+  },
+  "apoplectic": {
+    "term": "apoplectic",
+    "no": "rødmusset, nær slag",
+    "definition": "Red-faced, as if about to burst, like an angry or overfed person.",
+    "context": "The chestnuts are so fat and round they look like jolly old gentlemen bursting out of their waistcoats."
+  },
+  "norfolk-biffins": {
+    "term": "Norfolk Biffin",
+    "no": "Norfolk-eple",
+    "definition": "A dark red cooking apple from Norfolk, often baked slowly until soft and flat.",
+    "context": "A cheap winter treat sold by Victorian fruiterers."
+  },
+  "bakers-shops": {
+    "term": "dinners at the baker’s",
+    "no": "middag hos bakeren",
+    "definition": "Poor families without ovens paid the local baker a penny or two to roast their dinner in his oven.",
+    "context": "That is why the bakers are open on Christmas morning, and why Scrooge worries about laws closing them on Sundays."
+  },
+  "seventh-day": {
+    "term": "the Seventh Day",
+    "no": "den sjuende dag (søndag)",
+    "definition": "Sunday, the day of rest.",
+    "context": "In the 1830s there were attempts to close shops and bakeries on Sundays, which would have left the poor without a hot meal."
+  },
+  "kith-and-kin": {
+    "term": "kith and kin",
+    "no": "venner og slekt",
+    "definition": "Friends and relatives.",
+    "context": "The Spirit says that people who do cruel things in his name are no family of his."
+  },
+  "fifteen-bob": {
+    "term": "bob",
+    "no": "shilling",
+    "definition": "Slang for a shilling.",
+    "context": "Dickens plays on the clerk’s name: Bob earns fifteen “bob” a week."
+  },
+  "twice-turned-gown": {
+    "term": "twice-turned gown",
+    "no": "vendt kjole",
+    "definition": "A dress taken apart and sewn back together inside out, twice, to look newer.",
+    "context": "A sign of how carefully Mrs Cratchit has to make things last."
+  },
+  "blood-horse": {
+    "term": "blood horse",
+    "no": "fullblodshest",
+    "definition": "A thoroughbred racehorse.",
+    "context": "Bob has carried Tiny Tim home from church on his shoulders like a horse."
+  },
+  "copper": {
+    "term": "copper",
+    "no": "vaskegryte",
+    "definition": "A big metal tub used for boiling washing.",
+    "context": "The Christmas pudding is boiled in it, wrapped in a cloth. Hence the smell “like a washing-day”."
+  },
+  "black-swan": {
+    "term": "black swan",
+    "no": "svart svane",
+    "definition": "Something extremely rare.",
+    "context": "In that house, a goose was as rare as a black swan."
+  },
+  "half-a-quartern": {
+    "term": "half-a-quartern",
+    "no": "en liten skvett",
+    "definition": "A very small measure of spirits.",
+    "context": "Half of half-a-quartern of brandy is barely a spoonful, but enough to set the pudding alight."
+  },
+  "bedight": {
+    "term": "bedight",
+    "no": "pyntet",
+    "definition": "An old word for “decorated”.",
+    "context": "The pudding is crowned with a sprig of holly."
+  },
+  "heresy": {
+    "term": "heresy",
+    "no": "kjetteri",
+    "definition": "Saying something that goes against what everyone believes.",
+    "context": "In the Cratchit house, criticising the pudding would be heresy."
+  },
+  "adamant": {
+    "term": "adamant",
+    "no": "stein, hard som diamant",
+    "definition": "An imaginary stone too hard to break.",
+    "context": "“If man you be in heart, not adamant.”"
+  },
+  "cant": {
+    "term": "cant",
+    "no": "hyklersk prat",
+    "definition": "Empty talk that sounds wise or good but isn’t meant.",
+    "context": "The Spirit calls Scrooge’s talk of “surplus population” wicked cant."
+  },
+  "pawnbroker": {
+    "term": "pawnbroker",
+    "no": "pantelåner",
+    "definition": "A shop that lends money in return for goods left as security.",
+    "context": "Poor families pawned clothes and pots when money ran out before payday."
+  },
+  "lamplighter": {
+    "term": "lamplighter",
+    "no": "lyktetenner",
+    "definition": "A man who lit the gas street lamps every evening.",
+    "context": "Even he is dressed up to spend the evening somewhere."
+  },
+  "furze": {
+    "term": "furze",
+    "no": "gyvel",
+    "definition": "A prickly yellow-flowered bush that grows on moors.",
+    "context": "Also called gorse."
+  },
+  "grog": {
+    "term": "grog",
+    "no": "grogg",
+    "definition": "Rum mixed with water, drunk by sailors.",
+    "context": "The lighthouse keepers toast each other with what they have."
+  },
+  "figure-head": {
+    "term": "figure-head",
+    "no": "gallionsfigur",
+    "definition": "A carved figure on the front of an old sailing ship.",
+    "context": "The lighthouse keeper’s face is as battered by the weather as one."
+  },
+  "tucker": {
+    "term": "tucker",
+    "no": "kniplingskrage",
+    "definition": "A piece of lace or linen worn around the neck of a dress.",
+    "context": "It helps tell the sisters apart: the plump one has lace, the other has roses."
+  },
+  "aromatic-vinegar": {
+    "term": "aromatic vinegar",
+    "no": "luktesalt",
+    "definition": "Strong-smelling vinegar sniffed to stop fainting.",
+    "context": "The plump sister uses it to stop herself laughing."
+  },
+  "glee-or-catch": {
+    "term": "glee and catch",
+    "no": "flerstemt sang og kanon",
+    "definition": "Kinds of part-songs for several voices, popular in English homes.",
+    "context": "Fred’s family sing well, and Topper takes the bass."
+  },
+  "how-when-where": {
+    "term": "How, When, and Where",
+    "no": "Hvordan, når og hvor",
+    "definition": "A word-guessing party game.",
+    "context": "One player thinks of a word; the others ask how, when and where you like it."
+  },
+  "yes-and-no": {
+    "term": "Yes and No",
+    "no": "Ja og nei",
+    "definition": "A game like Twenty Questions: guess the answer with questions that can only be answered yes or no.",
+    "context": "Fred’s answer is a disagreeable animal that lives in London: his uncle."
+  },
+  "menagerie": {
+    "term": "menagerie",
+    "no": "dyresamling",
+    "definition": "A collection of wild animals on show.",
+    "context": "One of the clues in the guessing game."
+  },
+  "mulled-wine": {
+    "term": "mulled wine",
+    "no": "gløgg",
+    "definition": "Wine heated with sugar and spices.",
+    "context": "Fred uses it to toast his uncle."
+  },
+  "almshouse": {
+    "term": "almshouse",
+    "no": "fattighus",
+    "definition": "A house built by a charity where poor or old people could live.",
+    "context": "The Spirit brings his blessing even there."
+  },
+  "twelfth-night": {
+    "term": "Twelfth Night",
+    "no": "trettendagsaften",
+    "definition": "The evening of 5 or 6 January, the last of the twelve days of Christmas.",
+    "context": "The night has stretched over the whole Christmas season."
+  },
+  "abject": {
+    "term": "abject",
+    "no": "elendig",
+    "definition": "Miserable and wretched.",
+    "context": "Dickens piles up words to make us see the two children."
   }
 }
