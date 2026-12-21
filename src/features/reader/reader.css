@@ -33,7 +33,7 @@
 
 .brand small {
   display: block;
-  font: 400 12px var(--font-sans);
+  font: 400 12px var(--font-serif);
   color: var(--mute);
 }
 
@@ -79,7 +79,7 @@
 }
 
 .staves .ttl {
-  font: 500 14px var(--font-sans);
+  font: 400 15px var(--font-serif);
 }
 
 .staves a:hover {

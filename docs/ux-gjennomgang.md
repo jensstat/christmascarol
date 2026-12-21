@@ -80,17 +80,17 @@ brukes overalt uten grunn. Vi bruker lista som en sjekk før designendringer.
 
 ### Status for christmascarol
 
-| Mønster                             | Status                                                                                                                                                         |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Indigo/lilla, gradienter, gløding   | Finnes ikke. Fargene er julerødt og kristtorngrønt.                                                                                                            |
-| Fargestripe i venstrekanten         | Fjernet fra avsnittet som leses.                                                                                                                               |
-| Sperrede versaletiketter            | Fjernet: «Part 1», «NOTES», «DISCUSS» og «NEXT» er erstattet av vanlig serif-tekst.                                                                            |
-| Piller overalt                      | Fjernet fra stave-navigasjon, notatknapp, fartsknapp, ordliste-popover og bruksanvisningen.                                                                    |
-| Samme kort, ramme og radius overalt | Notater og quizspørsmål står uten kort. Ordliste-popover og menyer beholder kortform, fordi de ligger over teksten.                                            |
-| Emoji som ikoner                    | Finnes ikke. Ikonene er ett eget SVG-sett.                                                                                                                     |
-| Inter som standard sans-serif       | **Ikke endret, til avgjørelse.** Brødteksten er Lora; Inter brukes til knapper og notater. Alternativet er en sans-serif med mer karakter, eller Lora overalt. |
-| Kremfarget bakgrunn                 | Beholdt bevisst: sepia er et lesetema som etterligner papir, og brukeren velger det selv.                                                                      |
-| Tankestreker i notater og ingresser | Dickens bruker tankestreker selv, men notatene våre har mange. Retningslinje for Stave II–V: skriv kortere setninger og bruk tankestrek sjelden.               |
+| Mønster                             | Status                                                                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Indigo/lilla, gradienter, gløding   | Finnes ikke. Fargene er julerødt og kristtorngrønt.                                                                                              |
+| Fargestripe i venstrekanten         | Fjernet fra avsnittet som leses.                                                                                                                 |
+| Sperrede versaletiketter            | Fjernet: «Part 1», «NOTES», «DISCUSS» og «NEXT» er erstattet av vanlig serif-tekst.                                                              |
+| Piller overalt                      | Fjernet fra stave-navigasjon, notatknapp, fartsknapp, ordliste-popover og bruksanvisningen.                                                      |
+| Samme kort, ramme og radius overalt | Notater og quizspørsmål står uten kort. Ordliste-popover og menyer beholder kortform, fordi de ligger over teksten.                              |
+| Emoji som ikoner                    | Finnes ikke. Ikonene er ett eget SVG-sett.                                                                                                       |
+| Inter som standard sans-serif       | Fjernet. Lora brukes overalt, også i knapper, notater og spiller. Det gir ett typografisk uttrykk og tre fontfiler i stedet for seks.            |
+| Kremfarget bakgrunn                 | Beholdt bevisst: sepia er et lesetema som etterligner papir, og brukeren velger det selv.                                                        |
+| Tankestreker i notater og ingresser | Dickens bruker tankestreker selv, men notatene våre har mange. Retningslinje for Stave II–V: skriv kortere setninger og bruk tankestrek sjelden. |
 
 ### Kilder
 
