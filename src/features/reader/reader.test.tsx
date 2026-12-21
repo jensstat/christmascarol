@@ -21,6 +21,12 @@ describe('header og navigasjon', () => {
       ).toHaveAttribute('aria-disabled', 'true');
   });
 
+  it('siste stave slutter med «The End» og lenke til tittelsiden', () => {
+    renderApp('/stave/5');
+    expect(screen.getByText('The End')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to the title page' })).toHaveAttribute('href', '/');
+  });
+
   it('marginnotatene er skjult til leseren slår dem på', async () => {
     const { user } = renderApp();
     const notes = screen.getByRole('button', { name: 'Notes' });

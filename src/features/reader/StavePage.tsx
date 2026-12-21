@@ -89,6 +89,12 @@ export function StavePage() {
             )}
           </nav>
         )}
+        {!next && (
+          <footer className="the-end">
+            <p>The End</p>
+            <Link to="/">Back to the title page</Link>
+          </footer>
+        )}
       </main>
       <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} />
     </>

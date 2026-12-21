@@ -356,3 +356,20 @@
 .next-stave span {
   color: var(--mute);
 }
+
+.the-end {
+  max-width: 68ch;
+  margin-top: 64px;
+  text-align: center;
+}
+
+.the-end p {
+  margin: 0 0 12px;
+  font: 600 28px var(--font-serif);
+  letter-spacing: 0.04em;
+}
+
+.the-end a {
+  color: var(--mute);
+  text-underline-offset: 4px;
+}
