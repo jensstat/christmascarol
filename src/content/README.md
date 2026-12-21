@@ -23,6 +23,17 @@ Innholdet valideres av `validate.test.ts`, som kjører med `npm test` og i CI.
       "id": "marley-was-dead", // unik i staven; brukes i lenker (#marley-was-dead-2)
       "title": "…",
       "notes": ["Marginnotat"], // kan være tom
+      "illustrations": [
+        // valgfritt; står foran avsnitt nummer `at` (fra 0)
+        {
+          "at": 5,
+          "file": "marleys-ghost.jpg",
+          "title": "Marley’s Ghost",
+          "alt": "…",
+          "width": 517,
+          "height": 712,
+        },
+      ],
       "paragraphs": ["Tekst med {door-nail|ordliste-oppslag}."],
     },
   ],
@@ -38,6 +49,12 @@ Innholdet valideres av `validate.test.ts`, som kjører med `npm test` og i CI.
   merke til: humor, bilder, historisk bakgrunn og fakta om boka. Ingen pensumspråk, sammendrag eller
   oppgaver.
 - **Skriv enkelt.** Korte setninger, få tankestreker (se «Unngå dette» i `docs/ux-gjennomgang.md`).
+
+## Illustrasjoner
+
+John Leechs illustrasjoner fra førsteutgaven (1843) ligger i `public/illustrations/`. De er hentet fra
+Project Gutenbergs utgave (ebook 46) og er fri for opphavsrett. Plasser dem der Gutenberg-utgaven har dem.
+Alt-teksten skal beskrive hva bildet viser, ikke bare gjenta tittelen.
 
 ## Markup
 

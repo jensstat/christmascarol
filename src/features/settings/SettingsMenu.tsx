@@ -17,7 +17,7 @@ import './settings.css';
 
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
-  const { theme, fontSize, setTheme, setFontSize } = useSettings();
+  const { theme, fontSize, wordHelp, setTheme, setFontSize, setWordHelp } = useSettings();
   const systemDark = useSystemDark();
   const { refs, floatingStyles, context } = useFloating({
     open,
@@ -73,6 +73,15 @@ export function SettingsMenu() {
                 { value: 'light', label: 'Light' },
                 { value: 'sepia', label: 'Sepia' },
                 { value: 'dark', label: 'Dark' },
+              ]}
+            />
+            <SegmentedControl<'on' | 'off'>
+              label="Word help"
+              value={wordHelp ? 'on' : 'off'}
+              onChange={(v) => setWordHelp(v === 'on')}
+              options={[
+                { value: 'on', label: 'On' },
+                { value: 'off', label: 'Off' },
               ]}
             />
           </div>

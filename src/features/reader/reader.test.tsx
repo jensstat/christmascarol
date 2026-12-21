@@ -18,14 +18,29 @@ describe('header og navigasjon', () => {
     ).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it('notatknappen skjuler og viser studienotatene', async () => {
+  it('marginnotatene er skjult til leseren slår dem på', async () => {
     const { user } = renderApp();
     const notes = screen.getByRole('button', { name: 'Notes' });
-    expect(notes).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('main')).not.toHaveClass('nonotes');
-    await user.click(notes);
     expect(notes).toHaveAttribute('aria-pressed', 'false');
     expect(screen.getByRole('main')).toHaveClass('nonotes');
+    await user.click(notes);
+    expect(notes).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('main')).not.toHaveClass('nonotes');
+  });
+
+  it('viser Leechs illustrasjoner med bildetekst og alt-tekst', () => {
+    renderApp();
+    const ghost = screen.getByRole('img', { name: /Marley’s Ghost, wrapped in a long chain/ });
+    expect(ghost.closest('figure')).toHaveTextContent('Marley’s Ghost · John Leech, 1843');
+  });
+
+  it('ordhjelpen kan slås av', async () => {
+    const { user } = renderApp();
+    expect(screen.getByRole('button', { name: 'flint' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Reading settings' }));
+    await user.click(screen.getByRole('button', { name: 'Off' }));
+    expect(screen.queryByRole('button', { name: 'flint' })).not.toBeInTheDocument();
+    expect(document.getElementById('the-cold-within-him-1')).toHaveTextContent(/Hard and sharp as flint/);
   });
 
   it('viser seksjoner med notater og drop cap på første avsnitt', () => {

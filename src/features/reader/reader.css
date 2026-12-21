@@ -104,7 +104,7 @@
 
 .head {
   max-width: 900px;
-  margin-bottom: 26px;
+  margin-bottom: 44px;
 }
 
 .head > p:first-child {
@@ -160,10 +160,47 @@
 .sec {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 40px;
-  padding: 36px 0 20px;
-  border-top: 1px solid var(--line);
+  column-gap: 40px;
+  padding: 0;
   scroll-margin-top: var(--header-h);
+}
+
+.sec:first-of-type {
+  padding-top: 12px;
+}
+
+/* Skille mellom seksjoner, som i en trykt bok. */
+.orn {
+  grid-column: 1 / -1;
+  max-width: 68ch;
+  margin: 1em 0 1.8em;
+  text-align: center;
+  color: var(--mute);
+  font: 400 var(--fs) var(--font-serif);
+  letter-spacing: 0.5em;
+}
+
+.fig {
+  margin: 2em auto 2.2em;
+  max-width: min(100%, 440px);
+  text-align: center;
+}
+
+.fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+:root[data-theme='dark'] .fig img {
+  filter: brightness(0.88);
+}
+
+.fig figcaption {
+  margin-top: 10px;
+  font: italic 15px/1.4 var(--font-serif);
+  color: var(--mute);
 }
 
 .reader.nonotes .sec {
@@ -180,11 +217,6 @@
   margin: 0 0 18px;
   text-wrap: balance;
   scroll-margin-top: calc(var(--header-h) + 12px);
-}
-
-.txt h2 .n {
-  color: var(--acc);
-  margin-right: 0.3em;
 }
 
 .anchor {

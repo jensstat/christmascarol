@@ -77,7 +77,7 @@ export function StavePage() {
           )}
         </div>
         {stave.sections.map((section, i) => (
-          <SectionView key={section.id} section={section} number={i + 1} firstIndex={firstIndex[i]!} />
+          <SectionView key={section.id} section={section} firstIndex={firstIndex[i]!} />
         ))}
         {next && (
           <nav className="next-stave" aria-label="Next stave">

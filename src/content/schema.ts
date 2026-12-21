@@ -15,11 +15,23 @@ export const glossarySchema = z.record(
   glossaryEntrySchema,
 );
 
+export const illustrationSchema = z.strictObject({
+  /** Står foran avsnitt nummer `at` (fra 0) i seksjonen. */
+  at: z.number().int().min(0),
+  /** Filnavn i public/illustrations/ */
+  file: z.string().regex(/^[a-z0-9-]+\.(jpg|png|webp)$/),
+  title: nonEmpty,
+  alt: nonEmpty,
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+});
+
 export const sectionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/, 'id skrives med små bokstaver, tall og bindestrek'),
   title: nonEmpty,
   /** Marginnotater: kort om det som er verdt å legge merke til og nyte. Kan være tom. */
   notes: z.array(nonEmpty),
+  illustrations: z.array(illustrationSchema).optional(),
   paragraphs: z.array(nonEmpty).min(1, 'seksjonen må ha minst ett avsnitt'),
 });
 
@@ -37,5 +49,6 @@ export const tocSchema = z
 export type GlossaryEntry = z.infer<typeof glossaryEntrySchema>;
 export type Glossary = z.infer<typeof glossarySchema>;
 export type Section = z.infer<typeof sectionSchema>;
+export type Illustration = z.infer<typeof illustrationSchema>;
 export type Stave = z.infer<typeof staveSchema>;
 export type TocEntry = z.infer<typeof tocSchema>[number];

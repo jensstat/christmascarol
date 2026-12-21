@@ -2,8 +2,11 @@ import { screen } from '@testing-library/react';
 import { renderApp } from '../test/render';
 
 describe('ruting', () => {
-  it('sender forsiden til Stave I', () => {
-    renderApp('/');
+  it('viser tittelsiden med Dickens’ forord på forsiden', async () => {
+    const { user } = renderApp('/');
+    expect(screen.getByRole('heading', { level: 1, name: 'A Christmas Carol' })).toBeInTheDocument();
+    expect(screen.getByText(/I have endeavoured in this Ghostly little book/)).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Begin reading' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Marley’s Ghost' })).toBeInTheDocument();
   });
 

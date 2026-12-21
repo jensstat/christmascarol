@@ -80,6 +80,14 @@ export function validateContent(files: Record<string, string>): ContentError[] {
           message: `seksjons-id «${section.id}» er brukt før`,
         });
       ids.add(section.id);
+      section.illustrations?.forEach((ill, ii) => {
+        if (ill.at >= section.paragraphs.length)
+          errors.push({
+            file,
+            line: lineOf(text, tree, ['sections', si, 'illustrations', ii, 'at']),
+            message: `illustrasjonen «${ill.file}» står foran avsnitt ${ill.at}, men seksjonen har bare ${section.paragraphs.length}`,
+          });
+      });
       section.paragraphs.forEach((p, pi) => {
         const line = lineOf(text, tree, ['sections', si, 'paragraphs', pi]);
         for (const bad of malformedMarkup(p))
