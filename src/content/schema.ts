@@ -16,7 +16,7 @@ export const glossarySchema = z.record(
 );
 
 export const illustrationSchema = z.strictObject({
-  /** Står foran avsnitt nummer `at` (fra 0) i seksjonen. */
+  /** Står foran avsnitt nummer `at` (fra 0) i seksjonen. Lik antall avsnitt = etter siste avsnitt. */
   at: z.number().int().min(0),
   /** Filnavn i public/illustrations/ */
   file: z.string().regex(/^[a-z0-9-]+\.(jpg|png|webp)$/),

@@ -52,6 +52,11 @@ export function SectionView({ section, firstIndex }: Props) {
             />
           </Fragment>
         ))}
+        {section.illustrations
+          ?.filter((ill) => ill.at === section.paragraphs.length)
+          .map((ill) => (
+            <Figure key={ill.file} illustration={ill} />
+          ))}
       </div>
       <NotesPanel id={notesId} section={section} open={notesOpen} />
     </section>

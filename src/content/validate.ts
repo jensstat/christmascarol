@@ -83,7 +83,7 @@ export function validateContent(files: Record<string, string>): ContentError[] {
         });
       ids.add(section.id);
       section.illustrations?.forEach((ill, ii) => {
-        if (ill.at >= section.paragraphs.length)
+        if (ill.at > section.paragraphs.length)
           errors.push({
             file,
             line: lineOf(text, tree, ['sections', si, 'illustrations', ii, 'at']),

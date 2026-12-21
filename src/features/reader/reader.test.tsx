@@ -1,5 +1,5 @@
 import { screen, within } from '@testing-library/react';
-import { getStave } from '../../content';
+import { getStave, isAvailable, toc } from '../../content';
 import { renderApp } from '../../test/render';
 
 describe('header og navigasjon', () => {
@@ -10,12 +10,15 @@ describe('header og navigasjon', () => {
       'aria-current',
       'page',
     );
-    expect(within(nav).getAllByRole('link')).toHaveLength(1);
-    expect(
-      within(nav)
-        .getByText(/Stave II ·/)
-        .closest('[aria-disabled]'),
-    ).toHaveAttribute('aria-disabled', 'true');
+    const available = toc.filter((s) => isAvailable(s.number));
+    expect(within(nav).getAllByRole('link')).toHaveLength(available.length);
+    const missing = toc.find((s) => !isAvailable(s.number));
+    if (missing)
+      expect(
+        within(nav)
+          .getByText(new RegExp(`Stave ${['I', 'II', 'III', 'IV', 'V'][missing.number - 1]} ·`))
+          .closest('[aria-disabled]'),
+      ).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('marginnotatene er skjult til leseren slår dem på', async () => {

@@ -382,5 +382,209 @@
     "no": "sorgsang",
     "definition": "A slow, sad song for the dead.",
     "context": "Marley joins the ghosts outside in a song of regret."
+  },
+  "repeater": {
+    "term": "repeater",
+    "no": "repetérur",
+    "definition": "A pocket watch that chimes the hours when a spring is pressed.",
+    "context": "Useful in the dark, before electric light. Even Scrooge’s watch says twelve."
+  },
+  "first-of-exchange": {
+    "term": "First of Exchange",
+    "no": "veksel",
+    "definition": "A bill of exchange: a written order to pay a sum of money on a certain date.",
+    "context": "If time stopped, no bill could ever fall due — Scrooge’s first worry is about his money."
+  },
+  "us-security": {
+    "term": "United States’ security",
+    "no": "verdiløst verdipapir",
+    "definition": "A bond from an American state.",
+    "context": "Several US states stopped paying their debts around 1840, so their bonds were a byword for worthless paper."
+  },
+  "half-recumbent": {
+    "term": "half-recumbent",
+    "no": "halvt liggende",
+    "definition": "Half lying down, half sitting up.",
+    "context": "Scrooge half sits up in bed to face the visitor."
+  },
+  "tunic": {
+    "term": "tunic",
+    "no": "kjortel",
+    "definition": "A simple loose garment reaching to the knees.",
+    "context": "Its pure white suggests innocence and childhood."
+  },
+  "bonneted": {
+    "term": "bonnet",
+    "no": "trykke hatten ned over øynene på",
+    "definition": "To push someone’s hat down over their eyes.",
+    "context": "Scrooge insists he never did that to the Spirit — but his “passions” made the cap that hides the light of the past."
+  },
+  "reclamation": {
+    "term": "reclamation",
+    "no": "redning, omvendelse",
+    "definition": "Being saved or reformed; winning someone back from wrongdoing.",
+    "context": "The Spirit corrects itself: it has come to save Scrooge, not just to help him."
+  },
+  "remonstrated": {
+    "term": "remonstrate",
+    "no": "protestere",
+    "definition": "To protest or argue against something.",
+    "context": "Scrooge politely objects that he is only human and might fall."
+  },
+  "vestige": {
+    "term": "vestige",
+    "no": "spor",
+    "definition": "A trace of something that has disappeared.",
+    "context": "Not a trace of London is left. They are in the countryside of Scrooge’s childhood."
+  },
+  "jocund": {
+    "term": "jocund",
+    "no": "munter",
+    "definition": "Cheerful and merry.",
+    "context": "The boys riding home for Christmas are full of fun."
+  },
+  "cupola": {
+    "term": "cupola",
+    "no": "kuppel, lanterne",
+    "definition": "A small dome on a roof.",
+    "context": "The old school is a grand house in decline — like Scrooge’s family fortunes?"
+  },
+  "deal-forms": {
+    "term": "deal forms",
+    "no": "furubenker",
+    "definition": "Long benches without backs, made of cheap pine.",
+    "context": "A typical schoolroom of the time."
+  },
+  "ali-baba": {
+    "term": "Ali Baba",
+    "no": "Ali Baba",
+    "definition": "The woodcutter in “Ali Baba and the Forty Thieves” from The Arabian Nights.",
+    "context": "The Arabian Nights was a much-loved book for Victorian children, and for Dickens himself."
+  },
+  "valentine-and-orson": {
+    "term": "Valentine and Orson",
+    "no": "Valentin og Orson",
+    "definition": "Twin brothers in a medieval romance: one raised at court, the other by a bear in the forest.",
+    "context": "A popular children’s story in the 1700s and 1800s."
+  },
+  "robin-crusoe": {
+    "term": "Robinson Crusoe",
+    "no": "Robinson Crusoe",
+    "definition": "The hero of Daniel Defoe’s novel (1719), shipwrecked alone on an island.",
+    "context": "His parrot learns to say “Poor Robin Crusoe”. Another lonely hero for a lonely boy."
+  },
+  "laths": {
+    "term": "laths",
+    "no": "lekter",
+    "definition": "Thin strips of wood under the plaster of a wall or ceiling.",
+    "context": "The school is falling apart, just as the boy’s hopes are."
+  },
+  "nothing-loth": {
+    "term": "nothing loth",
+    "no": "mer enn villig",
+    "definition": "Very willing.",
+    "context": "The boy is more than happy to go home with his sister."
+  },
+  "postboy": {
+    "term": "postboy",
+    "no": "postgutt, kusk",
+    "definition": "The driver who rides one of the horses pulling a coach.",
+    "context": "He has tasted the schoolmaster’s wine before and would rather not."
+  },
+  "gainsay": {
+    "term": "gainsay",
+    "no": "motsi",
+    "definition": "To deny or contradict.",
+    "context": "Scrooge will not deny that Fan had a large heart."
+  },
+  "apprenticed": {
+    "term": "apprentice",
+    "no": "gå i lære",
+    "definition": "A young person bound to work for a master for several years to learn a trade.",
+    "context": "Apprentices often lived in their master’s house — Scrooge and Dick sleep under the counter."
+  },
+  "prentice": {
+    "term": "’prentice",
+    "no": "læregutt",
+    "definition": "Short for apprentice.",
+    "context": "Dick Wilkins was Scrooge’s fellow apprentice and friend."
+  },
+  "welsh-wig": {
+    "term": "Welsh wig",
+    "no": "ullue",
+    "definition": "A knitted woollen cap.",
+    "context": "Homely and old-fashioned, like Fezziwig himself."
+  },
+  "organ-of-benevolence": {
+    "term": "organ of benevolence",
+    "no": "velvilje-knølen",
+    "definition": "In phrenology, the bump on top of the head said to show kindness.",
+    "context": "Fezziwig laughs all over, from his shoes to the top of his head."
+  },
+  "jack-robinson": {
+    "term": "before you can say Jack Robinson",
+    "no": "før du rekker å si piff",
+    "definition": "Very quickly.",
+    "context": "An old English saying. Nobody knows for sure who Jack Robinson was."
+  },
+  "forfeits": {
+    "term": "forfeits",
+    "no": "pantelek",
+    "definition": "A party game where players give up an item and must do something silly to win it back.",
+    "context": "A favourite game at Victorian Christmas parties."
+  },
+  "negus": {
+    "term": "negus",
+    "no": "varm krydret vin",
+    "definition": "Hot port or sherry mixed with water, sugar and spices.",
+    "context": "Named after Colonel Francis Negus, who is said to have invented it in the 1700s."
+  },
+  "sir-roger": {
+    "term": "Sir Roger de Coverley",
+    "no": "Sir Roger de Coverley (folkedans)",
+    "definition": "A lively English country dance in which couples face each other in long lines.",
+    "context": "A traditional end to a party; the top couple leads."
+  },
+  "avarice": {
+    "term": "avarice",
+    "no": "grådighet",
+    "definition": "Extreme greed for money.",
+    "context": "Belle sees it in his eye before anyone else does."
+  },
+  "idol": {
+    "term": "idol",
+    "no": "avgud",
+    "definition": "Something worshipped as if it were a god.",
+    "context": "In the Bible, the Israelites worship a golden calf. Scrooge’s golden idol is money."
+  },
+  "dowerless": {
+    "term": "dowerless",
+    "no": "uten medgift",
+    "definition": "Without a dowry — the money or property a bride brought to a marriage.",
+    "context": "Belle is poor, so marrying her would be a bad bargain for the new Scrooge."
+  },
+  "pinioned": {
+    "term": "pinion",
+    "no": "holde fast",
+    "definition": "To hold someone’s arms so they cannot move.",
+    "context": "The gentle Spirit suddenly holds Scrooge tight and makes him watch."
+  },
+  "matron": {
+    "term": "matron",
+    "no": "husmor",
+    "definition": "A married woman, usually a mother.",
+    "context": "Belle, now a mother with a house full of children."
+  },
+  "herd-in-the-poem": {
+    "term": "the celebrated herd in the poem",
+    "no": "flokken i diktet",
+    "definition": "A line by William Wordsworth: “forty feeding like one”, about grazing cattle.",
+    "context": "Dickens turns it around: each child behaves like forty."
+  },
+  "extinguisher": {
+    "term": "extinguisher",
+    "no": "lysslukker",
+    "definition": "A metal cone placed over a candle flame to put it out.",
+    "context": "Scrooge tries to snuff out the light of memory."
   }
 }
