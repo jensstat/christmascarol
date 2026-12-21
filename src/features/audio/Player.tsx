@@ -90,14 +90,20 @@ export function Player({ staveLabel, paragraphs }: Props) {
             </div>
           </div>
         </div>
-        <button type="button" className="spd" aria-label={`Playback speed ${rate}×`} onClick={cycleRate}>
+        <button
+          type="button"
+          className="spd"
+          aria-label={`Playback speed ${rate}×`}
+          title="Read aloud by your browser’s English voice"
+          onClick={cycleRate}
+        >
           {rate}×
         </button>
-        <p className="demo" role={supported ? undefined : 'status'}>
-          {supported
-            ? 'Read aloud by your browser’s English voice.'
-            : 'Your browser has no speech voice, so read-aloud is not available here.'}
-        </p>
+        {!supported && (
+          <p className="demo" role="status">
+            Your browser has no speech voice, so read-aloud is not available here.
+          </p>
+        )}
       </div>
     </div>
   );

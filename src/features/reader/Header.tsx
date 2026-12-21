@@ -8,21 +8,23 @@ export function Header() {
   const showNotes = useSettings((s) => s.showNotes);
   const toggleNotes = useSettings((s) => s.toggleNotes);
   return (
-    <header className="top">
-      <div className="bar">
-        <Link to="/" className="brand">
-          <Icon name="candle" size={26} />
-          <span>
-            A Christmas Carol<small>Charles Dickens, 1843</small>
-          </span>
-        </Link>
-        <button type="button" className="ib" aria-pressed={showNotes} onClick={toggleNotes}>
-          <Icon name="notes" />
-          <span>Notes</span>
-        </button>
-        <SettingsMenu />
-      </div>
+    <>
+      <header className="top">
+        <div className="bar">
+          <Link to="/" className="brand">
+            <Icon name="candle" size={26} />
+            <span>
+              A Christmas Carol<small>Charles Dickens, 1843</small>
+            </span>
+          </Link>
+          <button type="button" className="ib" aria-pressed={showNotes} onClick={toggleNotes}>
+            <Icon name="notes" />
+            <span>Notes</span>
+          </button>
+          <SettingsMenu />
+        </div>
+      </header>
       <StaveNav />
-    </header>
+    </>
   );
 }

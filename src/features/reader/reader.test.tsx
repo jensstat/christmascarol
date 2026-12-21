@@ -10,7 +10,11 @@ describe('header og navigasjon', () => {
       'page',
     );
     expect(within(nav).getAllByRole('link')).toHaveLength(1);
-    expect(within(nav).getByText(/Stave II ·/)).toHaveAttribute('aria-disabled', 'true');
+    expect(
+      within(nav)
+        .getByText(/Stave II ·/)
+        .closest('[aria-disabled]'),
+    ).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('notatknappen skjuler og viser studienotatene', async () => {
