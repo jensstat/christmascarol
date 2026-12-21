@@ -37,10 +37,6 @@
   color: var(--mute);
 }
 
-.staves {
-  border-bottom: 1px solid var(--line);
-}
-
 .staves ul {
   /* Holder skjult tekst (position: absolute) inne i scrolleområdet, så siden ikke blir bredere enn skjermen. */
   position: relative;
@@ -119,7 +115,8 @@
 }
 
 .head .lede {
-  font: italic var(--fs) / 1.6 var(--font-serif);
+  font: var(--fs) / 1.6 var(--font-serif);
+  color: var(--mute);
   max-width: 62ch;
   margin: 0 0 10px;
 }
@@ -199,7 +196,7 @@
 
 .fig figcaption {
   margin-top: 10px;
-  font: italic 15px/1.4 var(--font-serif);
+  font: 15px/1.4 var(--font-serif);
   color: var(--mute);
 }
 
@@ -336,9 +333,7 @@
 
 .next-stave {
   max-width: 760px;
-  margin-top: 40px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
+  margin-top: 56px;
 }
 
 .next-stave p {

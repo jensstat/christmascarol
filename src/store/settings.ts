@@ -9,7 +9,7 @@ export const FONT_SIZES: Record<FontSize, string> = { small: '17px', medium: '19
 export const RATES: Rate[] = [1, 1.25, 1.5];
 
 interface SettingsState {
-  /** null = følg systemet (mørk hvis systemet er mørkt, ellers sepia). */
+  /** null = følg systemet (mørk hvis systemet er mørkt, ellers lyst). */
   theme: Theme | null;
   fontSize: FontSize;
   showNotes: boolean;
@@ -47,5 +47,5 @@ export const useSettings = create<SettingsState>()(
 );
 
 export function resolveTheme(theme: Theme | null, systemDark: boolean): Theme {
-  return theme ?? (systemDark ? 'dark' : 'sepia');
+  return theme ?? (systemDark ? 'dark' : 'light');
 }
