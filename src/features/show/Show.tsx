@@ -32,20 +32,48 @@ function useLines(stave: number): number[][] {
   return lines?.stave === stave ? lines.starts : NO_LINES;
 }
 
-/** Viser knappene en liten stund etter at musen eller en finger har rørt seg. */
-function useAwake(): [boolean, () => void] {
+/**
+ * Knappene vises en liten stund etter at musen, en finger eller en tast er brukt, også på pause. Med lydpanelet
+ * åpent får man litt lengre tid. Når knappene forsvinner, lukkes panelet, så bare bildet og teksten står igjen.
+ */
+function useControls() {
   const [awake, setAwake] = useState(true);
+  const [sounds, setSounds] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const wake = () => {
+  /** Rett etter at man har skjult knappene, skal ikke en skjelvende hånd på musen hente dem fram igjen. */
+  const quietUntil = useRef(0);
+
+  const hide = () => {
+    clearTimeout(timer.current);
+    setAwake(false);
+    setSounds(false);
+  };
+  const wake = (open = sounds) => {
     setAwake(true);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setAwake(false), 4000);
+    timer.current = setTimeout(hide, open ? 8000 : 4000);
   };
   useEffect(() => {
     timer.current = setTimeout(() => setAwake(false), 4000);
     return () => clearTimeout(timer.current);
   }, []);
-  return [awake, wake];
+  return {
+    awake,
+    sounds,
+    wake,
+    toggle: () => {
+      if (!awake) return wake();
+      quietUntil.current = performance.now() + 800;
+      hide();
+    },
+    onMove: () => {
+      if (performance.now() > quietUntil.current) wake();
+    },
+    setSounds: (open: boolean) => {
+      setSounds(open);
+      wake(open);
+    },
+  };
 }
 
 /** Flammen på tittelkortet. Den tennes når forestillingen begynner, og slukkes når boka er slutt. */
@@ -76,7 +104,9 @@ export function Show({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { index, fraction, playing, play, pause, goTo } = usePlayer();
-  const [awake, wake] = useAwake();
+  const { awake, sounds, wake, toggle, onMove, setSounds } = useControls();
+  /** Om knappene var framme da fingeren eller musen ble trykket ned. */
+  const wasAwake = useRef(true);
   const shots = useMemo(() => shotsFor(stave, audio), [stave, audio]);
   const lines = useLines(stave.number);
 
@@ -105,6 +135,10 @@ export function Show({
   useBells(bells, time);
 
   const onKey = (e: KeyboardEvent) => {
+    if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      toggle();
+      return;
+    }
     wake();
     // Skyveknappene bruker piltastene selv.
     if ((e.target as Element).closest('input') && e.key !== ' ') return;
@@ -116,17 +150,26 @@ export function Show({
   };
 
   return (
+    // Trykk på bildet er en snarvei. Tasten H gjør det samme.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={dialog}
-      className={`show${awake || !playing ? ' awake' : ''}${playing ? '' : ' paused'}`}
+      className={`show${awake ? ' awake' : ''}${playing ? '' : ' paused'}`}
       aria-label="Lantern show"
       onCancel={(e) => {
         e.preventDefault();
         closeShow();
       }}
       onKeyDown={onKey}
-      onPointerMove={wake}
-      onPointerDown={wake}
+      onPointerMove={onMove}
+      onPointerDown={() => {
+        wasAwake.current = awake;
+        wake();
+      }}
+      // Et trykk på bildet skjuler knappene. Var de borte, henter trykket dem fram.
+      onClick={(e) => {
+        if (wasAwake.current && !(e.target as Element).closest('.show-bar, a')) toggle();
+      }}
     >
       {/* Et svakt skjær av bildet ut i rommet, så det ikke står alene i alt det svarte. */}
       <div className="glow" aria-hidden="true">
@@ -207,7 +250,13 @@ export function Show({
           </>
         )}
       </p>
-      <ShowBar stave={stave.number} audio={audio} time={ended ? audio.duration : time} />
+      <ShowBar
+        stave={stave.number}
+        audio={audio}
+        time={ended ? audio.duration : time}
+        sounds={sounds}
+        setSounds={setSounds}
+      />
     </dialog>
   );
 }

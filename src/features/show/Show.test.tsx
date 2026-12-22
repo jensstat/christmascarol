@@ -26,7 +26,7 @@ it('viser tittelen først, så bildet og teksten som hører til avsnittet', asyn
   expect(show.querySelector('.line')).toHaveTextContent(/^Mind! I don’t mean to say/);
   expect(show.querySelector('.shot.on img')).toHaveAttribute(
     'src',
-    expect.stringContaining('manuscript-page-01'),
+    expect.stringContaining('maclise-charles-dickens'),
   );
 });
 
@@ -80,4 +80,35 @@ it('har lydene av til man velger dem, og volumet kan justeres', async () => {
   fireEvent.change(show.getByRole('slider', { name: 'Volume' }), { target: { value: '20' } });
   expect(useSettings.getState().roomVolume).toBe(0.2);
   act(() => useFire.setState({ wind: false }));
+});
+
+it('skjuler alle kontrollene, også på pause og med lydpanelet åpent', () => {
+  vi.useFakeTimers();
+  renderApp('/stave/1');
+  act(() => usePlayer.getState().setShow(true));
+  const el = screen.getByRole('dialog', { name: 'Lantern show' });
+  const show = within(el);
+  fireEvent.keyDown(el, { key: ' ' });
+  act(() => usePlayer.getState().pause());
+  expect(usePlayer.getState().playing).toBe(false);
+  fireEvent.click(show.getByRole('button', { name: 'Sounds in the room' }));
+  expect(el).toHaveClass('awake');
+  expect(show.getByRole('button', { name: 'Fire' })).toBeInTheDocument();
+  act(() => vi.advanceTimersByTime(8100));
+  expect(el).not.toHaveClass('awake');
+  expect(show.queryByRole('button', { name: 'Fire' })).not.toBeInTheDocument();
+  // Et trykk på bildet henter dem fram, og et til skjuler dem med en gang. Det samme gjør H.
+  const tap = () => {
+    fireEvent.pointerDown(el);
+    fireEvent.click(el);
+  };
+  tap();
+  expect(el).toHaveClass('awake');
+  tap();
+  expect(el).not.toHaveClass('awake');
+  fireEvent.keyDown(el, { key: 'h' });
+  expect(el).toHaveClass('awake');
+  fireEvent.keyDown(el, { key: 'h' });
+  expect(el).not.toHaveClass('awake');
+  vi.useRealTimers();
 });

@@ -131,5 +131,65 @@
   ],
   "dore-a-city-thoroughfare": [[50, 35]],
   "eytinge-scrooge-awakes": [[35, 5]],
-  "keller-a-delightful-smile": [[57, 33]]
+  "keller-a-delightful-smile": [[57, 33]],
+  "microcosm-st-stephens-walbrook": [
+    [70, 75],
+    [50, 30]
+  ],
+  "maclise-charles-dickens": [[37, 22]],
+  "microcosm-doctors-commons": [
+    [40, 65],
+    [90, 85]
+  ],
+  "delacroix-hamlets-father": [[30, 30]],
+  "microcosm-stock-exchange": [
+    [50, 88],
+    [35, 55]
+  ],
+  "walker-putting-up-the-christmas": [
+    [48, 15],
+    [82, 45]
+  ],
+  "du-maurier-london-fog": [
+    [15, 45],
+    [85, 40]
+  ],
+  "microcosm-mansion-house": [
+    [62, 90],
+    [70, 60]
+  ],
+  "calderon-broken-vows": [
+    [60, 20],
+    [25, 17]
+  ],
+  "hughes-the-long-engagement": [
+    [45, 14],
+    [47, 38],
+    [70, 72]
+  ],
+  "garrett-snapdragon": [
+    [30, 33],
+    [62, 33],
+    [25, 85]
+  ],
+  "rd-wilkie-the-christmas-party": [
+    [53, 55],
+    [15, 55]
+  ],
+  "wilkie-blind-mans-buff": [
+    [58, 58],
+    [85, 55]
+  ],
+  "holl-hush": [
+    [57, 15],
+    [21, 18]
+  ],
+  "holl-hushed": [
+    [77, 24],
+    [40, 28]
+  ],
+  "buss-the-wassail-bowl": [
+    [52, 30],
+    [65, 80]
+  ]
 }

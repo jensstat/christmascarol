@@ -28,6 +28,52 @@
           "artist": "dickens"
         },
         {
+          "at": 0,
+          "file": "microcosm-st-stephens-walbrook.jpg",
+          "title": "St. Stephen’s, Walbrook",
+          "alt": "A hand-coloured print. A City church under a great dome: tall white pillars, a clergyman small in his pulpit, and people scattered in the dark wooden pews.",
+          "width": 1280,
+          "height": 956,
+          "artist": "microcosm",
+          "year": 1810,
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "maclise-charles-dickens.jpg",
+          "title": "Charles Dickens at twenty-seven",
+          "alt": "A painting. The young Dickens sits sideways in a red armchair, one hand resting on a sheet of paper on his desk, and looks up towards the light.",
+          "width": 1094,
+          "height": 1400,
+          "artist": "others",
+          "by": "Daniel Maclise",
+          "year": 1839,
+          "inText": false
+        },
+        {
+          "at": 2,
+          "file": "microcosm-doctors-commons.jpg",
+          "title": "Doctors’ Commons, where wills were proved",
+          "alt": "A hand-coloured print. Lawyers in wigs and red gowns sit round a green table behind an arch, while well-dressed people wait on the stone floor of the hall.",
+          "width": 1280,
+          "height": 977,
+          "artist": "microcosm",
+          "year": 1808,
+          "inText": false
+        },
+        {
+          "at": 3,
+          "file": "delacroix-hamlets-father.jpg",
+          "title": "Hamlet sees the ghost of his father",
+          "alt": "A painting. On the castle ramparts at night a brown, half-transparent figure in armour lifts an arm to its head, and Hamlet, in black, starts back with his cloak before his face.",
+          "width": 1133,
+          "height": 1400,
+          "artist": "others",
+          "by": "Eugène Delacroix",
+          "year": 1825,
+          "inText": false
+        },
+        {
           "at": 3,
           "file": "dore-st-pauls.jpg",
           "title": "St. Paul’s from the Brewery Bridge",
@@ -86,6 +132,17 @@
       "illustrations": [
         {
           "at": 0,
+          "file": "microcosm-stock-exchange.jpg",
+          "title": "The New Stock Exchange",
+          "alt": "A hand-coloured print. A crowd of men in dark coats and hats do business under a high, bare hall with a clock on the wall.",
+          "width": 1121,
+          "height": 1400,
+          "artist": "microcosm",
+          "year": 1810,
+          "inText": false
+        },
+        {
+          "at": 1,
           "file": "boys-mansion-house.jpg",
           "title": "Mansion House, Cheapside",
           "alt": "A lithograph. The heart of the City under a heavy sky: the pillars of the Mansion House on the left, a coach and people on foot crossing the open street, and church spires far down Cheapside.",
@@ -268,6 +325,18 @@
       ],
       "illustrations": [
         {
+          "at": 0,
+          "file": "walker-putting-up-the-christmas.jpg",
+          "title": "Putting up the Christmas",
+          "alt": "A wood engraving. A young woman stands on a stool and hangs a great bunch of mistletoe from the ceiling; another looks up at her, and a maid holds an armful of holly.",
+          "width": 1236,
+          "height": 1400,
+          "artist": "others",
+          "by": "Frederick Walker",
+          "year": 1860,
+          "inText": false
+        },
+        {
           "at": 5,
           "file": "manuscript-page-05.jpg",
           "title": "Page 5",
@@ -373,12 +442,35 @@
       "illustrations": [
         {
           "at": 0,
+          "file": "du-maurier-london-fog.jpg",
+          "title": "A harmony in London smut",
+          "alt": "A pen drawing. Two cart-horses loom out of a fog made of thousands of small ink strokes, and a chimney sweep walks behind them with his brush on his shoulder.",
+          "width": 1210,
+          "height": 788,
+          "artist": "others",
+          "by": "George du Maurier",
+          "year": 1889,
+          "inText": false
+        },
+        {
+          "at": 0,
           "file": "manuscript-page-07.jpg",
           "title": "Page 7",
           "alt": "Page 7 of Dickens’ handwritten manuscript of A Christmas Carol: lines of small, slanting handwriting in ink, with many words crossed out and corrections squeezed in between the lines. The page begins: “Meanwhile the fog and darkness thickened so, that people …”",
           "width": 495,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 0,
+          "file": "microcosm-mansion-house.jpg",
+          "title": "The Egyptian Hall, Mansion House",
+          "alt": "A hand-coloured print. The Lord Mayor’s banquet: hundreds of guests at long white tables between rows of enormous pillars, under a chandelier and a coffered roof.",
+          "width": 1280,
+          "height": 968,
+          "artist": "microcosm",
+          "year": 1809,
+          "inText": false
         },
         {
           "at": 1,

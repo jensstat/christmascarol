@@ -487,6 +487,18 @@
           "width": 493,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 9,
+          "file": "holl-hushed.jpg",
+          "title": "Hushed",
+          "alt": "A painting. The same dark kitchen, and the cradle is silent. The mother has turned away and hides her face in her hand, and the small girl looks up at her.",
+          "width": 1158,
+          "height": 890,
+          "artist": "others",
+          "by": "Frank Holl",
+          "year": 1877,
+          "inText": false
         }
       ]
     },

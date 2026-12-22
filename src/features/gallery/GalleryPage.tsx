@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { usePageTitle } from '../../app/usePageTitle';
 import { getStave, paragraphId, toc, type Illustration } from '../../content';
-import { ARTISTS, artistLine, scanCredit } from '../../content/artists';
+import { ARTISTS, artistLine, credit, scanCredit } from '../../content/artists';
 import { useStaves } from '../../content/useStave';
 import './gallery.css';
 
@@ -36,9 +36,9 @@ export function GalleryPage() {
     <main id="main" className="page gallery" aria-busy={!ready}>
       <h1>Pictures</h1>
       <p className="intro">
-        Eleven artists have drawn Scrooge here, from the first edition to 1924. After them come pictures of
-        London from the same century, which you can see in the lantern show. Choose a picture to go to its
-        place in the story, or see <Link to="/scenes">how they drew the same scenes</Link>.
+        Eleven artists have drawn Scrooge here, from the first edition to 1924. After them come London and
+        other pictures from the same century, which you can see in the lantern show. Choose a picture to go to
+        its place in the story, or see <Link to="/scenes">how they drew the same scenes</Link>.
       </p>
       {ready && (
         <>
@@ -76,7 +76,8 @@ export function GalleryPage() {
                             />
                           </picture>
                           <span className="cap">
-                            {ill.title} <span className="where">Stave {ROMAN[stave - 1]}</span>
+                            {ill.title} {ill.by && <>by {credit(ill)} </>}
+                            <span className="where">Stave {ROMAN[stave - 1]}</span>
                           </span>
                         </Link>
                         {ill.scan && (

@@ -148,7 +148,7 @@ test.describe('lesing', () => {
     // Hopp til andre avsnitt: teksten og bildet som hører til, vises.
     await page.keyboard.press('ArrowRight');
     await expect(show.locator('.line')).toContainText('Mind!');
-    await expect(show.locator('.shot.on img')).toHaveAttribute('alt', /handwritten manuscript/);
+    await expect(show.locator('.shot.on img')).toHaveAttribute('alt', /The young Dickens/);
     expect((await new AxeBuilder({ page }).include('.show').analyze()).violations.map((v) => v.id)).toEqual(
       [],
     );

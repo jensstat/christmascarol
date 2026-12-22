@@ -322,8 +322,7 @@
   transition: opacity 0.4s;
 }
 
-.show.awake .show-bar,
-.show .show-bar.open {
+.show.awake .show-bar {
   opacity: 1;
   pointer-events: auto;
 }
