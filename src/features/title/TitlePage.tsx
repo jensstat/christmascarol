@@ -128,6 +128,9 @@ export function TitlePage() {
             <Link to="/pictures">Pictures</Link> by seven artists, and Dickens’ own pages
           </li>
           <li>
+            <Link to="/scenes">One moment, many artists</Link>: the same scenes side by side
+          </li>
+          <li>
             <Link to="/london">Scrooge’s London</Link> on a map from 1843
           </li>
           <li>

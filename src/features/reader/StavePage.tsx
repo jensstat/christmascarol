@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
-import { getAudio, isAvailable, toc } from '../../content';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
+import { getAudio, isAvailable, loadStave, toc } from '../../content';
 import { useStave } from '../../content/useStave';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
@@ -37,6 +37,22 @@ export function StavePage() {
       ? `Stave ${ROMAN[n - 1]}: ${entry.title} · A Christmas Carol`
       : 'A Christmas Carol';
   }, [entry, n]);
+
+  // Lydboken går rett videre til neste stave, om ikke leseren har bedt den stoppe.
+  const navigate = useNavigate();
+  const playing = usePlayer((s) => s.playing);
+  const following = isAvailable(n + 1) ? n + 1 : null;
+  useEffect(() => {
+    if (playing && following) void loadStave(following);
+  }, [playing, following]);
+  const onEnd = () => {
+    const { sleep, setSleep, continueWith } = usePlayer.getState();
+    if (sleep === 'stave') setSleep(null);
+    else if (following) {
+      continueWith(following);
+      void navigate(`/stave/${following}`);
+    }
+  };
 
   // Venter til staven er lastet, så avsnittet i lenken (#id) finnes.
   const loaded = stave !== undefined;
@@ -108,7 +124,7 @@ export function StavePage() {
       {candle && <Candle className="in-margin" />}
       <SearchBar stave={n} />
       <QuoteCard staveLabel={`${label}: ${stave.title}`} />
-      <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} />
+      <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} onEnd={onEnd} />
     </>
   );
 }

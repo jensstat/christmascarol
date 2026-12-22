@@ -86,3 +86,63 @@
     display: none;
   }
 }
+
+/* Lyslukkeren i slutten av Stave II, og lyset som renner fram under den. */
+.candle .cone,
+.candle .flood {
+  position: absolute;
+  opacity: 0;
+}
+
+.candle .cone {
+  top: -4px;
+  width: 30px;
+  height: 46px;
+  transform: translateY(-46px);
+  transition:
+    transform 1.4s ease-in,
+    opacity 0.5s;
+}
+
+.candle .flood {
+  top: 34px;
+  width: 110px;
+  height: 90px;
+  background: radial-gradient(ellipse 50% 100% at 50% 0, rgb(255 226 150 / 0.55), transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  transition: opacity 1.2s 1.4s;
+}
+
+.candle .flame {
+  transition: opacity 0.2s 1.1s;
+}
+
+.candle.snuffed .cone {
+  opacity: 1;
+  transform: none;
+}
+
+.candle.snuffed .flood {
+  opacity: 1;
+}
+
+.candle.snuffed .flame {
+  opacity: 0;
+}
+
+@media (max-width: 1319px) {
+  .candle.in-header {
+    position: relative;
+  }
+
+  .candle.in-header .cone {
+    top: auto;
+    bottom: calc(5px + 19px * var(--left));
+    width: 13px;
+    height: 19px;
+  }
+
+  .candle.in-header .flood {
+    display: none;
+  }
+}

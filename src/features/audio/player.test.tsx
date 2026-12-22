@@ -17,6 +17,7 @@ class FakeAudio extends EventTarget {
   currentTime = 0;
   readyState = 1;
   playbackRate = 1;
+  volume = 1;
   preload = '';
   src = '';
   play = vi.fn(() => Promise.resolve());
@@ -87,6 +88,52 @@ describe('lydbok', () => {
     });
     expect(screen.getByRole('slider')).toHaveAttribute('aria-valuenow', '6');
     expect(document.getElementById('the-cold-within-him-1')).toHaveClass('on');
+  });
+
+  const endStave = () => act(() => void FakeAudio.last.dispatchEvent(new Event('ended')));
+
+  it('går rett videre til neste stave', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    const element = FakeAudio.last;
+    endStave();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'The First of the Three Spirits' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pause' })).toBeInTheDocument();
+    // Samme element, ellers får ikke iPhone lov til å spille videre.
+    expect(FakeAudio.last).toBe(element);
+    expect(element.src).toBe(getAudio(2)!.src);
+  });
+
+  it('stopper etter staven når man har bedt om det, og etter den siste', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: 'Reading settings' }));
+    await user.click(screen.getByRole('button', { name: 'This stave' }));
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    endStave();
+    expect(screen.getByRole('heading', { level: 1, name: 'Marley’s Ghost' })).toBeInTheDocument();
+    expect(usePlayer.getState()).toMatchObject({ playing: false, sleep: null });
+  });
+
+  it('innsovningstimeren toner ut og stopper', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    const { user } = renderApp();
+    await user.click(screen.getByRole('button', { name: 'Play' }));
+    const tick = (left: number) =>
+      act(() => {
+        usePlayer.setState({ sleep: Date.now() + left });
+        FakeAudio.last.dispatchEvent(new Event('timeupdate'));
+      });
+    tick(20 * 60_000);
+    expect(screen.getByText(/stops in 20 min/)).toBeInTheDocument();
+    tick(7_500);
+    expect(FakeAudio.last.volume).toBeCloseTo(0.5, 1);
+    tick(-1);
+    expect(usePlayer.getState()).toMatchObject({ playing: false, sleep: null });
+    expect(FakeAudio.last.volume).toBe(1);
   });
 });
 

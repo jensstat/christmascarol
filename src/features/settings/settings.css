@@ -10,14 +10,6 @@
   font: 600 16px var(--font-serif);
 }
 
-.set-note {
-  margin: 4px 0 0;
-  max-width: 28ch;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--mute);
-}
-
 .offline {
   margin-top: 14px;
   padding-top: 12px;
@@ -57,8 +49,4 @@
 .popover.settings {
   overflow-y: auto;
   max-height: calc(100dvh - var(--header-h) - 24px);
-}
-
-.set-note {
-  margin-bottom: 14px;
 }

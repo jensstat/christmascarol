@@ -124,7 +124,7 @@ test.describe('lesing', () => {
     await expect(page).toHaveURL(/\/stave\/2$/);
   });
 
-  for (const path of ['/', '/stave/1', '/pictures', '/london', '/search?q=ghost']) {
+  for (const path of ['/', '/stave/1', '/pictures', '/scenes', '/london', '/search?q=ghost']) {
     test(`${path}: ingen vannrett rulling og ingen axe-funn`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

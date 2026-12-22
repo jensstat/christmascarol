@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import { findParagraph, getStave, toc } from '../../content';
 import { ARTISTS } from '../../content/artists';
 import pages from '../../content/pages.json';
+import scenes from '../../content/scenes.json';
 import places from '../../content/places.json';
 import { plainText } from '../../lib/markup';
 import { renderApp } from '../../test/render';
@@ -42,6 +43,22 @@ describe('kartet', () => {
         `/stave/${p.stave}#${p.paragraph}`,
       );
     }
+  });
+});
+
+describe('samme øyeblikk', () => {
+  it.each(scenes)('$title: sitatet står i avsnittet, og flere tegnere er med', (scene) => {
+    expect(plainText(findParagraph(scene.stave, scene.paragraph)!.text)).toContain(scene.quote);
+    const all = toc.flatMap((s) => getStave(s.number)!.sections.flatMap((x) => x.illustrations ?? []));
+    const years = scene.files.map((f) => {
+      const ill = all.find((i) => i.file === f);
+      expect(ill, f).toBeDefined();
+      return ARTISTS.find((a) => a.key === (ill!.artist ?? 'leech'))!.year;
+    });
+    // To eller flere, hver tegner én gang, i den rekkefølgen bildene kom ut.
+    expect(new Set(years).size).toBe(years.length);
+    expect(years.length).toBeGreaterThan(1);
+    expect(years).toEqual([...years].sort());
   });
 });
 
