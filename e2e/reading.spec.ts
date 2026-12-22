@@ -111,6 +111,7 @@ test.describe('lesing', () => {
     expect(await covered('marley-was-dead-4')).toBe(true);
     // Lenke midt i staven: alt fram til dit er åpent, resten ikke.
     await page.goto('/stave/1?fra=lenke#the-bells-5');
+    await expect(page.locator('.curtain')).toBeAttached();
     await expect.poll(() => covered('the-bells-5')).toBe(false);
     expect(await covered('phantoms-in-the-air-1')).toBe(true);
     // Det leste blir stående når man blar tilbake, og slutten kommer fram nederst.
