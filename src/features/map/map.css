@@ -20,7 +20,7 @@
   height: auto;
 }
 
-:root[data-theme='dark'] .map img {
+:root:is([data-theme='dark'], [data-theme='red']) .map img {
   filter: brightness(0.82);
 }
 

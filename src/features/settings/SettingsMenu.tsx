@@ -22,7 +22,8 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
-  const { theme, fontSize, wordHelp, setTheme, setFontSize, setWordHelp } = useSettings();
+  const { theme, fontSize, wordHelp, reveal, candle } = useSettings();
+  const { setTheme, setFontSize, setWordHelp, setReveal, setCandle } = useSettings();
   const stave = Number(useMatch('/stave/:n')?.params.n);
   const audio = getAudio(stave);
   const systemDark = useSystemDark();
@@ -79,6 +80,7 @@ export function SettingsMenu() {
               options={[
                 { value: 'light', label: 'Light' },
                 { value: 'sepia', label: 'Sepia' },
+                { value: 'red', label: 'Red' },
                 { value: 'dark', label: 'Dark' },
               ]}
             />
@@ -94,6 +96,24 @@ export function SettingsMenu() {
             <p className="set-note">
               Underlined words give a modern meaning, a Norwegian translation and a little history.
             </p>
+            <SegmentedControl<'all' | 'reveal'>
+              label="The text appears"
+              value={reveal ? 'reveal' : 'all'}
+              onChange={(v) => setReveal(v === 'reveal')}
+              options={[
+                { value: 'all', label: 'All at once' },
+                { value: 'reveal', label: 'As you read' },
+              ]}
+            />
+            <SegmentedControl<'on' | 'off'>
+              label="A candle that burns down through the stave"
+              value={candle ? 'on' : 'off'}
+              onChange={(v) => setCandle(v === 'on')}
+              options={[
+                { value: 'on', label: 'On' },
+                { value: 'off', label: 'Off' },
+              ]}
+            />
             {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
           </div>
         </FloatingFocusManager>

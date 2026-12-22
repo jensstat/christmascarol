@@ -52,3 +52,13 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Menyen er høyere enn små skjermer. */
+.popover.settings {
+  overflow-y: auto;
+  max-height: calc(100dvh - var(--header-h) - 24px);
+}
+
+.set-note {
+  margin-bottom: 14px;
+}

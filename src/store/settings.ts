@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type Theme = 'light' | 'sepia' | 'dark';
+export type Theme = 'light' | 'sepia' | 'red' | 'dark';
 export type FontSize = 'small' | 'medium' | 'large';
 export type Rate = 1 | 1.25 | 1.5;
 
@@ -15,11 +15,17 @@ interface SettingsState {
   showNotes: boolean;
   /** Om ordlisteordene er understreket og kan trykkes på. */
   wordHelp: boolean;
+  /** Teksten kommer fram etter hvert som man leser, i stedet for å ligge der fra starten. */
+  reveal: boolean;
+  /** Talglyset som brenner ned gjennom staven. */
+  candle: boolean;
   rate: Rate;
   setTheme: (theme: Theme) => void;
   setFontSize: (size: FontSize) => void;
   toggleNotes: () => void;
   setWordHelp: (on: boolean) => void;
+  setReveal: (on: boolean) => void;
+  setCandle: (on: boolean) => void;
   cycleRate: () => void;
 }
 
@@ -30,11 +36,15 @@ export const useSettings = create<SettingsState>()(
       fontSize: 'medium',
       showNotes: false,
       wordHelp: true,
+      reveal: false,
+      candle: false,
       rate: 1,
       setTheme: (theme) => set({ theme }),
       setFontSize: (fontSize) => set({ fontSize }),
       toggleNotes: () => set((s) => ({ showNotes: !s.showNotes })),
       setWordHelp: (wordHelp) => set({ wordHelp }),
+      setReveal: (reveal) => set({ reveal }),
+      setCandle: (candle) => set({ candle }),
       cycleRate: () => set((s) => ({ rate: RATES[(RATES.indexOf(s.rate) + 1) % RATES.length]! })),
     }),
     { name: 'carol-settings', version: 1 },

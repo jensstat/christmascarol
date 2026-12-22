@@ -47,9 +47,24 @@ describe('header og navigasjon', () => {
     const { user } = renderApp();
     expect(screen.getByRole('button', { name: 'flint' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Reading settings' }));
-    await user.click(screen.getByRole('button', { name: 'Off' }));
+    const wordHelp = screen.getByRole('group', { name: 'Word help' });
+    await user.click(within(wordHelp).getByRole('button', { name: 'Off' }));
     expect(screen.queryByRole('button', { name: 'flint' })).not.toBeInTheDocument();
     expect(document.getElementById('the-cold-within-him-1')).toHaveTextContent(/Hard and sharp as flint/);
+  });
+
+  it('forheng og talglys er av fra starten, og kan slås på', async () => {
+    const { user } = renderApp();
+    expect(document.querySelector('.curtain, .candle')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Reading settings' }));
+    await user.click(screen.getByRole('button', { name: 'As you read' }));
+    await user.click(
+      within(screen.getByRole('group', { name: /^A candle/ })).getByRole('button', { name: 'On' }),
+    );
+    expect(document.querySelector('.curtain')).toBeInTheDocument();
+    expect(document.querySelector('.candle')).toBeInTheDocument();
+    // Teksten bak forhenget er der fortsatt for skjermlesere.
+    expect(document.getElementById('phantoms-in-the-air-8')).toBeVisible();
   });
 
   it('viser seksjoner med notater og drop cap på første avsnitt', () => {

@@ -1,0 +1,88 @@
+/* --left går fra 1 (nytt lys) til 0 (nesten brent ut). */
+.candle {
+  --left: 1;
+  --unit: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.candle .flame {
+  width: calc(13 * var(--unit));
+  height: calc(26 * var(--unit));
+  margin-bottom: calc(-3 * var(--unit));
+}
+
+.candle .wick {
+  width: calc(2 * var(--unit));
+  height: calc(7 * var(--unit));
+  background: #4a3426;
+}
+
+.candle .wax {
+  width: calc(20 * var(--unit));
+  height: calc((10 + 170 * var(--left)) * var(--unit));
+  border-radius: calc(5 * var(--unit)) calc(3 * var(--unit)) 0 0;
+  background: linear-gradient(to right, #d9c59a, #f1e4c4 45%, #cdb685);
+}
+
+.candle .dish {
+  width: calc(44 * var(--unit));
+  height: calc(7 * var(--unit));
+  border-radius: 0 0 calc(16 * var(--unit)) calc(16 * var(--unit));
+  background: #9a7636;
+}
+
+/* Brede skjermer: i venstremargen. */
+.candle.in-margin {
+  position: fixed;
+  z-index: 6;
+  left: 12px;
+  bottom: calc(var(--player-h) + 20px);
+}
+
+/* Smalere skjermer har ingen marg, så lyset tar plassen til merket i headeren. */
+.candle.in-header {
+  display: none;
+}
+
+@media (max-width: 1319px) {
+  .candle.in-margin {
+    display: none;
+  }
+
+  .candle.in-header {
+    display: flex;
+    width: 26px;
+    height: 40px;
+  }
+
+  .candle.in-header .flame {
+    width: 7px;
+    height: 13px;
+    margin-bottom: -2px;
+  }
+
+  .candle.in-header .wick {
+    width: 1px;
+    height: 3px;
+  }
+
+  .candle.in-header .wax {
+    width: 9px;
+    height: calc(2px + 19px * var(--left));
+    border-radius: 2px 1px 0 0;
+  }
+
+  .candle.in-header .dish {
+    width: 20px;
+    height: 3px;
+    border-radius: 0 0 6px 6px;
+  }
+
+  .candle.in-header + svg {
+    display: none;
+  }
+}

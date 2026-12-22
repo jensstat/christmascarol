@@ -13,6 +13,11 @@ const initial = {
 // jsdom mangler scrollIntoView og scrollTo.
 Element.prototype.scrollIntoView = () => {};
 window.scrollTo = () => {};
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 
 afterEach(() => {
   cleanup();
