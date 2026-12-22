@@ -12,7 +12,7 @@ import {
   useRole,
 } from '@floating-ui/react';
 import { useId, useState } from 'react';
-import { glossary } from '../../content';
+import { glossary } from '../../content/glossary';
 import './glossary.css';
 
 /** Avstand til kantene, med plass til spilleren nederst. */

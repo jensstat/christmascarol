@@ -14,8 +14,11 @@ const CREDIT = {
   rackham: 'Arthur Rackham, 1915',
 } as const;
 
-/** Lat lasting også i dialogen: bildet hentes først når det vises. */
-function Picture({ ill }: { ill: Illustration }) {
+/**
+ * Lat lasting, også i dialogen: bildet hentes først når det vises. Bildene øverst i staven
+ * (eager) hentes straks, med høy prioritet, siden de ofte er det største på skjermen.
+ */
+function Picture({ ill, eager = false }: { ill: Illustration; eager?: boolean }) {
   const base = ill.file.replace(/\.jpg$/, '');
   return (
     <picture>
@@ -25,7 +28,8 @@ function Picture({ ill }: { ill: Illustration }) {
         alt={ill.alt}
         width={ill.width}
         height={ill.height}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
+        fetchPriority={eager ? 'high' : undefined}
         decoding="async"
       />
     </picture>
@@ -33,7 +37,13 @@ function Picture({ ill }: { ill: Illustration }) {
 }
 
 /** En av John Leechs illustrasjoner fra førsteutgaven (1843). Klikk for å forstørre. */
-export function Figure({ illustration: ill }: { illustration: Illustration }) {
+export function Figure({
+  illustration: ill,
+  eager = false,
+}: {
+  illustration: Illustration;
+  eager?: boolean;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <figure
@@ -48,7 +58,7 @@ export function Figure({ illustration: ill }: { illustration: Illustration }) {
         onClick={() => dialog.current?.showModal()}
       >
         {/* Knappens navn blir alt-teksten pluss «Enlarge», så beskrivelsen går ikke tapt. */}
-        <Picture ill={ill} />
+        <Picture ill={ill} eager={eager} />
         <span className="visually-hidden">Enlarge</span>
       </button>
       <figcaption>
@@ -88,14 +98,22 @@ export function Figure({ illustration: ill }: { illustration: Illustration }) {
  * avsnittet (unntatt de store fargeplansjene). Ellers står de i teksten, og flere bilder av
  * samme øyeblikk står side om side i én rad.
  */
-export function Figures({ illustrations, at }: { illustrations?: Illustration[]; at: number }) {
+export function Figures({
+  illustrations,
+  at,
+  eager = false,
+}: {
+  illustrations?: Illustration[];
+  at: number;
+  eager?: boolean;
+}) {
   const here = illustrations?.filter((ill) => ill.at === at) ?? [];
   if (here.length === 0) return null;
   const cols = here.length === 1 ? 1 : here.length === 3 ? 3 : 2;
   return (
     <div className={`figs cols-${cols}`}>
       {here.map((ill) => (
-        <Figure key={ill.file} illustration={ill} />
+        <Figure key={ill.file} illustration={ill} eager={eager} />
       ))}
     </div>
   );

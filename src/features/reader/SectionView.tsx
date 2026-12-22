@@ -39,7 +39,7 @@ export function SectionView({ section, firstIndex }: Props) {
         )}
         {section.paragraphs.map((p, i) => (
           <Fragment key={i}>
-            <Figures illustrations={section.illustrations} at={i} />
+            <Figures illustrations={section.illustrations} at={i} eager={firstIndex === 0 && i < 2} />
             <Paragraph
               id={paragraphId(section.id, i)}
               index={firstIndex + i}
