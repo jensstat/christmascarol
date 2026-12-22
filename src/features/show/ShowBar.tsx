@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Icon } from '../../components/Icon';
 import { toc, type Audio } from '../../content';
@@ -17,10 +16,22 @@ function left(seconds: number): string {
 }
 
 /** Kontrollene øverst: hvor man er, de fem stavene og lydene i rommet. */
-export function ShowBar({ stave, audio, time }: { stave: number; audio: Audio; time: number }) {
+export function ShowBar({
+  stave,
+  audio,
+  time,
+  sounds,
+  setSounds,
+}: {
+  stave: number;
+  audio: Audio;
+  time: number;
+  /** Om panelet med lydene er åpent. */
+  sounds: boolean;
+  setSounds: (open: boolean) => void;
+}) {
   const { playing, play, pause, goTo, continueWith } = usePlayer();
   const navigate = useNavigate();
-  const [sounds, setSounds] = useState(false);
   const room = useFire();
 
   const open = (n: number) => {
