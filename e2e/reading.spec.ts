@@ -25,9 +25,22 @@ test.describe('lesing', () => {
   test.use({ serviceWorkers: 'block' });
 
   test.beforeEach(async ({ context }) => {
-    await context.route(/archive\.org/, (route) =>
-      route.fulfill({ contentType: 'audio/wav', body: silence() }),
-    );
+    const body = silence();
+    // Svarer på deler av filen, som archive.org gjør. Ellers kan ikke Chrome spole.
+    await context.route(/archive\.org/, (route) => {
+      const range = /bytes=(\d+)-(\d*)/.exec(route.request().headers()['range'] ?? '');
+      const from = Number(range?.[1] ?? 0);
+      const to = range?.[2] ? Number(range[2]) : body.length - 1;
+      return route.fulfill({
+        status: range ? 206 : 200,
+        contentType: 'audio/wav',
+        headers: {
+          'Accept-Ranges': 'bytes',
+          ...(range && { 'Content-Range': `bytes ${from}-${to}/${body.length}` }),
+        },
+        body: body.subarray(from, to + 1),
+      });
+    });
   });
 
   test('begynner fra tittelsiden og går videre til neste stave', async ({ page }) => {
