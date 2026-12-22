@@ -425,8 +425,18 @@
     display: none;
   }
 
+  /* Bare ikonet vises, men teksten er fortsatt knappens navn for skjermlesere. */
+  .bar .ib {
+    position: relative;
+  }
+
   .bar .ib span:not(.aa) {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .reader {
