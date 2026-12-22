@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/stave-pages.mjs && npm run size",
+    "build": "tsc -b && vite build && node scripts/pages.mjs && npm run size",
     "size": "node scripts/check-size.mjs",
     "preview": "vite preview",
     "typecheck": "tsc -b",
