@@ -8,6 +8,8 @@ import { NotFound } from '../../app/NotFound';
 import { Player } from '../audio/Player';
 import { QuoteCard } from '../quote/QuoteCard';
 import { SearchBar } from '../search/SearchBar';
+import { Candle } from '../candle/Candle';
+import { Curtain } from './Curtain';
 import { flatten } from './flatten';
 import { SectionView } from './SectionView';
 import { useTrackPlace } from './useTrackPlace';
@@ -20,6 +22,8 @@ export function StavePage() {
   const entry = toc.find((s) => s.number === n);
   const stave = useStave(n);
   const showNotes = useSettings((s) => s.showNotes);
+  const reveal = useSettings((s) => s.reveal);
+  const candle = useSettings((s) => s.candle);
   const { hash } = useLocation();
   const paragraphs = useMemo(() => (stave ? flatten(stave) : []), [stave]);
   useTrackPlace(n, stave !== undefined);
@@ -99,7 +103,9 @@ export function StavePage() {
             <Link to="/">Back to the title page</Link>
           </footer>
         )}
+        {reveal && <Curtain key={n} />}
       </main>
+      {candle && <Candle className="in-margin" />}
       <SearchBar stave={n} />
       <QuoteCard staveLabel={`${label}: ${stave.title}`} />
       <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} />

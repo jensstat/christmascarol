@@ -36,7 +36,7 @@ const pairs: [string, string, number][] = [
   ['on-holly', 'holly', 4.5],
 ];
 
-describe.each(['light', 'sepia', 'dark'])('tema %s', (name) => {
+describe.each(['light', 'sepia', 'red', 'dark'])('tema %s', (name) => {
   const t = theme(name);
 
   it('har de samme tokenene som lyst tema', () => {

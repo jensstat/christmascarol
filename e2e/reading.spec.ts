@@ -93,6 +93,35 @@ test.describe('lesing', () => {
     expect((await download).suggestedFilename()).toBe('a-christmas-carol.png');
   });
 
+  test('teksten kommer fram etter hvert som man leser, og blir stående', async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem(
+        'carol-settings',
+        JSON.stringify({ state: { reveal: true, theme: 'red' }, version: 1 }),
+      ),
+    );
+    /** Om avsnittet er dekket av forhenget. */
+    const covered = (id: string) =>
+      page.evaluate((id) => {
+        const p = document.getElementById(id)!.getBoundingClientRect();
+        return p.bottom > document.querySelector('.curtain > div')!.getBoundingClientRect().top;
+      }, id);
+    await page.goto('/stave/1');
+    await expect(page.locator('.curtain')).toBeAttached();
+    expect(await covered('marley-was-dead-4')).toBe(true);
+    // Lenke midt i staven: alt fram til dit er åpent, resten ikke.
+    await page.goto('/stave/1?fra=lenke#the-bells-5');
+    await expect.poll(() => covered('the-bells-5')).toBe(false);
+    expect(await covered('phantoms-in-the-air-1')).toBe(true);
+    // Det leste blir stående når man blar tilbake, og slutten kommer fram nederst.
+    await page.evaluate(() => window.scrollTo(0, 0));
+    expect(await covered('the-bells-5')).toBe(false);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await expect.poll(() => covered('phantoms-in-the-air-8')).toBe(false);
+    await page.getByRole('link', { name: /^The First of the Three Spirits →/ }).click();
+    await expect(page).toHaveURL(/\/stave\/2$/);
+  });
+
   for (const path of ['/', '/stave/1', '/pictures', '/london', '/search?q=ghost']) {
     test(`${path}: ingen vannrett rulling og ingen axe-funn`, async ({ page }) => {
       await page.goto(path);

@@ -6,6 +6,7 @@ import { findParagraph, isAvailable, loadStave, toc } from '../../content';
 import { plainText } from '../../lib/markup';
 import { useReading, type Place } from '../../store/reading';
 import { useStaves } from '../../content/useStave';
+import { Wreath } from './Wreath';
 import './title.css';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
@@ -43,9 +44,12 @@ export function TitlePage() {
   }, []);
   return (
     <main id="main" className="title-page">
-      <h1>{front.title}</h1>
-      <p className="sub">{front.subtitle}</p>
-      <p className="by">by {front.author}</p>
+      <div className="cover">
+        <Wreath />
+        <h1>{front.title}</h1>
+        <p className="sub">{front.subtitle}</p>
+        <p className="by">by {front.author}</p>
+      </div>
 
       <section className="preface" aria-labelledby="preface">
         <h2 id="preface">Preface</h2>

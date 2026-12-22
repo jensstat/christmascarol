@@ -254,3 +254,48 @@
 .more a:hover {
   text-decoration-color: var(--acc);
 }
+
+.wreath {
+  display: none;
+}
+
+/* Rødt tema: tittelen som permen på førsteutgaven, gulltrykk i en krans på rødt tøy. */
+:root[data-theme='red'] .cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 5 / 7;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0 21%;
+  border: 1px solid var(--acc);
+  outline: 3px solid var(--acc);
+  outline-offset: 5px;
+  background: #5a1620;
+  color: var(--acc);
+}
+
+:root[data-theme='red'] .cover h1 {
+  font-size: clamp(30px, 8.4vw, 46px);
+  font-weight: 400;
+}
+
+:root[data-theme='red'] .cover :is(.sub, .by) {
+  color: inherit;
+  font-size: 16px;
+}
+
+:root[data-theme='red'] .cover .by {
+  margin-top: 16px;
+}
+
+:root[data-theme='red'] .wreath {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}

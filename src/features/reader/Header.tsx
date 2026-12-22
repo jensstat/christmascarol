@@ -2,12 +2,14 @@ import { Link, useMatch } from 'react-router';
 import { Icon } from '../../components/Icon';
 import { isBookmarked, useReading } from '../../store/reading';
 import { useSettings } from '../../store/settings';
+import { Candle } from '../candle/Candle';
 import { SettingsMenu } from '../settings/SettingsMenu';
 import { StaveNav } from './StaveNav';
 import './header.css';
 
 export function Header() {
   const showNotes = useSettings((s) => s.showNotes);
+  const candle = useSettings((s) => s.candle);
   const toggleNotes = useSettings((s) => s.toggleNotes);
   // Notatknappen og stave-fanene hører til lesesidene, ikke tittelsiden.
   const match = useMatch('/stave/:n');
@@ -24,6 +26,7 @@ export function Header() {
       <header className={reading ? 'top reading' : 'top'}>
         <div className="bar">
           <Link to="/" className="brand">
+            {reading && candle && <Candle className="in-header" />}
             <Icon name="candle" size={26} />
             <span>
               A Christmas Carol<small>Charles Dickens, 1843</small>

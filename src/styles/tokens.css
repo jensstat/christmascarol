@@ -1,5 +1,5 @@
 /*
- * Designtokens. Alle tre temaer definerer de samme variablene.
+ * Designtokens. Alle temaene definerer de samme variablene.
  * Kontrasten sjekkes mot WCAG AA i tokens.test.ts.
  */
 :root {
@@ -39,6 +39,22 @@
   --chip: #e7d8bb;
   --on-acc: #ffffff;
   --on-holly: #ffffff;
+}
+
+/* Fargene fra permen på førsteutgaven: rødt tøy med gulltrykk. */
+:root[data-theme='red'] {
+  --bg: #3b0f15;
+  --paper: #48151d;
+  --ink: #f4e7d3;
+  --mute: #d2b2a2;
+  --line: #6b2e36;
+  --hl: #6d3524;
+  --acc: #e2bb6c;
+  --holly: #e2bb6c;
+  --chip: #561d26;
+  --on-acc: #3b0f15;
+  --on-holly: #3b0f15;
+  color-scheme: dark;
 }
 
 :root[data-theme='dark'] {

@@ -102,7 +102,7 @@
   }
 
   /* På lesesidene trengs plassen til knappene; staven står i linjen under. */
-  .top.reading .brand > span {
+  .top.reading .brand > span:not(.candle) {
     position: absolute;
     width: 1px;
     height: 1px;
