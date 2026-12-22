@@ -68,6 +68,8 @@ export function Figure({
           <a className="fig-scan" href={ill.scan.url}>
             Scan: {ill.scan.by}
             {ill.scan.by !== 'The Victorian Web' && ', The Victorian Web'}
+            {/* Skiller lenkene fra hverandre i skjermleserens lenkeliste. */}
+            <span className="visually-hidden">: {ill.title}</span>
           </a>
         )}
       </figcaption>

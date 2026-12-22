@@ -576,3 +576,10 @@
     left: -14px;
   }
 }
+
+/* Windows høykontrast fjerner bakgrunnsfarger, så avsnittet som leses, får en strek i stedet. */
+@media (forced-colors: active) {
+  .para.on {
+    outline: 2px solid Highlight;
+  }
+}
