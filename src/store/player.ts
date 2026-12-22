@@ -20,6 +20,8 @@ interface PlayerState {
   sleep: Sleep;
   /** Hele minutter igjen når sleep er et klokkeslett */
   sleepLeft: number;
+  /** Om lysbildeforestillingen vises */
+  show: boolean;
   load: (stave: number) => void;
   play: (index?: number) => void;
   pause: () => void;
@@ -28,6 +30,7 @@ interface PlayerState {
   finish: () => void;
   continueWith: (stave: number) => void;
   setSleep: (sleep: Sleep) => void;
+  setShow: (show: boolean) => void;
   setSleepLeft: (minutes: number) => void;
 }
 
@@ -41,6 +44,7 @@ export const usePlayer = create<PlayerState>()((set) => ({
   continueTo: null,
   sleep: null,
   sleepLeft: 0,
+  show: false,
   load: (stave) =>
     set((s) => {
       if (s.stave === stave) return s;
@@ -63,5 +67,6 @@ export const usePlayer = create<PlayerState>()((set) => ({
   continueWith: (continueTo) => set({ continueTo }),
   setSleep: (sleep) =>
     set({ sleep, sleepLeft: typeof sleep === 'number' ? Math.ceil((sleep - Date.now()) / 60_000) : 0 }),
+  setShow: (show) => set({ show }),
   setSleepLeft: (sleepLeft) => set((s) => (s.sleepLeft === sleepLeft ? s : { sleepLeft })),
 }));

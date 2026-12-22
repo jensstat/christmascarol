@@ -4,6 +4,7 @@ import type { Audio } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import type { FlatParagraph } from '../reader/flatten';
+import { openShow } from '../show/openShow';
 import { formatTime, positionAt, timeAt } from './audiobook';
 import { speechSupported } from './speech';
 import { useAudiobook } from './useAudiobook';
@@ -137,6 +138,17 @@ export function Player({ staveLabel, paragraphs, audio, onEnd = nothing }: Props
             </div>
           </div>
         </div>
+        {audio && (
+          <button
+            type="button"
+            className="spd lantern"
+            aria-label="Lantern show"
+            title="Lantern show: the pictures on a full screen while the book is read"
+            onClick={openShow}
+          >
+            <Icon name="screen" size={20} />
+          </button>
+        )}
         <button
           type="button"
           className="spd"

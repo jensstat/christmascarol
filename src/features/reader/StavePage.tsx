@@ -7,6 +7,7 @@ import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
 import { Player } from '../audio/Player';
 import { QuoteCard } from '../quote/QuoteCard';
+import { Show } from '../show/Show';
 import { SearchBar } from '../search/SearchBar';
 import { Candle } from '../candle/Candle';
 import { Curtain } from './Curtain';
@@ -38,6 +39,8 @@ export function StavePage() {
       : 'A Christmas Carol';
   }, [entry, n]);
 
+  const show = usePlayer((s) => s.show);
+
   // Lydboken går rett videre til neste stave, om ikke leseren har bedt den stoppe.
   const navigate = useNavigate();
   const playing = usePlayer((s) => s.playing);
@@ -63,6 +66,7 @@ export function StavePage() {
   }, [hash, n, loaded]);
 
   if (!entry) return <NotFound />;
+  const audio = getAudio(n);
   const label = `Stave ${ROMAN[n - 1]}`;
   const next = toc.find((s) => s.number === n + 1);
 
@@ -124,7 +128,8 @@ export function StavePage() {
       {candle && <Candle className="in-margin" />}
       <SearchBar stave={n} />
       <QuoteCard staveLabel={`${label}: ${stave.title}`} />
-      <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} onEnd={onEnd} />
+      {show && audio && <Show stave={stave} audio={audio} paragraphs={paragraphs} />}
+      <Player staveLabel={label} paragraphs={paragraphs} audio={audio} onEnd={onEnd} />
     </>
   );
 }

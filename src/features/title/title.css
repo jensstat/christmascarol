@@ -299,3 +299,18 @@
   height: 100%;
   fill: currentColor;
 }
+
+.more .as-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 19px;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.more .as-link:hover {
+  text-decoration-color: var(--acc);
+}

@@ -126,3 +126,9 @@ men mangler i ordlisten, eller finnes i ordlisten men aldri brukes.
 
 Hvert avsnitt får id-en `<seksjons-id>-<nummer>`, f.eks. `marley-was-dead-2`. Legg nye avsnitt til
 på slutten av en seksjon, eller lag en ny seksjon, så eksisterende lenker og bokmerker fortsatt virker.
+
+## Tekstene i lysbildeforestillingen
+
+`lines/stave-N.json` har ett tidspunkt for hver bit av teksten som vises under bildene. Bitene lages av
+`captions()` i `src/features/show/captions.ts`. Endres teksten eller den funksjonen, må tidspunktene lages på nytt
+med `scripts/caption-chunks.mjs` og `scripts/align-lines.py`. En test sier fra hvis de ikke passer sammen.

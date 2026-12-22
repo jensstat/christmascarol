@@ -1,9 +1,11 @@
 import { Fragment, useEffect } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import front from '../../content/front.json';
 import { preloadStavePage } from '../../app/stavePageLoader';
 import { findParagraph, isAvailable, loadStave, toc } from '../../content';
 import { plainText } from '../../lib/markup';
+import { usePlayer } from '../../store/player';
+import { openShow } from '../show/openShow';
 import { useReading, type Place } from '../../store/reading';
 import { useStaves } from '../../content/useStave';
 import { Wreath } from './Wreath';
@@ -21,6 +23,7 @@ function excerpt(text: string, words = 14): string {
 const href = (p: Place) => `/stave/${p.stave}#${p.id}`;
 
 export function TitlePage() {
+  const navigate = useNavigate();
   const last = useReading((s) => s.last);
   const bookmarks = useReading((s) => s.bookmarks);
   const removeBookmark = useReading((s) => s.removeBookmark);
@@ -124,6 +127,21 @@ export function TitlePage() {
       <nav className="more" aria-labelledby="more">
         <h2 id="more">More from the book</h2>
         <ul>
+          <li>
+            <button
+              type="button"
+              className="as-link"
+              onClick={() => {
+                usePlayer.getState().continueWith(1);
+                usePlayer.getState().load(0);
+                void navigate('/stave/1');
+                openShow();
+              }}
+            >
+              Lantern show
+            </button>
+            : the whole book read aloud, with the pictures on a full screen
+          </li>
           <li>
             <Link to="/pictures">Pictures</Link> by seven artists, and Dickens’ own pages
           </li>

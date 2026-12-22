@@ -25,9 +25,22 @@ test.describe('lesing', () => {
   test.use({ serviceWorkers: 'block' });
 
   test.beforeEach(async ({ context }) => {
-    await context.route(/archive\.org/, (route) =>
-      route.fulfill({ contentType: 'audio/wav', body: silence() }),
-    );
+    const body = silence();
+    // Svarer på deler av filen, som archive.org gjør. Ellers kan ikke Chrome spole.
+    await context.route(/archive\.org/, (route) => {
+      const range = /bytes=(\d+)-(\d*)/.exec(route.request().headers()['range'] ?? '');
+      const from = Number(range?.[1] ?? 0);
+      const to = range?.[2] ? Number(range[2]) : body.length - 1;
+      return route.fulfill({
+        status: range ? 206 : 200,
+        contentType: 'audio/wav',
+        headers: {
+          'Accept-Ranges': 'bytes',
+          ...(range && { 'Content-Range': `bytes ${from}-${to}/${body.length}` }),
+        },
+        body: body.subarray(from, to + 1),
+      });
+    });
   });
 
   test('begynner fra tittelsiden og går videre til neste stave', async ({ page }) => {
@@ -122,6 +135,26 @@ test.describe('lesing', () => {
     await expect.poll(() => covered('phantoms-in-the-air-8')).toBe(false);
     await page.getByRole('link', { name: /^The First of the Three Spirits →/ }).click();
     await expect(page).toHaveURL(/\/stave\/2$/);
+  });
+
+  test('lysbildeforestillingen starter fra tittelsiden, følger lydboken og kan lukkes', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Lantern show' }).click();
+    await expect(page).toHaveURL(/\/stave\/1$/);
+    const show = page.getByRole('dialog', { name: 'Lantern show' });
+    await expect(show).toBeVisible();
+    await expect(show.getByRole('heading', { name: 'Marley’s Ghost' })).toBeVisible();
+    await expect(show.getByRole('button', { name: 'Pause' })).toBeVisible();
+    // Hopp til andre avsnitt: teksten og bildet som hører til, vises.
+    await page.keyboard.press('ArrowRight');
+    await expect(show.locator('.line')).toContainText('Mind!');
+    await expect(show.locator('.shot.on img')).toHaveAttribute('alt', /handwritten manuscript/);
+    expect((await new AxeBuilder({ page }).include('.show').analyze()).violations.map((v) => v.id)).toEqual(
+      [],
+    );
+    await show.getByRole('button', { name: 'Close the show' }).click();
+    await expect(show).toHaveCount(0);
+    await expect(page.locator('#marley-was-dead-2')).toHaveAttribute('aria-current', 'true');
   });
 
   for (const path of ['/', '/stave/1', '/pictures', '/scenes', '/london', '/search?q=ghost']) {
