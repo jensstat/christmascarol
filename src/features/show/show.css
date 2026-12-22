@@ -79,29 +79,43 @@
   }
 }
 
-/* Utsnittene, vekselvis innover og utover. */
-.show .view-1 img {
-  --from: 1.5;
-  --to: 1.62;
-  transform-origin: 28% 28%;
+/* Et utsnitt rundt punktet kameraet ser på (transform-origin settes i Show.tsx). */
+.show img.close {
+  --from: 1.45;
+  --to: 1.6;
 }
 
-.show .view-2 img {
-  --from: 1.62;
-  --to: 1.5;
-  transform-origin: 74% 34%;
+/* Tegnes lite og forstørres: uskarpheten blir billig nok for en TV. */
+.show .glow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 80%);
 }
 
-.show .view-3 img {
-  --from: 1.35;
-  --to: 1.5;
-  transform-origin: 50% 72%;
+.show .glow picture {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12vw;
+  height: 12vh;
+  margin: -6vh 0 0 -6vw;
+  overflow: visible;
+  mask-image: none;
+  filter: blur(6px);
+  transform: scale(10);
+  opacity: 0;
+  transition: opacity 2.4s ease-in-out;
+  will-change: opacity;
 }
 
-.show .view-4 img {
-  --from: 1.3;
-  --to: 1;
-  transform-origin: 50% 30%;
+.show .glow picture.on {
+  opacity: 0.2;
+}
+
+.show .glow img {
+  object-fit: cover;
+  animation: none;
 }
 
 .show .card {
@@ -131,11 +145,126 @@
   line-height: 1.15;
 }
 
-.show .card p:only-child {
+.show .card .end,
+.show .card .name {
   font-size: clamp(34px, 7vmin, 84px);
+  line-height: 1.15;
+  color: inherit;
+}
+
+.show .card .name {
+  margin-bottom: 0.2em;
+}
+
+/* Forestillingen åpner med tittelen på boka. Så kommer staven, før Keeble begynner å lese. */
+.show .titles {
+  display: grid;
+  place-items: center;
+}
+
+.show .titles > div {
+  grid-area: 1 / 1;
+}
+
+.show .opening .book {
+  animation:
+    appear 0.8s ease-out backwards,
+    vanish 0.8s 2.4s ease-in forwards;
+}
+
+.show .opening .stave {
+  animation: appear 1.2s 3.1s ease-out backwards;
+}
+
+.show .card .end {
+  animation: appear 3s 4s ease-out backwards;
+}
+
+.show .flame {
+  width: 5vmin;
+  margin: 0 auto 3vmin;
+  overflow: visible;
+}
+
+.show .flame g {
+  transform-origin: 50% 88%;
+  animation:
+    light 1.6s ease-out backwards,
+    flicker 3.1s 1.6s ease-in-out infinite;
+}
+
+.show .flame.out g {
+  animation: put-out 0.9s 2.5s ease-in forwards;
+}
+
+.show .smoke {
+  fill: none;
+  stroke: #a8977a;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.show .flame.out .smoke {
+  animation: smoke 5s 3.2s ease-out;
+}
+
+.show.paused .titles > div {
+  animation-play-state: paused;
+}
+
+@keyframes light {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(0.8, 1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes flicker {
+  30% {
+    transform: scale(0.96, 1.05) skewX(1.5deg);
+  }
+
+  65% {
+    transform: scale(1.03, 0.96) skewX(-1.5deg);
+  }
+}
+
+@keyframes put-out {
+  to {
+    transform: scale(0.3, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes smoke {
+  from {
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
 }
 
 .show .line {
+  position: relative;
   display: grid;
   align-content: center;
   justify-self: center;
@@ -164,6 +293,7 @@
 }
 
 .show .credit {
+  position: relative;
   min-height: 1.5em;
   margin: 0;
   font-size: 13px;
@@ -176,37 +306,134 @@
   text-underline-offset: 3px;
 }
 
-.show-ctl {
+.show .show-bar {
   position: absolute;
-  top: 14px;
-  right: 14px;
+  inset: 0 0 auto;
   display: flex;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 14px 4vw 40px;
+  background: linear-gradient(rgb(12 8 6 / 0.94) 55%, transparent);
+  font-size: clamp(15px, 1.9vmin, 26px);
+  /* Ikke `visibility`: da mister knappen fokus, og tastene slutter å virke. */
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.4s;
 }
 
-.show.awake .show-ctl,
-.show-ctl:focus-within:has(:focus-visible) {
+.show.awake .show-bar,
+.show .show-bar.open {
   opacity: 1;
+  pointer-events: auto;
 }
 
-.show-ctl button {
+/* Panelet med lydene ligger over bildet. */
+.show .show-bar.open {
+  background: linear-gradient(rgb(12 8 6 / 0.94) 82%, transparent);
+}
+
+.show .show-bar button {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  min-width: clamp(44px, 5vmin, 64px);
+  height: clamp(44px, 5vmin, 64px);
+  padding: 0 0.5em;
   border: 0;
-  border-radius: 50%;
-  background: rgb(12 8 6 / 0.7);
+  border-radius: 6px;
+  background: none;
   color: inherit;
+  font: inherit;
+}
+
+.show .show-bar button:hover {
+  background: rgb(242 230 208 / 0.12);
+}
+
+.show .staves {
+  display: flex;
+}
+
+.show .staves [aria-current] {
+  color: #e9c46a;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.show .where {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: 14px;
+}
+
+.show .where span {
+  min-width: 7em;
+}
+
+.show .show-bar input {
+  flex: 1;
+  width: 100%;
+  height: 32px;
+  accent-color: #e9c46a;
+}
+
+.show .sounds {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.show .sounds button {
+  border: 1px solid #a8977a;
+}
+
+.show .sounds button[aria-pressed='true'] {
+  border-color: #e9c46a;
+  background: #e9c46a;
+  color: #1c120c;
+}
+
+.show .room-volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 16em;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .show .show-bar {
+    justify-content: space-between;
+    gap: 4px 0;
+  }
+
+  .show .staves button {
+    min-width: 36px;
+    padding: 0;
+  }
+
+  .show .where {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .show .sounds {
+    order: 2;
+    justify-content: center;
+  }
 }
 
 .show :focus-visible {
   outline-color: #cdb78c;
 }
 
-.show .card svg {
-  width: 5vmin;
-  margin: 0 auto 3vmin;
+@media (prefers-reduced-motion: reduce) {
+  .show .opening .book,
+  .show .flame.out g {
+    display: none;
+  }
 }

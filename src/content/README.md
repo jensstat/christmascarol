@@ -109,6 +109,7 @@ Hver stave kan ha en innlest lydbok i `audio/stave-N.json`. Uten den leser nettl
   "source": "https://archive.org/details/achristmascarol_2306_librivox", // LibriVox-siden
   "src": "https://archive.org/download/…/christmascarol_01_dickens_64kb.mp3",
   "duration": 2918.4, // sekunder
+  "title": 18.8, // når tittelen leses, rett før første avsnitt. Lysbildeforestillingen starter her
   "starts": [21.3, 38.9], // starttid for hvert avsnitt, i samme rekkefølge som i staven
 }
 ```

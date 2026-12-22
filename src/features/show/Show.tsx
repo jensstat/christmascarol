@@ -1,17 +1,20 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Icon } from '../../components/Icon';
 import type { Audio, Stave } from '../../content';
 import { credit, scanCredit } from '../../content/artists';
 import { usePlayer } from '../../store/player';
 import { timeAt } from '../audio/audiobook';
 import type { FlatParagraph } from '../reader/flatten';
 import { captionAt, captions } from './captions';
+import { bellTimes } from '../fire/bells';
+import { useBells } from '../fire/useFireSound';
 import { closeShow } from './openShow';
+import { ShowBar } from './ShowBar';
 import { shotsFor } from './shots';
 import './show.css';
 
 const WORDS = ['One', 'Two', 'Three', 'Four', 'Five'];
 const dir = `${import.meta.env.BASE_URL}illustrations/`;
+const NO_LINES: number[][] = [];
 const lineFiles = import.meta.glob<number[][]>('../../content/lines/stave-*.json', { import: 'default' });
 
 /** Tidspunktet for hver tekst under bildene. Tom til filen er lastet. */
@@ -26,7 +29,7 @@ function useLines(stave: number): number[][] {
       current = false;
     };
   }, [stave]);
-  return lines?.stave === stave ? lines.starts : [];
+  return lines?.stave === stave ? lines.starts : NO_LINES;
 }
 
 /** Viser knappene en liten stund etter at musen eller en finger har rørt seg. */
@@ -36,13 +39,26 @@ function useAwake(): [boolean, () => void] {
   const wake = () => {
     setAwake(true);
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setAwake(false), 3000);
+    timer.current = setTimeout(() => setAwake(false), 4000);
   };
   useEffect(() => {
-    timer.current = setTimeout(() => setAwake(false), 3000);
+    timer.current = setTimeout(() => setAwake(false), 4000);
     return () => clearTimeout(timer.current);
   }, []);
   return [awake, wake];
+}
+
+/** Flammen på tittelkortet. Den tennes når forestillingen begynner, og slukkes når boka er slutt. */
+function Flame({ out = false }: { out?: boolean }) {
+  return (
+    <svg className={out ? 'flame out' : 'flame'} viewBox="0 0 20 40" aria-hidden="true">
+      <path className="smoke" d="M10 26c-4-5 4-8 0-13s3-7 0-12" />
+      <g>
+        <path d="M10 0C16 12 19 18 19 26a9 9 0 0 1-18 0C1 18 4 12 10 0Z" fill="#e9a23b" />
+        <path d="M10 16c3 6 4.5 8 4.5 12a4.5 4.5 0 0 1-9 0c0-4 1.5-6 4.5-12Z" fill="#fbe7ae" />
+      </g>
+    </svg>
+  );
 }
 
 /**
@@ -85,8 +101,13 @@ export function Show({
   const parts = useMemo(() => captions(paragraphs[index]?.text ?? ''), [paragraphs, index]);
   const part = captionAt(parts, lines[index], time, fraction);
 
+  const bells = useMemo(() => bellTimes(stave.number, paragraphs, lines), [stave, paragraphs, lines]);
+  useBells(bells, time);
+
   const onKey = (e: KeyboardEvent) => {
     wake();
+    // Skyveknappene bruker piltastene selv.
+    if ((e.target as Element).closest('input') && e.key !== ' ') return;
     if (e.key === 'ArrowRight') goTo(Math.min(last, index + 1));
     else if (e.key === 'ArrowLeft') goTo(Math.max(0, index - 1));
     else if (e.key === ' ' && !(e.target as Element).closest('button, a')) (playing ? pause : play)();
@@ -107,28 +128,45 @@ export function Show({
       onPointerMove={wake}
       onPointerDown={wake}
     >
+      {/* Et svakt skjær av bildet ut i rommet, så det ikke står alene i alt det svarte. */}
+      <div className="glow" aria-hidden="true">
+        {shots.slice(Math.max(0, now - 1), now + 2).map((s) => (
+          <picture key={s.key} className={s === shot ? 'on' : ''}>
+            <source srcSet={dir + s.ill.file.replace(/\.jpg$/, '.avif')} type="image/avif" />
+            <img src={dir + s.ill.file} alt="" />
+          </picture>
+        ))}
+      </div>
       <div className="screen">
         <div className={`card${shot ? '' : ' on'}`}>
           {ended ? (
-            <p>The End</p>
+            <>
+              <Flame out />
+              <p className="end">
+                {stave.number === 5 ? 'The End' : `End of Stave ${WORDS[stave.number - 1]}`}
+              </p>
+            </>
           ) : (
             <>
-              <svg viewBox="0 0 20 40" aria-hidden="true">
-                <path d="M10 0C16 12 19 18 19 26a9 9 0 0 1-18 0C1 18 4 12 10 0Z" fill="#e9a23b" />
-                <path d="M10 16c3 6 4.5 8 4.5 12a4.5 4.5 0 0 1-9 0c0-4 1.5-6 4.5-12Z" fill="#fbe7ae" />
-              </svg>
-              <p>Stave {WORDS[stave.number - 1]}</p>
-              <h2>{stave.title}</h2>
+              <Flame />
+              <div className={stave.number === 1 ? 'titles opening' : 'titles'}>
+                {stave.number === 1 && (
+                  <div className="book">
+                    <p className="name">A Christmas Carol</p>
+                    <p>by Charles Dickens</p>
+                  </div>
+                )}
+                <div className="stave">
+                  <p>Stave {WORDS[stave.number - 1]}</p>
+                  <h2>{stave.title}</h2>
+                </div>
+              </div>
             </>
           )}
         </div>
         {/* Forrige og neste er med, så de kan tone over i hverandre. */}
         {shots.slice(Math.max(0, now - 1), now + 2).map((s) => (
-          <div
-            key={s.key}
-            className={`shot view-${s.view}${s === shot ? ' on' : ''}`}
-            aria-hidden={s !== shot}
-          >
+          <div key={s.key} className={`shot${s === shot ? ' on' : ''}`} aria-hidden={s !== shot}>
             <picture
               style={
                 {
@@ -141,7 +179,11 @@ export function Show({
               <img
                 src={dir + s.ill.file}
                 alt={s.ill.alt}
-                style={{ animationDuration: `${s.end - s.start + 4}s` }}
+                className={s.close ? 'close' : ''}
+                style={{
+                  animationDuration: `${s.end - s.start + 4}s`,
+                  transformOrigin: `${s.point[0]}% ${s.point[1]}%`,
+                }}
               />
             </picture>
           </div>
@@ -165,18 +207,7 @@ export function Show({
           </>
         )}
       </p>
-      <div className="show-ctl">
-        <button
-          type="button"
-          aria-label={playing ? 'Pause' : 'Play'}
-          onClick={() => (playing ? pause() : play())}
-        >
-          <Icon name={playing ? 'pause' : 'play'} size={26} />
-        </button>
-        <button type="button" aria-label="Close the show" onClick={closeShow}>
-          <Icon name="cross" size={26} />
-        </button>
-      </div>
+      <ShowBar stave={stave.number} audio={audio} time={ended ? audio.duration : time} />
     </dialog>
   );
 }

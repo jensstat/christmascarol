@@ -1,6 +1,8 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { getAudio } from '../../content';
 import { usePlayer } from '../../store/player';
+import { useSettings } from '../../store/settings';
+import { useFire } from '../fire/useFireSound';
 import { renderApp } from '../../test/render';
 
 beforeEach(() => {
@@ -45,4 +47,37 @@ it('slutter med «The End» etter siste stave', () => {
   act(() => usePlayer.getState().setShow(true));
   at(getAudio(5)!.starts.length - 1, 1);
   expect(screen.getByRole('dialog', { name: 'Lantern show' })).toHaveTextContent('The End');
+});
+
+it('viser hvor man er, og kan spole og bytte stave', async () => {
+  const { user } = renderApp('/stave/1');
+  await user.click(screen.getByRole('button', { name: 'Lantern show' }));
+  const show = within(screen.getByRole('dialog', { name: 'Lantern show' }));
+  const place = show.getByRole('slider', { name: 'Place in the stave' });
+  fireEvent.change(place, { target: { value: '600' } });
+  expect(usePlayer.getState().index).toBeGreaterThan(5);
+  expect(place).toHaveAttribute('aria-valuetext', expect.stringMatching(/^(9:5\d|10:0\d) of /));
+  expect(show.getByText(/^\d+ min left$/)).toBeInTheDocument();
+  // Piltastene på skyveknappen flytter ikke også et avsnitt.
+  const { index } = usePlayer.getState();
+  fireEvent.keyDown(place, { key: 'ArrowRight' });
+  expect(usePlayer.getState().index).toBe(index);
+  await user.click(show.getByRole('button', { name: /^Stave III,/ }));
+  const next = within(await screen.findByRole('dialog', { name: 'Lantern show' }));
+  expect(await next.findByRole('heading', { name: 'The Second of the Three Spirits' })).toBeInTheDocument();
+  expect(usePlayer.getState()).toMatchObject({ stave: 3, index: 0, playing: true });
+});
+
+it('har lydene av til man velger dem, og volumet kan justeres', async () => {
+  const { user } = renderApp('/stave/1');
+  await user.click(screen.getByRole('button', { name: 'Lantern show' }));
+  const show = within(screen.getByRole('dialog', { name: 'Lantern show' }));
+  await user.click(show.getByRole('button', { name: 'Sounds in the room' }));
+  for (const name of ['Fire', 'Wind', 'Bells'])
+    expect(show.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'false');
+  await user.click(show.getByRole('button', { name: 'Wind' }));
+  expect(useFire.getState()).toMatchObject({ on: false, wind: true, bells: false });
+  fireEvent.change(show.getByRole('slider', { name: 'Volume' }), { target: { value: '20' } });
+  expect(useSettings.getState().roomVolume).toBe(0.2);
+  act(() => useFire.setState({ wind: false }));
 });
