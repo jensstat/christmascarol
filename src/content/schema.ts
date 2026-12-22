@@ -39,6 +39,11 @@ export const illustrationSchema = z.strictObject({
       'green',
       'keller',
       'rackham',
+      'microcosm',
+      'boys',
+      'dore',
+      'grimshaw',
+      'melbye',
     ])
     .optional(),
   /** Når bildet kom ut, hvis det var et annet år enn tegnerens andre (se artists.ts). */

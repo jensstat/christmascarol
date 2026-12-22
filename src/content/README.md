@@ -87,6 +87,15 @@ Når flere tegnere har tegnet samme øyeblikk, står bildene ved samme avsnitt (
 enn teksten har plass til i margen, får noen `"inText": false`. De vises da bare i lysbildeforestillingen, galleriet og
 sammenligningene.
 
+Bilder av London (og ett av et fyr) fyller lysbildeforestillingen der ingen har tegnet det som leses. De har alltid
+`"inText": false`, for de viser ikke fortellingen selv. Alle kunstnerne døde før 1900:
+
+- `microcosm-*`: _The Microcosm of London_ (1808–10) av Augustus Charles Pugin og Thomas Rowlandson, fra Wikimedia Commons.
+- `boys-*`: _Original Views of London as It Is_ (1842) av Thomas Shotter Boys, fra Wikimedia Commons.
+- `dore-*`: _London: A Pilgrimage_ (1872) av Gustave Doré, fra The Victorian Web på samme vilkår som over.
+- `grimshaw-*`: malerier av John Atkinson Grimshaw (1880–1892), fra Wikimedia Commons.
+- `melbye-*`: maleri tilskrevet Vilhelm Melbye, uten kjent årstall, fra Wikimedia Commons.
+
 Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
 
 ## Lydbok

@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { usePageTitle } from '../../app/usePageTitle';
 import { getStave, paragraphId, toc, type Illustration } from '../../content';
-import { ARTISTS, scanCredit } from '../../content/artists';
+import { ARTISTS, artistLine, scanCredit } from '../../content/artists';
 import { useStaves } from '../../content/useStave';
 import './gallery.css';
 
@@ -36,7 +36,8 @@ export function GalleryPage() {
     <main id="main" className="page gallery" aria-busy={!ready}>
       <h1>Pictures</h1>
       <p className="intro">
-        Eleven artists have drawn Scrooge here, from the first edition to 1924. Choose a picture to go to its
+        Eleven artists have drawn Scrooge here, from the first edition to 1924. After them come pictures of
+        London from the same century, which you can see in the lantern show. Choose a picture to go to its
         place in the story, or see <Link to="/scenes">how they drew the same scenes</Link>.
       </p>
       {ready && (
@@ -50,9 +51,7 @@ export function GalleryPage() {
           </nav>
           {ARTISTS.map((a) => (
             <section key={a.key} aria-labelledby={a.key}>
-              <h2 id={a.key}>
-                {a.name}, {a.year}
-              </h2>
+              <h2 id={a.key}>{artistLine(a)}</h2>
               <p>{a.about}</p>
               <ul className="wall">
                 {items

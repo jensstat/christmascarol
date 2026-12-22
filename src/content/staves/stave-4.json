@@ -27,6 +27,20 @@
       ],
       "illustrations": [
         {
+          "at": 0,
+          "file": "dore-the-docks-night-scene.jpg",
+          "title": "The Docks — Night Scene",
+          "alt": "A wood engraving. A cold moon over a forest of masts. Outside a lit shed a dark crowd presses together, and a single bent figure hurries away across the empty ground.",
+          "width": 989,
+          "height": 750,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/18.html"
+          }
+        },
+        {
           "at": 12,
           "file": "manuscript-page-50.jpg",
           "title": "Page 50",
@@ -161,6 +175,31 @@
           "height": 600,
           "artist": "rackham",
           "plate": true
+        },
+        {
+          "at": 9,
+          "file": "dore-the-tide-of-business.jpg",
+          "title": "The Tide of Business in the City",
+          "alt": "A wood engraving. A narrow street, dark as a canyon between tall warehouses joined by bridges, is packed from wall to wall with carts, sacks, horses and men.",
+          "width": 424,
+          "height": 986,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/5.html"
+          }
+        },
+        {
+          "at": 10,
+          "file": "microcosm-royal-exchange.jpg",
+          "title": "The Royal Exchange",
+          "alt": "A coloured aquatint. Hundreds of merchants in dark coats and hats stand talking in the great open courtyard of the Royal Exchange, below its arches and clock tower.",
+          "width": 1280,
+          "height": 977,
+          "artist": "microcosm",
+          "year": 1810,
+          "inText": false
         }
       ]
     },
@@ -194,6 +233,34 @@
         "“I always give too much to ladies. It’s a weakness of mine, and that’s the way I ruin myself,” said old Joe. “That’s your account. If you asked me for another penny, and made it an open question, I’d repent of being so liberal and knock off half-a-crown.”"
       ],
       "illustrations": [
+        {
+          "at": 0,
+          "file": "dore-dudley-street.jpg",
+          "title": "Dudley Street, Seven Dials",
+          "alt": "A wood engraving. A poor street crowded with ragged children and their mothers. Second-hand boots and shoes are set out for sale along the pavement, by steps that lead down to the cellars.",
+          "width": 1400,
+          "height": 1067,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/24.html"
+          }
+        },
+        {
+          "at": 1,
+          "file": "dore-the-rag-merchants-home.jpg",
+          "title": "The Rag Merchant’s Home",
+          "alt": "A wood engraving. An old man with a white beard sits by a pair of huge scales in a dark cellar. Rags hang from the roof, and children and a cat lie on a great heap of them.",
+          "width": 987,
+          "height": 737,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/28.html"
+          }
+        },
         {
           "at": 15,
           "file": "eytinge-old-joes.jpg",
@@ -495,6 +562,20 @@
         "And then the Phantom shrinks into a bedpost."
       ],
       "illustrations": [
+        {
+          "at": 1,
+          "file": "dore-a-city-thoroughfare.jpg",
+          "title": "A City Thoroughfare",
+          "alt": "A wood engraving. A street in the City jammed solid with carts, omnibuses, barrels and top-hatted passengers, and one great wagon-load of goods towering over them all.",
+          "width": 672,
+          "height": 889,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/3.html"
+          }
+        },
         {
           "at": 9,
           "file": "rackham-the-phantom.jpg",

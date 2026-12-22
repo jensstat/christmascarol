@@ -5,12 +5,13 @@ export type ArtistKey = NonNullable<Illustration['artist']>;
 export interface Artist {
   key: ArtistKey;
   name: string;
-  year: number;
+  /** Mangler når vi ikke vet når bildet ble laget */
+  year?: number;
   /** Kort om tegneren, til galleriet */
   about: string;
 }
 
-/** I den rekkefølgen bildene kom ut. */
+/** Først de som har tegnet fortellingen, i den rekkefølgen bildene kom ut. Så bildene av London og havet. */
 export const ARTISTS: Artist[] = [
   {
     key: 'leech',
@@ -85,17 +86,50 @@ export const ARTISTS: Artist[] = [
     year: 1915,
     about: 'Watercolours and silhouettes, closer to a fairy tale than to London.',
   },
+  {
+    key: 'microcosm',
+    name: 'The Microcosm of London',
+    year: 1808,
+    about:
+      'Pugin drew the buildings and Rowlandson the people. This is the city Scrooge knew as a young man.',
+  },
+  {
+    key: 'boys',
+    name: 'Thomas Shotter Boys',
+    year: 1842,
+    about: 'Lithographs of the streets as they looked the year before the book came out.',
+  },
+  {
+    key: 'dore',
+    name: 'Gustave Doré',
+    year: 1872,
+    about: 'From his book of walks through London, rich and poor, two years after Dickens died.',
+  },
+  {
+    key: 'grimshaw',
+    name: 'John Atkinson Grimshaw',
+    year: 1880,
+    about: 'Moonlight, mist and lit windows, painted when Victoria was still queen.',
+  },
+  {
+    key: 'melbye',
+    name: 'Vilhelm Melbye',
+    about: 'A Danish painter of the sea. The picture is thought to be his; the date is not known.',
+  },
 ];
 
 const byKey = new Map(ARTISTS.map((a) => [a.key, a]));
 
-/** «John Leech, 1843» */
-export function credit(ill: Illustration): string {
-  const a = byKey.get(ill.artist ?? 'leech')!;
-  return `${a.name}, ${yearOf(ill)}`;
+/** «John Leech, 1843», eller bare navnet når året er ukjent */
+export function artistLine({ name, year }: Pick<Artist, 'name' | 'year'>): string {
+  return year ? `${name}, ${year}` : name;
 }
 
-export function yearOf(ill: Illustration): number {
+export function credit(ill: Illustration): string {
+  return artistLine({ name: byKey.get(ill.artist ?? 'leech')!.name, year: yearOf(ill) });
+}
+
+export function yearOf(ill: Illustration): number | undefined {
   return ill.year ?? byKey.get(ill.artist ?? 'leech')!.year;
 }
 
