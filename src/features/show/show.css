@@ -7,7 +7,7 @@
   height: 100dvh;
   max-height: none;
   margin: 0;
-  padding: 3vh 4vw 2vh;
+  padding: 3vh 4vw;
   border: 0;
   overflow: hidden;
   background: #0c0806;
@@ -139,14 +139,22 @@
   display: grid;
   align-content: center;
   justify-self: center;
-  max-width: 44ch;
-  min-height: 4.4em;
-  margin: 1vh 0 0;
-  font-size: clamp(19px, 3.1vmin, 40px);
+  max-width: 48ch;
+  /* Tre linjer, så bildet ikke endrer størrelse når teksten skifter. */
+  min-height: 4.2em;
+  margin: 2.5vh 0 1.5vh;
+  font-size: clamp(20px, 4.2vmin, 60px);
   line-height: 1.4;
   text-align: center;
   text-wrap: balance;
   animation: appear 0.5s ease-out;
+}
+
+/* Smale skjermer trenger flere linjer til den samme teksten. */
+@media (orientation: portrait) {
+  .show .line {
+    min-height: 7em;
+  }
 }
 
 @keyframes appear {
