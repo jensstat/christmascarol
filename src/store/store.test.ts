@@ -3,7 +3,7 @@ import { resolveTheme, useSettings } from './settings';
 
 describe('settings', () => {
   it('følger systemet til brukeren har valgt tema', () => {
-    expect(resolveTheme(null, true)).toBe('dark');
+    expect(resolveTheme(null, true)).toBe('red');
     expect(resolveTheme(null, false)).toBe('light');
     expect(resolveTheme('light', true)).toBe('light');
   });

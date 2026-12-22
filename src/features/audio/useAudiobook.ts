@@ -3,7 +3,7 @@ import type { Audio } from '../../content';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { positionAt, timeAt } from './audiobook';
-import { scrollIntoViewIfNeeded } from './scroll';
+import { followReading } from './scroll';
 
 /**
  * Spiller en innlest lydbok (LibriVox) og holder spillerlageret oppdatert ut fra tidsstemplene.
@@ -25,10 +25,8 @@ export function useAudiobook(audio: Audio | undefined, ids: string[]) {
     let last = -1;
     const onTime = () => {
       const { index, fraction } = positionAt(audio, el.currentTime);
-      if (index !== last) {
-        last = index;
-        if (usePlayer.getState().playing) scrollIntoViewIfNeeded(ids[index] ?? '');
-      }
+      if (usePlayer.getState().playing) followReading(ids[index] ?? '', fraction, index !== last);
+      last = index;
       usePlayer.getState().progress(index, fraction);
     };
     const onEnded = () => usePlayer.getState().finish();
