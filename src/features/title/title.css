@@ -228,3 +228,29 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+.more {
+  margin: 56px 0 0;
+}
+
+.more ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mute);
+}
+
+.more li {
+  padding: 5px 0;
+}
+
+.more a {
+  font-size: 19px;
+  color: var(--ink);
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.more a:hover {
+  text-decoration-color: var(--acc);
+}

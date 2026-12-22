@@ -6,7 +6,7 @@ export function NotFound() {
     document.title = 'Page not found · A Christmas Carol';
   }, []);
   return (
-    <main id="main" className="reader">
+    <main id="main" className="page">
       <div className="head">
         <p>404</p>
         <h1>Page not found</h1>

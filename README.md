@@ -25,17 +25,18 @@ npm run dev
 
 ## Kommandoer
 
-| Kommando             | Hva den gjør                                       |
-| -------------------- | -------------------------------------------------- |
-| `npm run dev`        | Utviklingsserver med hot reload                    |
-| `npm run build`      | Typesjekk og statisk build til `dist/`             |
-| `npm run preview`    | Server den ferdige builden lokalt                  |
-| `npm test`           | Kjør alle tester (Vitest), også innholdsvalidering |
-| `npm run test:watch` | Tester i watch-modus                               |
-| `npm run coverage`   | Tester med dekningsrapport i `coverage/`           |
-| `npm run lint`       | ESLint (React hooks og jsx-a11y)                   |
-| `npm run format`     | Formater alt med Prettier                          |
-| `npm run typecheck`  | TypeScript uten build                              |
+| Kommando             | Hva den gjør                                               |
+| -------------------- | ---------------------------------------------------------- |
+| `npm run dev`        | Utviklingsserver med hot reload                            |
+| `npm run build`      | Typesjekk og statisk build til `dist/`                     |
+| `npm run preview`    | Server den ferdige builden lokalt                          |
+| `npm test`           | Kjør alle tester (Vitest), også innholdsvalidering         |
+| `npm run e2e`        | Ende-til-ende-tester i Chrome (kjør `npm run build` først) |
+| `npm run test:watch` | Tester i watch-modus                                       |
+| `npm run coverage`   | Tester med dekningsrapport i `coverage/`                   |
+| `npm run lint`       | ESLint (React hooks og jsx-a11y)                           |
+| `npm run format`     | Formater alt med Prettier                                  |
+| `npm run typecheck`  | TypeScript uten build                                      |
 
 CI (`.github/workflows/ci.yml`) kjører lint, formatsjekk, typesjekk, tester og build på hver push og pull request.
 

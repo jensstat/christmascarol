@@ -10,14 +10,21 @@ import {
   useRole,
 } from '@floating-ui/react';
 import { useState } from 'react';
+import { useMatch } from 'react-router';
 import { SegmentedControl } from '../../components/SegmentedControl';
+import { getAudio } from '../../content';
 import { useSystemDark } from '../../lib/useSystemDark';
 import { resolveTheme, useSettings, type FontSize, type Theme } from '../../store/settings';
+import { OfflineAudio } from '../offline/OfflineAudio';
 import './settings.css';
+
+const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
 
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
   const { theme, fontSize, wordHelp, setTheme, setFontSize, setWordHelp } = useSettings();
+  const stave = Number(useMatch('/stave/:n')?.params.n);
+  const audio = getAudio(stave);
   const systemDark = useSystemDark();
   const { refs, floatingStyles, context } = useFloating({
     open,
@@ -87,6 +94,7 @@ export function SettingsMenu() {
             <p className="set-note">
               Underlined words give a modern meaning, a Norwegian translation and a little history.
             </p>
+            {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
           </div>
         </FloatingFocusManager>
       )}

@@ -56,3 +56,8 @@
   box-shadow: 0 16px 50px #0004;
   font-size: 14px;
 }
+
+a.ib {
+  color: inherit;
+  text-decoration: none;
+}

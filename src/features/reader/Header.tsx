@@ -4,6 +4,7 @@ import { isBookmarked, useReading } from '../../store/reading';
 import { useSettings } from '../../store/settings';
 import { SettingsMenu } from '../settings/SettingsMenu';
 import { StaveNav } from './StaveNav';
+import './header.css';
 
 export function Header() {
   const showNotes = useSettings((s) => s.showNotes);
@@ -20,13 +21,17 @@ export function Header() {
   const marked = isBookmarked(bookmarks, here);
   return (
     <>
-      <header className="top">
+      <header className={reading ? 'top reading' : 'top'}>
         <div className="bar">
           <Link to="/" className="brand">
             <Icon name="candle" size={26} />
             <span>
               A Christmas Carol<small>Charles Dickens, 1843</small>
             </span>
+          </Link>
+          <Link to="/search" className="ib" title="Search the book">
+            <Icon name="search" />
+            <span>Search</span>
           </Link>
           {reading && (
             <button

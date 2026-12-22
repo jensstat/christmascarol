@@ -117,6 +117,21 @@ export function TitlePage() {
         </section>
       )}
 
+      <nav className="more" aria-labelledby="more">
+        <h2 id="more">More from the book</h2>
+        <ul>
+          <li>
+            <Link to="/pictures">Pictures</Link> by seven artists, and Dickens’ own pages
+          </li>
+          <li>
+            <Link to="/london">Scrooge’s London</Link> on a map from 1843
+          </li>
+          <li>
+            <Link to="/search">Search</Link> for a word or a line
+          </li>
+        </ul>
+      </nav>
+
       <footer className="credits">
         <dl>
           {front.credits.map((c) => (

@@ -1,18 +1,8 @@
 import { useRef } from 'react';
 import type { Illustration } from '../../content';
+import { credit } from '../../content/artists';
 
 const dir = `${import.meta.env.BASE_URL}illustrations/`;
-
-const CREDIT = {
-  dickens: 'Dickens’ manuscript, 1843',
-  leech: 'John Leech, 1843',
-  eytinge: 'Sol Eytinge Jr., 1868',
-  abbey: 'E. A. Abbey, 1876',
-  barnard: 'Fred Barnard, 1878',
-  williams: 'George Alfred Williams, 1905',
-  furniss: 'Harry Furniss, 1910',
-  rackham: 'Arthur Rackham, 1915',
-} as const;
 
 /**
  * Lat lasting, også i dialogen: bildet hentes først når det vises. Bildene øverst i staven
@@ -63,11 +53,13 @@ export function Figure({
       </button>
       <figcaption>
         {ill.title}
-        <span> · {CREDIT[ill.artist ?? 'leech']}</span>
+        <span> · {credit(ill)}</span>
         {ill.scan && (
           <a className="fig-scan" href={ill.scan.url}>
             Scan: {ill.scan.by}
             {ill.scan.by !== 'The Victorian Web' && ', The Victorian Web'}
+            {/* Skiller lenkene fra hverandre i skjermleserens lenkeliste. */}
+            <span className="visually-hidden">: {ill.title}</span>
           </a>
         )}
       </figcaption>

@@ -1,5 +1,6 @@
 import { act, screen } from '@testing-library/react';
 import { getAudio, getStave } from '../../content';
+import { usePlayer } from '../../store/player';
 import { renderApp } from '../../test/render';
 import { formatTime, paragraphAt, positionAt } from './audiobook';
 import { sentences } from './speech';
@@ -98,6 +99,15 @@ describe('sentences', () => {
 describe('spiller med nettleserstemme', () => {
   beforeEach(() => {
     flags.audiobook = false;
+  });
+
+  it('sier fra om nytt sted når man hopper, men ikke mens det leses', async () => {
+    const { user } = renderApp('/stave/1');
+    const total = getStave(1)!.sections.reduce((n, s) => n + s.paragraphs.length, 0);
+    await user.click(screen.getByRole('button', { name: 'Next paragraph' }));
+    expect(screen.getByText(new RegExp(`^Paragraph 2 of ${total}, `))).toHaveAttribute('aria-live', 'polite');
+    act(() => usePlayer.setState({ playing: true }));
+    expect(screen.queryByText(new RegExp(`^Paragraph 2 of ${total}, `))).not.toBeInTheDocument();
   });
 
   it('viser en melding når nettleseren mangler stemme', () => {

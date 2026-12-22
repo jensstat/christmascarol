@@ -27,6 +27,16 @@ describe('tilgjengelighet (axe)', () => {
     expect(await violations()).toEqual([]);
   });
 
+  it.each([
+    ['/pictures', 'Pictures'],
+    ['/london', 'Scrooge’s London'],
+    ['/search?q=ghost', 'Search'],
+  ])('%s har ingen funn', async (path, title) => {
+    renderApp(path);
+    await screen.findByRole('heading', { level: 1, name: title });
+    expect(await violations()).toEqual([]);
+  });
+
   it('ingen funn med åpen ordliste-popover og innstillinger', async () => {
     const { user } = renderApp();
     await user.click(screen.getByRole('button', { name: 'flint' }));

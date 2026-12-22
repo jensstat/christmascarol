@@ -21,13 +21,18 @@ export function Player({ staveLabel, paragraphs, audio }: Props) {
   const ids = useMemo(() => paragraphs.map((p) => p.id), [paragraphs]);
   useAudiobook(audio, ids);
   useSpeech(paragraphs, !audio);
-  const { index, playing, fraction, play, pause, goTo } = usePlayer();
+  const { index, playing, fraction, seek, play, pause, goTo } = usePlayer();
   const rate = useSettings((s) => s.rate);
   const cycleRate = useSettings((s) => s.cycleRate);
   const supported = audio !== undefined || speechSupported();
   const total = paragraphs.length;
   const current = paragraphs[index];
   const clamp = (i: number) => Math.max(0, Math.min(total - 1, i));
+
+  // Sier fra om nytt sted når man hopper, men ikke mens det leses høyt: da ville skjermleseren
+  // snakket i munnen på lydboken.
+  const announcement =
+    seek > 0 && !playing && current ? `Paragraph ${index + 1} of ${total}, ${current.sectionTitle}` : '';
 
   const time = audio ? timeAt(audio, index, Math.min(fraction, 1)) : 0;
   const progressRatio = audio ? time / audio.duration : (index + Math.min(fraction, 1)) / total;
@@ -56,6 +61,9 @@ export function Player({ staveLabel, paragraphs, audio }: Props) {
 
   return (
     <div className="player" role="region" aria-label="Read-aloud player">
+      <p className="visually-hidden" aria-live="polite">
+        {announcement}
+      </p>
       <div className="pin">
         <div className="ctl">
           <button

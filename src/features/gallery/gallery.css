@@ -1,0 +1,106 @@
+.gallery {
+  max-width: 1240px;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 20px 0 0;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.gallery section {
+  margin-top: 56px;
+}
+
+.gallery section h2 {
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+/* Rader der bildene deler bredden etter formatet, så de blir omtrent like høye. */
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 28px 18px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tar resten av den siste raden, så bildene der ikke blir større enn de andre. */
+.wall::after {
+  content: '';
+  flex: 1000 0 0;
+}
+
+.wall li {
+  max-width: 26rem;
+}
+
+.wall a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wall img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:root[data-theme='sepia'] .wall img {
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme='dark'] .wall img {
+  filter: brightness(0.88);
+}
+
+.wall .cap {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.wall a:hover .cap {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wall .where,
+.wall .scan {
+  color: var(--mute);
+}
+
+.wall .where {
+  white-space: nowrap;
+}
+
+.wall .scan {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .wall {
+    gap: 24px 12px;
+  }
+
+  .wall li {
+    flex-basis: 42% !important;
+  }
+}
