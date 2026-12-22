@@ -160,6 +160,48 @@
           }
         },
         {
+          "at": 1,
+          "file": "green-scrooges-former-self.jpg",
+          "title": "Near a feeble fire",
+          "alt": "A boy in a wide white collar sits alone on a schoolroom bench, bent over a book beside a barred fire.",
+          "width": 995,
+          "height": 851,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/50.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "copping-a-lonely-boy.jpg",
+          "title": "A lonely boy was reading",
+          "alt": "A boy sits slumped on a long schoolroom bench beside a nearly empty grate, a book in his lap.",
+          "width": 753,
+          "height": 990,
+          "artist": "copping",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/copping/103.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "keller-his-poor-forgotten-self.jpg",
+          "title": "His poor forgotten self",
+          "alt": "A fair-haired boy half lies on a bench in an empty wooden schoolroom, reading, his cap on the bench in front of him.",
+          "width": 1025,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          },
+          "inText": false
+        },
+        {
           "at": 3,
           "file": "eytinge-the-vision-of-ali-baba.jpg",
           "title": "The Vision of Ali Baba",
@@ -180,6 +222,33 @@
           "width": 623,
           "height": 420,
           "artist": "williams"
+        },
+        {
+          "at": 4,
+          "file": "green-visitors-of-his-boyhood.jpg",
+          "title": "Why, it’s Ali Baba!",
+          "alt": "Ali Baba in turban and wide trousers stands beside his donkey, with armoured figures from other storybooks fading into the mist behind him.",
+          "width": 931,
+          "height": 1190,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/51.html"
+          }
+        },
+        {
+          "at": 4,
+          "file": "brock-a-lonely-boy.jpg",
+          "title": "A lonely boy",
+          "alt": "A boy sits reading, and the people in his books crowd the room behind him: Ali Baba with his donkey, soldiers, and a man with a parrot.",
+          "width": 920,
+          "height": 877,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/7.html"
+          },
+          "inText": false
         }
       ]
     },
@@ -217,6 +286,33 @@
           "width": 650,
           "height": 456,
           "artist": "rackham"
+        },
+        {
+          "at": 8,
+          "file": "green-scrooge-and-his-sister.jpg",
+          "title": "Scrooge and his sister",
+          "alt": "Young Scrooge and little Fan, in a straw bonnet, sit side by side on a bench beside a table with a decanter, eating cake.",
+          "width": 745,
+          "height": 858,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/52.html"
+          }
+        },
+        {
+          "at": 8,
+          "file": "brock-instalments-of-dainties.jpg",
+          "title": "Instalments of those dainties",
+          "alt": "A thin schoolmaster bows stiffly and hands a glass of wine to young Scrooge and his sister, who sit close together on a sofa.",
+          "width": 994,
+          "height": 885,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/8.html"
+          },
+          "inText": false
         }
       ]
     },
@@ -285,6 +381,46 @@
           "scan": {
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/33.html"
+          }
+        },
+        {
+          "at": 14,
+          "file": "copping-old-fezziwig-stood-out.jpg",
+          "title": "Then old Fezziwig stood out to dance",
+          "alt": "Old Fezziwig, stout and beaming in wig and knee breeches, steps out on the floorboards and holds out a hand.",
+          "width": 575,
+          "height": 887,
+          "artist": "copping",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/copping/104.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 14,
+          "file": "keller-old-fezziwig.jpg",
+          "title": "Old Fezziwig",
+          "alt": "Old Fezziwig, red-faced and round, sits laughing in the middle of his guests with Mrs. Fezziwig in a ribboned cap close behind him.",
+          "width": 1050,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          }
+        },
+        {
+          "at": 16,
+          "file": "green-old-fezziwigs.jpg",
+          "title": "A Merry Christmas to every one",
+          "alt": "Mr. and Mrs. Fezziwig stand at the door and shake hands with their guests as they leave the ball.",
+          "width": 981,
+          "height": 759,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/53.html"
           }
         }
       ],
@@ -375,6 +511,33 @@
       ],
       "illustrations": [
         {
+          "at": 19,
+          "file": "keller-i-release-you.jpg",
+          "title": "I release you",
+          "alt": "Young Scrooge stands under the trees with his hand to his chin and will not look up. Beside him Belle, in a flowered white dress, turns to go.",
+          "width": 778,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          }
+        },
+        {
+          "at": 21,
+          "file": "green-the-end-of-an-early-love.jpg",
+          "title": "She left him, and they parted",
+          "alt": "A young woman in black with a folded umbrella walks away along a park path, hand to her chin. A young man in a top hat stands by a bench far behind her.",
+          "width": 772,
+          "height": 830,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/54.html"
+          },
+          "inText": false
+        },
+        {
           "at": 22,
           "file": "rackham-she-left-him.jpg",
           "title": "She left him, and they parted",
@@ -407,6 +570,19 @@
         "“Mr. Scrooge it was. I passed his office window; and as it was not shut up, and he had a candle inside, I could scarcely help seeing him. His partner lies upon the point of death, I hear; and there he sat alone. Quite alone in the world, I do believe.”"
       ],
       "illustrations": [
+        {
+          "at": 4,
+          "file": "green-his-former-sweetheart.jpg",
+          "title": "Pillaged by the young brigands",
+          "alt": "A young woman laughs in a parlour as three small children climb on her and tug at her long pale dress.",
+          "width": 725,
+          "height": 873,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/55.html"
+          }
+        },
         {
           "at": 5,
           "file": "rackham-a-flushed-and-boisterous-group.jpg",

@@ -26,13 +26,33 @@ export const illustrationSchema = z.strictObject({
   height: z.number().int().positive(),
   /** Hvem som tegnet bildet (`dickens` = en side av manuset). Uten feltet: John Leech, førsteutgaven 1843. */
   artist: z
-    .enum(['dickens', 'leech', 'eytinge', 'abbey', 'barnard', 'williams', 'furniss', 'rackham'])
+    .enum([
+      'dickens',
+      'leech',
+      'eytinge',
+      'abbey',
+      'barnard',
+      'williams',
+      'brock',
+      'furniss',
+      'copping',
+      'green',
+      'keller',
+      'rackham',
+    ])
     .optional(),
+  /** Når bildet kom ut, hvis det var et annet år enn tegnerens andre (se artists.ts). */
+  year: z.number().int().optional(),
+  /**
+   * `false`: bildet vises i lysbildeforestillingen, galleriet og «samme øyeblikk», men ikke i lesevisningen.
+   * Brukes der teksten er for kort til at alle bildene får plass i margen.
+   */
+  inText: z.literal(false).optional(),
   /** De store fargeplansjene (Leech og Rackham) står alltid i teksten. De andre står i høyremargen når det er plass. */
   plate: z.boolean().optional(),
   /**
-   * For skanninger fra Victorian Web: hvem som skannet bildet, og siden det ligger på.
-   * Vilkårene deres krever at begge vises ved bildet.
+   * Hvem som skannet bildet, og siden det ligger på. Vilkårene til Victorian Web krever at begge
+   * vises ved bildet.
    */
   scan: z
     .strictObject({

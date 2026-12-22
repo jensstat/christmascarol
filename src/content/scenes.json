@@ -14,8 +14,8 @@
     "stave": 1,
     "paragraph": "only-once-a-year-9",
     "quote": "went down a slide on Cornhill, at the end of a lane of boys, twenty times",
-    "about": "The clerk is let out at last, and goes down the ice twenty times. Both artists fill the street with boys.",
-    "files": ["abbey-a-slide-on-cornhill.jpg", "rackham-bob-on-the-slide.jpg"]
+    "about": "The clerk is let out at last, and goes down the ice twenty times. Green leaves out the street and keeps only the queue.",
+    "files": ["abbey-a-slide-on-cornhill.jpg", "green-bob-on-the-slide.jpg", "rackham-bob-on-the-slide.jpg"]
   },
   {
     "id": "the-knocker",
@@ -23,8 +23,8 @@
     "stave": 1,
     "paragraph": "the-knocker-2",
     "quote": "not a knocker, but Marley’s face",
-    "about": "Eytinge keeps the face small and lets it shine in the dark. Furniss makes it nearly as big as Scrooge. Watch Eytinge’s door for a moment.",
-    "files": ["eytinge-marleys-face.jpg", "furniss-the-ghostly-knocker.jpg"]
+    "about": "Eytinge keeps the face small and lets it shine in the dark. Furniss makes it nearly as big as Scrooge. Green gives you nothing else to look at. Watch Eytinge’s door for a moment.",
+    "files": ["eytinge-marleys-face.jpg", "furniss-the-ghostly-knocker.jpg", "green-scrooges-knocker.jpg"]
   },
   {
     "id": "marleys-ghost",
@@ -32,14 +32,16 @@
     "stave": 1,
     "paragraph": "the-bells-6",
     "quote": "The same face: the very same.",
-    "about": "The one scene that all seven artists drew. Dickens says you could look straight through the Ghost and see the two buttons on the back of his coat. See who has tried it.",
+    "about": "The scene almost every artist wanted. Dickens says you could look straight through the Ghost and see the two buttons on the back of his coat. See who has tried it.",
     "files": [
       "marleys-ghost.jpg",
       "eytinge-marleys-ghost.jpg",
       "abbey-what-do-you-want-with-me.jpg",
       "barnard-marleys-ghost.jpg",
       "williams-fixed-glazed-eyes.jpg",
+      "brock-marleys-ghost.jpg",
       "furniss-marleys-ghost.jpg",
+      "green-marleys-ghost.jpg",
       "rackham-how-now.jpg"
     ]
   },
@@ -66,13 +68,44 @@
     "files": ["eytinge-the-spirit-of-christmas-past.jpg", "furniss-the-first-of-the-three-spirits.jpg"]
   },
   {
+    "id": "lonely-boy",
+    "title": "The boy by the fire",
+    "stave": 2,
+    "paragraph": "a-solitary-child-2",
+    "quote": "a lonely boy was reading near a feeble fire",
+    "about": "Scrooge weeps to see himself like this. Copping and Green draw the cold room. Keller gives the boy a little sunlight.",
+    "files": [
+      "copping-a-lonely-boy.jpg",
+      "green-scrooges-former-self.jpg",
+      "keller-his-poor-forgotten-self.jpg"
+    ]
+  },
+  {
     "id": "ali-baba",
     "title": "Ali Baba at the window",
     "stave": 2,
     "paragraph": "a-solitary-child-4",
     "quote": "Suddenly a man, in foreign garments",
-    "about": "A lonely boy reads, and the people in his book come to see him. Eytinge puts Ali Baba in full view. In Williams’ schoolroom you have to look for him.",
-    "files": ["eytinge-the-vision-of-ali-baba.jpg", "williams-ali-baba.jpg"]
+    "about": "A lonely boy reads, and the people in his books come to see him. Eytinge and Green put Ali Baba in full view. Brock lets the whole library in. In Williams’ schoolroom you have to look for him.",
+    "files": [
+      "eytinge-the-vision-of-ali-baba.jpg",
+      "williams-ali-baba.jpg",
+      "brock-a-lonely-boy.jpg",
+      "green-visitors-of-his-boyhood.jpg"
+    ]
+  },
+  {
+    "id": "wine-and-cake",
+    "title": "Light wine and heavy cake",
+    "stave": 2,
+    "paragraph": "little-fan-9",
+    "quote": "a block of curiously heavy cake",
+    "about": "The schoolmaster is suddenly polite. Brock and Rackham enjoy him. Green sends him out and leaves brother and sister alone.",
+    "files": [
+      "brock-instalments-of-dainties.jpg",
+      "green-scrooge-and-his-sister.jpg",
+      "rackham-light-wine-and-heavy-cake.jpg"
+    ]
   },
   {
     "id": "fezziwigs-ball",
@@ -80,12 +113,15 @@
     "stave": 2,
     "paragraph": "fezziwigs-ball-15",
     "quote": "old Fezziwig stood out to dance with Mrs. Fezziwig",
-    "about": "Five balls. Leech and Furniss give us the whole room, Eytinge lets the old man hang in the air, and Rackham clears the floor for a bow.",
+    "about": "Leech and Furniss give us the whole room, Eytinge lets the old man hang in the air, and Rackham clears the floor for a bow. Copping and Keller go straight to Fezziwig’s face.",
     "files": [
       "mr-fezziwigs-ball.jpg",
       "eytinge-the-fezziwig-ball.jpg",
       "abbey-well-done.jpg",
       "furniss-the-fezziwigs-ball.jpg",
+      "copping-old-fezziwig-stood-out.jpg",
+      "green-old-fezziwigs.jpg",
+      "keller-old-fezziwig.jpg",
       "rackham-fezziwig-dances.jpg"
     ]
   },
@@ -96,7 +132,11 @@
     "paragraph": "the-jolly-giant-1",
     "quote": "there sat a jolly Giant, glorious to see",
     "about": "Leech gave him the green robe, the holly crown and the torch in 1843, and he has worn them ever since.",
-    "files": ["scrooges-third-visitor.jpg", "eytinge-the-spirit-of-christmas-present.jpg"]
+    "files": [
+      "scrooges-third-visitor.jpg",
+      "eytinge-the-spirit-of-christmas-present.jpg",
+      "green-a-jolly-giant.jpg"
+    ]
   },
   {
     "id": "tiny-tim",
@@ -105,7 +145,14 @@
     "paragraph": "the-cratchits-13",
     "quote": "for he had been Tim’s blood horse all the way from church",
     "about": "Leech never drew Tiny Tim at all. Later artists could not leave him out.",
-    "files": ["eytinge-tiny-tims-ride.jpg", "barnard-tims-blood-horse.jpg", "rackham-tims-blood-horse.jpg"]
+    "files": [
+      "eytinge-tiny-tims-ride.jpg",
+      "barnard-tims-blood-horse.jpg",
+      "brock-tims-blood-horse.jpg",
+      "copping-tims-blood-horse.jpg",
+      "green-bob-and-tiny-tim.jpg",
+      "rackham-tims-blood-horse.jpg"
+    ]
   },
   {
     "id": "the-pudding",
@@ -113,8 +160,13 @@
     "stave": 3,
     "paragraph": "such-a-goose-4",
     "quote": "with the pudding, like a speckled cannon-ball",
-    "about": "Mrs. Cratchit’s great moment. Eytinge looks at the family. Rackham looks only at her.",
-    "files": ["eytinge-the-wonderful-pudding.jpg", "rackham-with-the-pudding.jpg"]
+    "about": "Mrs. Cratchit’s great moment. Brock and Copping look at the whole table. Rackham looks only at her.",
+    "files": [
+      "eytinge-the-wonderful-pudding.jpg",
+      "brock-a-wonderful-pudding.jpg",
+      "rackham-with-the-pudding.jpg",
+      "copping-bob-cratchits-dinner.jpg"
+    ]
   },
   {
     "id": "blind-mans-buff",
@@ -122,8 +174,14 @@
     "stave": 3,
     "paragraph": "games-2",
     "quote": "The way he went after that plump sister in the lace tucker",
-    "about": "Rackham draws the chase. Eytinge draws what happened behind the curtains.",
-    "files": ["eytinge-blind-mans-buff.jpg", "rackham-the-plump-sister.jpg"]
+    "about": "Four artists draw the chase. Eytinge draws what happened behind the curtains.",
+    "files": [
+      "eytinge-blind-mans-buff.jpg",
+      "brock-no-escape.jpg",
+      "copping-blind-mans-buff.jpg",
+      "green-freds-party.jpg",
+      "rackham-the-plump-sister.jpg"
+    ]
   },
   {
     "id": "ignorance-and-want",
@@ -132,7 +190,11 @@
     "paragraph": "ignorance-and-want-6",
     "quote": "This boy is Ignorance. This girl is Want.",
     "about": "Two children, and no comfort anywhere. Leech sets them among bare trees and dark buildings.",
-    "files": ["ignorance-and-want.jpg", "eytinge-want-and-ignorance.jpg"]
+    "files": [
+      "ignorance-and-want.jpg",
+      "eytinge-want-and-ignorance.jpg",
+      "green-the-spirit-and-the-children.jpg"
+    ]
   },
   {
     "id": "on-change",
@@ -140,8 +202,13 @@
     "stave": 4,
     "paragraph": "on-change-10",
     "quote": "This pleasantry was received with a general laugh.",
-    "about": "Nobody here will miss Scrooge. Both artists enjoyed drawing the fat man.",
-    "files": ["eytinge-on-change.jpg", "barnard-a-general-laugh.jpg"]
+    "about": "Nobody here will miss Scrooge. Every artist enjoyed drawing the fat man.",
+    "files": [
+      "eytinge-on-change.jpg",
+      "barnard-a-general-laugh.jpg",
+      "brock-i-only-know-hes-dead.jpg",
+      "green-scrooge-hears-of-his-own-death.jpg"
+    ]
   },
   {
     "id": "old-joes",
@@ -149,8 +216,23 @@
     "stave": 4,
     "paragraph": "bed-curtains-3",
     "quote": "What do you call this?",
-    "about": "Bed-curtains, taken down with the dead man lying there. Three artists, three kinds of darkness.",
-    "files": ["eytinge-old-joes.jpg", "barnard-bed-curtains.jpg", "rackham-bed-curtains.jpg"]
+    "about": "Bed-curtains, taken down with the dead man lying there. Five artists, five kinds of darkness.",
+    "files": [
+      "eytinge-old-joes.jpg",
+      "barnard-bed-curtains.jpg",
+      "brock-what-do-you-call-this.jpg",
+      "green-the-rag-and-bottle-shop.jpg",
+      "rackham-bed-curtains.jpg"
+    ]
+  },
+  {
+    "id": "caroline",
+    "title": "Good news for Caroline",
+    "stave": 4,
+    "paragraph": "caroline-10",
+    "quote": "He is past relenting",
+    "about": "The only feeling the Ghost can find about this death is relief. Copping shows them talking. Green waits at the door, before she knows.",
+    "files": ["copping-past-relenting.jpg", "green-the-poor-debtor.jpg"]
   },
   {
     "id": "the-churchyard",
@@ -158,12 +240,29 @@
     "stave": 4,
     "paragraph": "the-churchyard-10",
     "quote": "The Spirit stood among the graves, and pointed down to One.",
-    "about": "Four Phantoms, and not a face among them. Leech and Furniss let Scrooge cover his eyes. Eytinge and Rackham make him look.",
+    "about": "Seven Phantoms, and not a face among them. Leech and Furniss let Scrooge cover his eyes. Copping lets him take hold.",
     "files": [
       "the-last-of-the-spirits.jpg",
       "eytinge-in-the-churchyard.jpg",
+      "brock-scrooge-crept-towards-it.jpg",
       "furniss-the-last-of-the-spirits.jpg",
+      "copping-i-will-honour-christmas.jpg",
+      "green-scrooge-and-the-third-spirit.jpg",
       "rackham-the-phantom.jpg"
+    ]
+  },
+  {
+    "id": "the-turkey",
+    "title": "The Turkey",
+    "stave": 5,
+    "paragraph": "a-wonderful-knocker-3",
+    "quote": "It was a Turkey!",
+    "about": "He never could have stood upon his legs, that bird. Each artist makes him a little bigger than he needs to be.",
+    "files": [
+      "eytinge-the-prize-turkey.jpg",
+      "brock-it-was-a-turkey.jpg",
+      "keller-heres-the-turkey.jpg",
+      "copping-the-poulterers-man.jpg"
     ]
   },
   {
@@ -172,8 +271,13 @@
     "stave": 5,
     "paragraph": "dinner-with-fred-11",
     "quote": "I have come to dinner. Will you let me in, Fred?",
-    "about": "The bravest thing Scrooge does. Look at Fred’s wife in both pictures.",
-    "files": ["abbey-your-uncle-scrooge.jpg", "rackham-its-i-your-uncle-scrooge.jpg"]
+    "about": "The bravest thing Scrooge does. Look at Fred’s wife in each picture.",
+    "files": [
+      "abbey-your-uncle-scrooge.jpg",
+      "green-at-his-nephews-party.jpg",
+      "keller-its-i-your-uncle-scrooge.jpg",
+      "rackham-its-i-your-uncle-scrooge.jpg"
+    ]
   },
   {
     "id": "a-raise",
@@ -182,6 +286,11 @@
     "paragraph": "bob-is-late-8",
     "quote": "I am not going to stand this sort of thing any longer",
     "about": "Scrooge’s last joke. Bob does not know yet that it is one.",
-    "files": ["eytinge-ill-raise-your-salary.jpg", "rackham-not-going-to-stand-this.jpg"]
+    "files": [
+      "eytinge-ill-raise-your-salary.jpg",
+      "brock-raise-your-salary.jpg",
+      "keller-raise-your-salary.jpg",
+      "rackham-not-going-to-stand-this.jpg"
+    ]
   }
 ]

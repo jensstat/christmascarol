@@ -77,6 +77,33 @@
           "width": 491,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 8,
+          "file": "green-scrooge-on-christmas-morning.jpg",
+          "title": "The prize Turkey",
+          "alt": "Scrooge, in nightcap and gown, leans out of a window high above a snowy doorway and calls down to the street.",
+          "width": 637,
+          "height": 895,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/67.html"
+          }
+        },
+        {
+          "at": 13,
+          "file": "green-walk-er.jpg",
+          "title": "Walk-er!",
+          "alt": "A boy with his hands in his pockets stands in the snow by iron railings, looking up with his mouth open.",
+          "width": 548,
+          "height": 930,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/68.html"
+          },
+          "inText": false
         }
       ]
     },
@@ -99,6 +126,20 @@
       ],
       "illustrations": [
         {
+          "at": 1,
+          "file": "keller-heres-the-turkey.jpg",
+          "title": "Here’s the Turkey!",
+          "alt": "Scrooge, in a flowered dressing gown and white cap, throws up his hand in the snow as a boy and a laughing man bring the turkey to his door.",
+          "width": 529,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          },
+          "inText": false
+        },
+        {
           "at": 2,
           "file": "eytinge-the-prize-turkey.jpg",
           "title": "The Prize Turkey",
@@ -110,6 +151,48 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/50.html"
           }
+        },
+        {
+          "at": 2,
+          "file": "brock-it-was-a-turkey.jpg",
+          "title": "It was a Turkey!",
+          "alt": "Scrooge, in a spotted dressing gown, beams from his doorway at a man struggling to hold an enormous turkey.",
+          "width": 917,
+          "height": 940,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/14.html"
+          }
+        },
+        {
+          "at": 4,
+          "file": "copping-the-poulterers-man.jpg",
+          "title": "The poulterer’s man",
+          "alt": "Scrooge, in a dressing gown, chuckles with a man who carries a big plucked turkey under his arm.",
+          "width": 973,
+          "height": 972,
+          "artist": "copping",
+          "year": 1924,
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/copping/66.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 6,
+          "file": "keller-a-delightful-smile.jpg",
+          "title": "A delighted smile",
+          "alt": "Scrooge walks down a snowy street in a blue coat and top hat, smiling, with dogs trotting round his feet and people turning to look.",
+          "width": 537,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          },
+          "inText": false
         }
       ]
     },
@@ -142,6 +225,33 @@
           "width": 492,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 10,
+          "file": "green-scrooge-patting-children.jpg",
+          "title": "Patting children on the head",
+          "alt": "Scrooge, in a long dark coat and top hat, bends down in the snow to pat a small girl on the head.",
+          "width": 680,
+          "height": 910,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/69.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 10,
+          "file": "copping-scrooge-in-the-street.jpg",
+          "title": "Christmas morning in the street",
+          "alt": "Scrooge, in a long yellow coat and top hat, pats a girl in a red shawl on the head. Her brother looks up at him, and snow lies on the street.",
+          "width": 600,
+          "height": 942,
+          "artist": "copping",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/copping/65.html"
+          }
         }
       ]
     },
@@ -190,6 +300,34 @@
             "by": "The Victorian Web",
             "url": "https://victorianweb.org/art/illustration/abbey/6.html"
           }
+        },
+        {
+          "at": 10,
+          "file": "green-at-his-nephews-party.jpg",
+          "title": "Why, bless my soul!",
+          "alt": "Fred strides across his dining room and grips Scrooge by the hand and shoulder, while his wife looks up from her chair.",
+          "width": 920,
+          "height": 769,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/70.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 10,
+          "file": "keller-its-i-your-uncle-scrooge.jpg",
+          "title": "It’s I. Your uncle Scrooge",
+          "alt": "Scrooge peeps round the door. Fred throws both arms in the air by a table laid with blue plates, and his wife holds a great bunch of flowers.",
+          "width": 863,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          },
+          "inText": false
         }
       ]
     },
@@ -213,6 +351,33 @@
           "plate": true
         },
         {
+          "at": 7,
+          "file": "brock-raise-your-salary.jpg",
+          "title": "About to raise your salary",
+          "alt": "Scrooge leaps forward and digs Bob Cratchit in the waistcoat. Bob staggers back with his arms flung out.",
+          "width": 971,
+          "height": 599,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/15.html"
+          }
+        },
+        {
+          "at": 7,
+          "file": "keller-raise-your-salary.jpg",
+          "title": "I am about to raise your salary!",
+          "alt": "Scrooge, grinning, pokes Bob Cratchit in the ribs in the cluttered office. Bob has jumped down from his stool and steps back.",
+          "width": 873,
+          "height": 1372,
+          "artist": "keller",
+          "scan": {
+            "by": "Boston Public Library",
+            "url": "https://archive.org/details/christmascarol14dick"
+          },
+          "inText": false
+        },
+        {
           "at": 9,
           "file": "eytinge-ill-raise-your-salary.jpg",
           "title": "“I’ll raise your salary”",
@@ -233,6 +398,20 @@
           "height": 478,
           "alt": "In a room hung with holly and mistletoe, a smiling Scrooge ladles hot punch from a bowl by the fire. Bob Cratchit sits at a small table beside him, glass in hand, looking pleased and a little surprised.",
           "plate": true
+        },
+        {
+          "at": 9,
+          "file": "green-scrooge-and-bob.jpg",
+          "title": "A Christmas bowl of smoking bishop",
+          "alt": "Scrooge and Bob Cratchit sit at a small table with a steaming bowl between them. Bob lifts his glass and smiles.",
+          "width": 702,
+          "height": 870,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/71.html"
+          },
+          "inText": false
         }
       ],
       "paragraphs": [

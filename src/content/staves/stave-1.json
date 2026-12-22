@@ -67,6 +67,19 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/26.html"
           }
+        },
+        {
+          "at": 2,
+          "file": "brock-no-beggars-implored-him.jpg",
+          "title": "No beggars implored him",
+          "alt": "Scrooge, bent and sour, walks past with his stick. A ragged beggar leans on a post, hands in his pockets, and asks for nothing.",
+          "width": 1047,
+          "height": 829,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/4.html"
+          }
         }
       ]
     },
@@ -83,6 +96,20 @@
       ],
       "illustrations": [
         {
+          "at": 0,
+          "file": "copping-scrooge-at-his-desk.jpg",
+          "title": "Busy in his counting-house",
+          "alt": "Scrooge sits on a high stool at his desk, seen from the side, pen in hand and chin on his fist, working by one lamp.",
+          "width": 715,
+          "height": 992,
+          "artist": "copping",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/copping/102.html"
+          },
+          "inText": false
+        },
+        {
           "at": 1,
           "file": "eytinge-in-the-tank.jpg",
           "title": "In the Tank",
@@ -94,6 +121,34 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/27.html"
           }
+        },
+        {
+          "at": 1,
+          "file": "green-bob-in-the-tank.jpg",
+          "title": "Bob Cratchit in the tank",
+          "alt": "Bob Cratchit in his long white comforter sits at a small desk, cupping both hands round the flame of a single candle.",
+          "width": 710,
+          "height": 934,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/46.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "brock-warming-himself-at-the-candle.jpg",
+          "title": "Tried to warm himself at the candle",
+          "alt": "Bob Cratchit, wrapped in his comforter, holds both mittened hands close to the flame of a candle on his desk.",
+          "width": 978,
+          "height": 856,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/5.html"
+          },
+          "inText": false
         }
       ]
     },
@@ -260,6 +315,19 @@
           "width": 495,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 1,
+          "file": "copping-merry-gentleman.jpg",
+          "title": "God bless you, merry gentleman",
+          "alt": "A boy with a scarf flying behind him stoops at the door of Scrooge and Marley’s to sing a carol through the keyhole.",
+          "width": 676,
+          "height": 862,
+          "artist": "copping",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/copping/101.html"
+          }
         }
       ]
     },
@@ -317,6 +385,20 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/abbey/3.html"
           }
+        },
+        {
+          "at": 8,
+          "file": "green-bob-on-the-slide.jpg",
+          "title": "Bob Cratchit on the slide",
+          "alt": "Five figures strung out along an icy slide: boys balancing and pushing each other, and last of all Bob Cratchit in a top hat, arms out.",
+          "width": 1000,
+          "height": 564,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/47.html"
+          },
+          "inText": false
         }
       ]
     },
@@ -376,6 +458,34 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/29.html"
           }
+        },
+        {
+          "at": 0,
+          "file": "green-scrooges-christmas-eve.jpg",
+          "title": "His usual melancholy tavern",
+          "alt": "Scrooge sits alone in a high-backed tavern settle, spectacles on his nose, reading a newspaper held up in one hand beside a small table with a white cloth.",
+          "width": 545,
+          "height": 839,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/48.html"
+          },
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "green-scrooges-knocker.jpg",
+          "title": "Not a knocker, but Marley’s face",
+          "alt": "A door knocker with a man’s gaunt face: staring eyes, hair standing on end, and the heavy ring hanging from his mouth.",
+          "width": 524,
+          "height": 934,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/49.html"
+          },
+          "inText": false
         }
       ]
     },
@@ -582,6 +692,19 @@
       ],
       "illustrations": [
         {
+          "at": 0,
+          "file": "brock-marleys-ghost.jpg",
+          "title": "Marley’s Ghost",
+          "alt": "Marley’s ghost stands scowling with folded arms, wound from shoulder to foot in chains, padlocks, purses, keys and ledgers.",
+          "width": 310,
+          "height": 670,
+          "artist": "brock",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/brockce/2.html"
+          }
+        },
+        {
           "at": 15,
           "file": "rackham-on-the-wings-of-the-wind.jpg",
           "title": "On the wings of the wind",
@@ -624,6 +747,19 @@
           "width": 488,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 6,
+          "file": "green-marleys-ghost.jpg",
+          "title": "Marley’s Ghost",
+          "alt": "Marley’s transparent ghost, hung with chains, stands over Scrooge and points. The furniture shows through him. Scrooge shrinks back in his armchair in a nightcap.",
+          "width": 712,
+          "height": 978,
+          "artist": "green",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/green/44.html"
+          }
         }
       ]
     },

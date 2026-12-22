@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { usePageTitle } from '../../app/usePageTitle';
 import { getStave, paragraphId, toc, type Illustration } from '../../content';
-import { ARTISTS } from '../../content/artists';
+import { ARTISTS, scanCredit } from '../../content/artists';
 import { useStaves } from '../../content/useStave';
 import './gallery.css';
 
@@ -36,7 +36,7 @@ export function GalleryPage() {
     <main id="main" className="page gallery" aria-busy={!ready}>
       <h1>Pictures</h1>
       <p className="intro">
-        Seven artists have drawn Scrooge here, from the first edition to 1915. Choose a picture to go to its
+        Eleven artists have drawn Scrooge here, from the first edition to 1924. Choose a picture to go to its
         place in the story, or see <Link to="/scenes">how they drew the same scenes</Link>.
       </p>
       {ready && (
@@ -82,8 +82,7 @@ export function GalleryPage() {
                         </Link>
                         {ill.scan && (
                           <a className="scan" href={ill.scan.url}>
-                            Scan: {ill.scan.by}
-                            {ill.scan.by !== 'The Victorian Web' && ', The Victorian Web'}
+                            {scanCredit(ill.scan)}
                             <span className="visually-hidden">: {ill.title}</span>
                           </a>
                         )}
