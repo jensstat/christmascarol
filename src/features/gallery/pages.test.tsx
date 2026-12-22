@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { findParagraph, getStave, toc } from '../../content';
-import { ARTISTS, yearOf } from '../../content/artists';
+import { ARTISTS, artistLine, yearOf } from '../../content/artists';
 import pages from '../../content/pages.json';
 import scenes from '../../content/scenes.json';
 import places from '../../content/places.json';
@@ -21,7 +21,7 @@ describe('galleriet', () => {
     expect(links).toHaveLength(total);
     for (const [, stave, id] of links) expect(findParagraph(Number(stave), id!), id).toBeDefined();
     for (const a of ARTISTS) {
-      const region = screen.getByRole('region', { name: `${a.name}, ${a.year}` });
+      const region = screen.getByRole('region', { name: artistLine(a) });
       expect(within(region).getAllByRole('img').length).toBeGreaterThan(0);
     }
   });

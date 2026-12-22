@@ -134,6 +134,30 @@
           "artist": "rackham"
         },
         {
+          "at": 2,
+          "file": "dore-bishopsgate-street.jpg",
+          "title": "Bishopsgate Street",
+          "alt": "A wood engraving. Shoppers and street sellers with barrows crowd the pavement outside the shops, below old gabled houses with tall bay windows.",
+          "width": 769,
+          "height": 989,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/29.html"
+          }
+        },
+        {
+          "at": 3,
+          "file": "boys-fleet-street.jpg",
+          "title": "St. Dunstan’s, Fleet Street",
+          "alt": "A coloured lithograph. The tall, lantern-topped tower of St. Dunstan’s stands over Fleet Street. Carts wait by a heap of paving stones where the street is being mended, and people pass on the pavement.",
+          "width": 714,
+          "height": 970,
+          "artist": "boys",
+          "inText": false
+        },
+        {
           "at": 4,
           "file": "green-christmas-morning.jpg",
           "title": "Carrying their dinners to the bakers’",
@@ -181,6 +205,20 @@
           "width": 494,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 14,
+          "file": "dore-over-london-by-rail.jpg",
+          "title": "Over London — by Rail",
+          "alt": "A wood engraving. Seen through the arch of a railway bridge, rows of small brick houses run away in a curve, each with its chimneys and a narrow back yard, while a train crosses a viaduct in the distance.",
+          "width": 990,
+          "height": 772,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/30.html"
+          }
         }
       ]
     },
@@ -519,6 +557,51 @@
       ],
       "illustrations": [
         {
+          "at": 0,
+          "file": "grimshaw-hampstead.jpg",
+          "title": "A View of Hampstead",
+          "alt": "An oil painting. A wet London street at nightfall under a full moon. The windows of the brick houses glow orange, a street lamp is lit, and a few dark figures make their way home.",
+          "width": 800,
+          "height": 462,
+          "artist": "grimshaw",
+          "year": 1882,
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "dore-london-bridge.jpg",
+          "title": "London Bridge",
+          "alt": "A wood engraving. A huge crowd of people, carts and omnibuses pours over London Bridge and down the steps to the river, with the Monument and a church tower behind.",
+          "width": 902,
+          "height": 921,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/7.html"
+          }
+        },
+        {
+          "at": 6,
+          "file": "grimshaw-nightfall-down-the-thames.jpg",
+          "title": "Nightfall down the Thames",
+          "alt": "An oil painting. Tall ships lie at anchor on a wide, still river, black against a green and gold night sky; the moon shines on the water, and the dome of St. Paul’s is faint in the distance.",
+          "width": 800,
+          "height": 512,
+          "artist": "grimshaw",
+          "inText": false
+        },
+        {
+          "at": 7,
+          "file": "melbye-eddystone-lighthouse.jpg",
+          "title": "Shipping off the Eddystone Lighthouse",
+          "alt": "An oil painting. A tall stone lighthouse stands alone on a rock with great waves breaking round its foot; sea-birds fly below dark clouds, and a sailing ship heels over in the storm.",
+          "width": 1280,
+          "height": 793,
+          "artist": "melbye",
+          "inText": false
+        },
+        {
           "at": 9,
           "file": "eytinge-over-the-sea.jpg",
           "title": "Over the Sea",
@@ -692,6 +775,28 @@
           "width": 493,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 0,
+          "file": "microcosm-hospital.jpg",
+          "title": "The Middlesex Hospital",
+          "alt": "A coloured aquatint. A long hospital ward with patients in curtained beds along both walls and a bare table in the middle; four visitors stand talking together in the light from the windows.",
+          "width": 1280,
+          "height": 950,
+          "artist": "microcosm",
+          "year": 1809,
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "grimshaw-southwark-bridge.jpg",
+          "title": "The Thames by Moonlight with Southwark Bridge",
+          "alt": "An oil painting. The moon breaks through heavy green clouds over the river. Barges with folded sails lie in the shadows, and St. Paul’s stands beyond the lamps on Southwark Bridge.",
+          "width": 1000,
+          "height": 585,
+          "artist": "grimshaw",
+          "year": 1884,
+          "inText": false
         }
       ]
     },

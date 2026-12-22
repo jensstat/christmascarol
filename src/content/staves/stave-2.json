@@ -31,6 +31,30 @@
       ],
       "illustrations": [
         {
+          "at": 0,
+          "file": "grimshaw-westminster.jpg",
+          "title": "Reflections on the Thames, Westminster",
+          "alt": "An oil painting. The moon lights a green night sky over the river. The clock tower at Westminster glows, lamps run along the embankment, and a woman with a dog looks out over the water.",
+          "width": 800,
+          "height": 475,
+          "artist": "grimshaw",
+          "inText": false
+        },
+        {
+          "at": 4,
+          "file": "dore-parliament-by-night.jpg",
+          "title": "The Houses of Parliament by Night",
+          "alt": "A wood engraving, almost black. A veiled moon hangs over the river, boats lie in the dark, and a line of small lights marks the bridge below the towers of Westminster.",
+          "width": 982,
+          "height": 425,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/9.html"
+          }
+        },
+        {
           "at": 7,
           "file": "manuscript-page-18.jpg",
           "title": "Page 18",
@@ -112,6 +136,17 @@
         "Scrooge said he knew it. And he sobbed."
       ],
       "illustrations": [
+        {
+          "at": 5,
+          "file": "grimshaw-snow-and-mist.jpg",
+          "title": "Snow and Mist",
+          "alt": "An oil painting in pale yellow and white. One small figure in a long cloak walks away along a snow-covered road, where footprints lead off into the mist.",
+          "width": 944,
+          "height": 600,
+          "artist": "grimshaw",
+          "year": 1892,
+          "inText": false
+        },
         {
           "at": 10,
           "file": "williams-you-recollect-the-way.jpg",

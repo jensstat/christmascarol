@@ -26,6 +26,20 @@
           "width": 494,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 3,
+          "file": "dore-st-pauls.jpg",
+          "title": "St. Paul’s from the Brewery Bridge",
+          "alt": "A wood engraving. The dome and towers of St. Paul’s rise pale against a cloudy sky, above a crowd of dark roofs, chimney stacks and iron footbridges.",
+          "width": 667,
+          "height": 897,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/25.html"
+          }
         }
       ]
     },
@@ -38,7 +52,22 @@
       "paragraphs": [
         "Scrooge never painted out Old Marley’s name. There it stood, years afterwards, above the warehouse door: Scrooge and Marley. The firm was known as Scrooge and Marley. Sometimes people new to the business called Scrooge Scrooge, and sometimes Marley, but he answered to both names. It was all the same to him."
       ],
-      "illustrations": []
+      "illustrations": [
+        {
+          "at": 0,
+          "file": "dore-pickle-herring-street.jpg",
+          "title": "Pickle Herring Street",
+          "alt": "A wood engraving. A street of tall warehouses by the Thames: bales swing from cranes, men lean out of the loading doors, and a cart piled high with sacks waits among the porters below.",
+          "width": 748,
+          "height": 990,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/12.html"
+          }
+        }
+      ]
     },
     {
       "id": "the-cold-within-him",
@@ -55,6 +84,16 @@
         "But what did Scrooge care! It was the very thing he liked. To edge his way along the crowded paths of life, warning all human sympathy to keep its distance, was what the knowing ones call “{nuts|nuts}” to Scrooge."
       ],
       "illustrations": [
+        {
+          "at": 0,
+          "file": "boys-mansion-house.jpg",
+          "title": "Mansion House, Cheapside",
+          "alt": "A lithograph. The heart of the City under a heavy sky: the pillars of the Mansion House on the left, a coach and people on foot crossing the open street, and church spires far down Cheapside.",
+          "width": 1400,
+          "height": 964,
+          "artist": "boys",
+          "inText": false
+        },
         {
           "at": 2,
           "file": "eytinge-scrooge-and-marleys.jpg",
@@ -291,6 +330,31 @@
           "scan": {
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/28.html"
+          }
+        },
+        {
+          "at": 8,
+          "file": "microcosm-workhouse.jpg",
+          "title": "Workhouse, St. James’s Parish",
+          "alt": "A coloured aquatint. A long, bare, dim room held up by posts, with rows of women in caps bent over their work; a few well-dressed visitors stand to the right, looking on.",
+          "width": 1280,
+          "height": 956,
+          "artist": "microcosm",
+          "year": 1810,
+          "inText": false
+        },
+        {
+          "at": 16,
+          "file": "dore-resting-on-the-bridge.jpg",
+          "title": "Resting on the Bridge",
+          "alt": "A wood engraving. Two barefoot mothers in shawls sit against the wall of a bridge at night, with sleeping babies and small children leaning on them.",
+          "width": 693,
+          "height": 936,
+          "artist": "dore",
+          "inText": false,
+          "scan": {
+            "by": "The Victorian Web",
+            "url": "https://victorianweb.org/art/illustration/dore/london/6.html"
           }
         }
       ]
@@ -703,6 +767,16 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/brockce/2.html"
           }
+        },
+        {
+          "at": 8,
+          "file": "microcosm-bank.jpg",
+          "title": "The Great Hall, Bank of England",
+          "alt": "A coloured aquatint. Men in tall hats and a few ladies cross a high, sunlit hall in the Bank of England, between long counters where the clerks sit writing.",
+          "width": 811,
+          "height": 613,
+          "artist": "microcosm",
+          "inText": false
         },
         {
           "at": 15,
