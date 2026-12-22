@@ -38,6 +38,32 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/49.html"
           }
+        },
+        {
+          "at": 5,
+          "file": "horsley-the-first-christmas-card.jpg",
+          "title": "The first Christmas card, 1843",
+          "alt": "A small hand-coloured card, framed by vines. A family raise their glasses above a pink banner with the words “A merry Christmas and a happy New Year to you”; at the sides, the poor are given food and clothes.",
+          "width": 1224,
+          "height": 761,
+          "artist": "others",
+          "by": "John Callcott Horsley",
+          "year": 1843,
+          "inText": false
+        },
+        {
+          "at": 7,
+          "file": "dawley-as-light-as-a-feather.jpg",
+          "title": "As light as a feather",
+          "alt": "A still from a silent film. Scrooge stands on the bedroom floor in his dressing-gown and laughs.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-as-light-as-a-feather.mp4",
+          "seconds": 15,
+          "year": 1910,
+          "inText": false
         }
       ]
     },
@@ -217,6 +243,20 @@
         "He went to church, and walked about the streets, and watched the people hurrying to and fro, and patted children on the head, and questioned beggars, and looked down into the kitchens of houses, and up to the windows, and found that everything could yield him pleasure. He had never dreamed that any walk — that anything — could give him so much happiness. In the afternoon he turned his steps towards his nephew’s house."
       ],
       "illustrations": [
+        {
+          "at": 2,
+          "file": "dawley-in-the-street.jpg",
+          "title": "Scrooge meets the gentlemen again",
+          "alt": "A still from a silent film. In a snowy street Scrooge stops the three gentlemen he turned away the day before.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-in-the-street.mp4",
+          "seconds": 15.1,
+          "year": 1910,
+          "inText": false
+        },
         {
           "at": 4,
           "file": "manuscript-page-64.jpg",

@@ -47,8 +47,8 @@
   container-type: size;
 }
 
-.show picture {
-  display: block;
+.show .frame {
+  position: relative;
   overflow: hidden;
   width: min(100cqw, 100cqh * var(--ratio));
   mask-image:
@@ -79,6 +79,31 @@
   }
 }
 
+/* Filmklippene ligger over stillbildet sitt. */
+.show video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Kopiene er farget hver på sin måte, i blått og brunt. */
+  filter: grayscale(1);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* Filmen fra 1901 har en svart kant rundt bildet. Stillbildene er beskåret på samme måte. */
+.show video.bordered {
+  inset: -6.9% auto auto -8.1%;
+  width: 116.3%;
+  height: 114.3%;
+  max-width: none;
+}
+
+.show video.ready {
+  opacity: 1;
+}
+
 /* Et utsnitt rundt punktet kameraet ser på (transform-origin settes i Show.tsx). */
 .show img.close {
   --from: 1.45;
@@ -100,8 +125,6 @@
   width: 12vw;
   height: 12vh;
   margin: -6vh 0 0 -6vw;
-  overflow: visible;
-  mask-image: none;
   filter: blur(6px);
   transform: scale(10);
   opacity: 0;
@@ -177,7 +200,7 @@
 }
 
 .show .card .end {
-  animation: appear 3s 4s ease-out backwards;
+  animation: appear 3s 2s ease-out backwards;
 }
 
 .show .flame {
@@ -194,7 +217,42 @@
 }
 
 .show .flame.out g {
-  animation: put-out 0.9s 2.5s ease-in forwards;
+  animation: put-out 0.6s 0.3s ease-in forwards;
+}
+
+.show .last-light {
+  display: grid;
+  justify-items: center;
+  gap: 1.5vmin;
+  animation: appear 1.5s 1.5s ease-out backwards;
+}
+
+.show .last-light button {
+  min-height: 48px;
+  padding: 0.3em 0.9em;
+  border: 1px solid #cdb78c;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(20px, 3.4vmin, 40px);
+}
+
+.show .last-light .breath {
+  border-color: transparent;
+  color: #cdb78c;
+  font-size: clamp(17px, 2.4vmin, 28px);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.show .last-light button:hover {
+  background: rgb(242 230 208 / 0.12);
+}
+
+.show .last-light p {
+  min-height: 1.5em;
+  font-size: clamp(15px, 1.9vmin, 24px);
 }
 
 .show .smoke {
@@ -206,7 +264,7 @@
 }
 
 .show .flame.out .smoke {
-  animation: smoke 5s 3.2s ease-out;
+  animation: smoke 5s 0.8s ease-out;
 }
 
 .show.paused .titles > div {
@@ -404,6 +462,22 @@
   max-width: 100%;
 }
 
+.show .artist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.show .artist select {
+  min-height: 44px;
+  padding: 0 0.5em;
+  border: 1px solid #a8977a;
+  border-radius: 6px;
+  background: #1c120c;
+  color: inherit;
+  font: inherit;
+}
+
 @media (max-width: 600px) {
   .show .show-bar {
     justify-content: space-between;
@@ -424,6 +498,10 @@
     order: 2;
     justify-content: center;
   }
+}
+
+.show:focus {
+  outline: none;
 }
 
 .show :focus-visible {

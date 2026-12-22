@@ -1,4 +1,6 @@
+import { existsSync } from 'node:fs';
 import { getAudio, getStave, loadStave, toc } from '../../content';
+import { STORYTELLERS } from '../../content/artists';
 import { flatten } from '../reader/flatten';
 import { captionAt, captions } from './captions';
 import { BELLS, bellTimes } from '../fire/bells';
@@ -45,6 +47,30 @@ describe('tekstene under bildene', () => {
         expect(s[0], p.id).toBeGreaterThanOrEqual(audio.starts[i]!);
         expect(s.at(-1), p.id).toBeLessThanOrEqual(audio.starts[i + 1] ?? audio.duration);
       });
+    });
+
+    it('lar filmklippene gå én gang, og lar ikke et stillestående klipp fylle resten', () => {
+      for (const s of shotsFor(getStave(number)!, audio)) {
+        if (!s.ill.film) continue;
+        expect(existsSync(`public/films/${s.ill.film}`), s.ill.film).toBe(true);
+        expect(s.close, s.key).toBe(false);
+        const over = s.end - s.start - s.ill.seconds!;
+        expect(over, s.key).toBeGreaterThan(-1);
+        expect(over, s.key).toBeLessThanOrEqual(5);
+      }
+    });
+
+    it('viser bare den valgte tegneren der tegneren har tegnet øyeblikket, uten hull', () => {
+      for (const artist of STORYTELLERS) {
+        const shots = shotsFor(getStave(number)!, audio, artist);
+        const own = getStave(number)!
+          .sections.flatMap((s) => s.illustrations ?? [])
+          .filter((i) => (i.artist ?? 'leech') === artist);
+        const shown = new Set(shots.map((s) => s.ill.file));
+        for (const ill of own) expect(shown).toContain(ill.file);
+        shots.forEach((s, i) => i > 0 && expect(s.start).toBeCloseTo(shots[i - 1]!.end, 3));
+        expect(shots.at(-1)!.end).toBeCloseTo(audio.duration, 3);
+      }
     });
 
     it('viser alle bildene, uten hull og ikke for lenge om gangen', () => {

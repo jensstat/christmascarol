@@ -1,4 +1,5 @@
 import type { Audio, Illustration, Stave } from '../../content';
+import type { ArtistKey } from '../../content/artists';
 import focus from './focus.json';
 
 /** Et punkt i bildet, i prosent fra venstre og fra toppen. */
@@ -35,8 +36,10 @@ export function pointsIn(file: string): Point[] {
 /**
  * Når hvert bilde vises. Et bilde kommer når avsnittet det hører til, leses, og står til det neste. Der
  * det går lenge, klippes det mellom hele bildet og utsnitt av det, som i en dokumentarfilm.
+ *
+ * Med `artist` vises bare den tegnerens bilder der tegneren har tegnet øyeblikket. Ellers vises de andres.
  */
-export function shotsFor(stave: Stave, audio: Audio): Shot[] {
+export function shotsFor(stave: Stave, audio: Audio, artist: ArtistKey | null = null): Shot[] {
   let first = 0;
   const groups: { start: number; ills: Illustration[] }[] = [];
   for (const section of stave.sections) {
@@ -49,19 +52,34 @@ export function shotsFor(stave: Stave, audio: Audio): Shot[] {
     }
     first += section.paragraphs.length;
   }
-  return groups.flatMap(({ start, ills }, g) => {
+  let previous: Illustration | undefined;
+  return groups.flatMap(({ start, ills: all }, g) => {
     const end = groups[g + 1]?.start ?? audio.duration;
-    const each = (end - start) / ills.length;
+    const own = all.filter((ill) => artist && (ill.artist ?? 'leech') === artist);
+    const ills = own.length ? own : [...all];
+    // Er det bare filmklipp her, og mer enn litt tid igjen, kommer forrige bilde tilbake etterpå.
+    const left = end - start - ills.reduce((sum, ill) => sum + (ill.seconds ?? Infinity), 0);
+    if (left > 5 && previous) ills.push(previous);
+    previous = ills.findLast((ill) => !ill.film) ?? previous;
+    // Filmklippene varer så lenge de varer. De andre deler resten av tiden.
+    const films = ills.filter((ill) => ill.seconds);
+    const fixed = films.reduce((sum, ill) => sum + ill.seconds!, 0);
+    const share = (end - start - fixed) / (ills.length - films.length);
+    let next = start;
     return ills.flatMap((ill, i) => {
-      const count = Math.max(1, Math.round(each / LENGTH));
+      const from = next;
+      const alone = films.length === ills.length && i === ills.length - 1;
+      const each = alone ? end - from : (ill.seconds ?? share);
+      next += each;
+      const count = ill.film ? 1 : Math.max(1, Math.round(each / LENGTH));
       const points = pointsIn(ill.file);
       return Array.from({ length: count }, (_, k) => {
         const view = k % (points.length + 1);
         return {
-          key: `${ill.file}-${k}`,
+          key: `${g}-${ill.file}-${k}`,
           ill,
-          start: start + i * each + (k * each) / count,
-          end: start + i * each + ((k + 1) * each) / count,
+          start: from + (k * each) / count,
+          end: from + ((k + 1) * each) / count,
           close: view > 0,
           point: points[Math.max(0, view - 1)] ?? [50, 40],
         };

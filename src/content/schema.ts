@@ -45,10 +45,18 @@ export const illustrationSchema = z.strictObject({
       'grimshaw',
       'melbye',
       'others',
+      'films',
     ])
     .optional(),
-  /** Navnet på kunstneren når `artist` er `others`. */
+  /** Navnet på kunstneren når `artist` er `others` eller `films`. */
   by: nonEmpty.optional(),
+  /** Et stumt klipp i public/films/. `file` er da et stillbilde fra klippet. */
+  film: z
+    .string()
+    .regex(/^[a-z0-9-]+\.mp4$/)
+    .optional(),
+  /** Så mange sekunder står bildet i lysbildeforestillingen. Uten feltet deler bildene tiden likt. */
+  seconds: z.number().positive().optional(),
   /** Når bildet kom ut, hvis det var et annet år enn tegnerens andre (se artists.ts). */
   year: z.number().int().optional(),
   /**

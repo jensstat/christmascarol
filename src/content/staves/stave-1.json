@@ -413,6 +413,20 @@
           "inText": false
         },
         {
+          "at": 13,
+          "file": "dawley-the-gentlemen.jpg",
+          "title": "The gentlemen and Scrooge",
+          "alt": "A still from a silent film. Three gentlemen lean over Scrooge at his desk and ask him for money; he turns them away.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-the-gentlemen.mp4",
+          "seconds": 14,
+          "year": 1910,
+          "inText": false
+        },
+        {
           "at": 16,
           "file": "dore-resting-on-the-bridge.jpg",
           "title": "Resting on the Bridge",
@@ -591,32 +605,6 @@
         },
         {
           "at": 0,
-          "file": "furniss-the-ghostly-knocker.jpg",
-          "title": "The Ghostly Knocker",
-          "alt": "A pen drawing. Scrooge, in his top hat and long coat, steps back from his door with his key held out, staring up at the knocker, which has become Marley’s huge, pale face with spectacles pushed up on its forehead. The sign beside the door reads “Scrooge and Marley”.",
-          "width": 521,
-          "height": 800,
-          "artist": "furniss",
-          "scan": {
-            "by": "Philip V. Allingham",
-            "url": "https://victorianweb.org/art/illustration/furniss/59.html"
-          }
-        },
-        {
-          "at": 0,
-          "file": "eytinge-marleys-face.jpg",
-          "title": "Marley’s Face",
-          "alt": "A wood engraving. On a dark night Scrooge, in hat and greatcoat with his umbrella under his arm, stands at his front door with the key in the lock and stares at the knocker, which has turned into Marley’s pale face glowing in the dark.",
-          "width": 482,
-          "height": 614,
-          "artist": "eytinge",
-          "scan": {
-            "by": "Philip V. Allingham",
-            "url": "https://victorianweb.org/art/illustration/eytinge/29.html"
-          }
-        },
-        {
-          "at": 0,
           "file": "green-scrooges-christmas-eve.jpg",
           "title": "His usual melancholy tavern",
           "alt": "Scrooge sits alone in a high-backed tavern settle, spectacles on his nose, reading a newspaper held up in one hand beside a small table with a white cloth.",
@@ -641,6 +629,60 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/green/49.html"
           },
+          "inText": false
+        },
+        {
+          "at": 2,
+          "file": "booth-marleys-face.jpg",
+          "title": "Marley’s face in the door",
+          "alt": "A still from a silent film. Scrooge, in a tall hat and a cape, throws up his hands: where the knocker was, a pale face looks out of the door.",
+          "width": 825,
+          "height": 610,
+          "artist": "films",
+          "by": "Film by Walter R. Booth",
+          "film": "booth-marleys-face.mp4",
+          "seconds": 13.8,
+          "year": 1901,
+          "inText": false
+        },
+        {
+          "at": 2,
+          "file": "eytinge-marleys-face.jpg",
+          "title": "Marley’s Face",
+          "alt": "A wood engraving. On a dark night Scrooge, in hat and greatcoat with his umbrella under his arm, stands at his front door with the key in the lock and stares at the knocker, which has turned into Marley’s pale face glowing in the dark.",
+          "width": 482,
+          "height": 614,
+          "artist": "eytinge",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/eytinge/29.html"
+          }
+        },
+        {
+          "at": 2,
+          "file": "furniss-the-ghostly-knocker.jpg",
+          "title": "The Ghostly Knocker",
+          "alt": "A pen drawing. Scrooge, in his top hat and long coat, steps back from his door with his key held out, staring up at the knocker, which has become Marley’s huge, pale face with spectacles pushed up on its forehead. The sign beside the door reads “Scrooge and Marley”.",
+          "width": 521,
+          "height": 800,
+          "artist": "furniss",
+          "scan": {
+            "by": "Philip V. Allingham",
+            "url": "https://victorianweb.org/art/illustration/furniss/59.html"
+          }
+        },
+        {
+          "at": 4,
+          "file": "booth-scrooge-goes-in.jpg",
+          "title": "Scrooge tries the knocker",
+          "alt": "A still from a silent film. Scrooge reaches out and touches the knocker, which is only a knocker again.",
+          "width": 825,
+          "height": 610,
+          "artist": "films",
+          "by": "Film by Walter R. Booth",
+          "film": "booth-scrooge-goes-in.mp4",
+          "seconds": 13,
+          "year": 1901,
           "inText": false
         }
       ]
@@ -669,6 +711,20 @@
           "height": 600,
           "artist": "rackham",
           "plate": true
+        },
+        {
+          "at": 2,
+          "file": "booth-the-nightcap.jpg",
+          "title": "Scrooge in his nightcap",
+          "alt": "A still from a silent film. Scrooge stands in his bedroom in a dressing-gown and a white nightcap, beside a small table.",
+          "width": 825,
+          "height": 610,
+          "artist": "films",
+          "by": "Film by Walter R. Booth",
+          "film": "booth-the-nightcap.mp4",
+          "seconds": 15.3,
+          "year": 1901,
+          "inText": false
         }
       ]
     },
@@ -680,6 +736,20 @@
         "Look at what the chain is made of: cash-boxes, keys, padlocks, ledgers, deeds and purses. Marley is wearing his life’s work."
       ],
       "illustrations": [
+        {
+          "at": 4,
+          "file": "booth-the-ghost-comes-in.jpg",
+          "title": "The Ghost comes in",
+          "alt": "A still from a silent film. A ghost in a long sheet lifts its arm towards Scrooge, who backs against the wall in his nightcap.",
+          "width": 825,
+          "height": 610,
+          "artist": "films",
+          "by": "Film by Walter R. Booth",
+          "film": "booth-the-ghost-comes-in.mp4",
+          "seconds": 11.5,
+          "year": 1901,
+          "inText": false
+        },
         {
           "at": 5,
           "file": "marleys-ghost.jpg",
@@ -787,6 +857,20 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/abbey/1.html"
           }
+        },
+        {
+          "at": 9,
+          "file": "dawley-marley-sits-down.jpg",
+          "title": "Marley sits down",
+          "alt": "A still from a silent film. Marley’s Ghost and Scrooge sit on each side of a tiled fireplace, below a tall clock.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-marley-sits-down.mp4",
+          "seconds": 14.4,
+          "year": 1910,
+          "inText": false
         },
         {
           "at": 17,

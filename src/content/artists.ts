@@ -121,6 +121,25 @@ export const ARTISTS: Artist[] = [
     name: 'Pictures from the same century',
     about: 'Single pictures by other artists, chosen because they fit the words being read.',
   },
+  {
+    key: 'films',
+    name: 'The first films',
+    about:
+      'Silent films from 1901 and 1910. In the lantern show they move; the 1901 one is the oldest film of the book that survives.',
+  },
+];
+
+/** De som har tegnet nok av fortellingen til at man kan følge én av dem gjennom forestillingen. */
+export const STORYTELLERS: ArtistKey[] = [
+  'leech',
+  'eytinge',
+  'barnard',
+  'brock',
+  'furniss',
+  'copping',
+  'green',
+  'keller',
+  'rackham',
 ];
 
 const byKey = new Map(ARTISTS.map((a) => [a.key, a]));

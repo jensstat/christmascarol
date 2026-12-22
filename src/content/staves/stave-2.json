@@ -105,6 +105,20 @@
             "by": "Halyna Kozar, E. J. Pratt Library, Victoria University",
             "url": "https://victorianweb.org/art/illustration/eytinge/32.html"
           }
+        },
+        {
+          "at": 8,
+          "file": "dawley-christmas-past.jpg",
+          "title": "The Ghost of Christmas Past",
+          "alt": "A still from a silent film. A tall, transparent spirit points, and in the air above Scrooge’s bed he sees himself as a boy with his sister.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-christmas-past.mp4",
+          "seconds": 14.6,
+          "year": 1910,
+          "inText": false
         }
       ]
     },
@@ -155,6 +169,21 @@
           "width": 414,
           "height": 635,
           "artist": "williams"
+        },
+        {
+          "at": 14,
+          "file": "spooner-the-magic-lantern.jpg",
+          "title": "The magic lantern",
+          "alt": "A coloured lithograph. A man with wild hair holds up a magic lantern in front of a large white sheet, and children in their best clothes crowd round the table and wait for the pictures.",
+          "width": 1058,
+          "height": 1400,
+          "artist": "others",
+          "by": "William Spooner",
+          "inText": false,
+          "scan": {
+            "by": "Wellcome Collection (CC BY 4.0)",
+            "url": "https://commons.wikimedia.org/wiki/File:Children_watching_a_magic_lantern_show._Coloured_transparenc_Wellcome_V0011231.jpg"
+          }
         }
       ]
     },
@@ -417,6 +446,20 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/33.html"
           }
+        },
+        {
+          "at": 14,
+          "file": "dawley-the-ball.jpg",
+          "title": "Scrooge watches the ball",
+          "alt": "A still from a silent film. Transparent dancers whirl through Scrooge’s bedroom, while he leans forward to see them.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-the-ball.mp4",
+          "seconds": 15.8,
+          "year": 1910,
+          "inText": false
         },
         {
           "at": 14,

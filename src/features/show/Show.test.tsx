@@ -42,11 +42,48 @@ it('styres med tastaturet og kan lukkes', async () => {
   expect(screen.queryByRole('dialog', { name: 'Lantern show' })).not.toBeInTheDocument();
 });
 
-it('slutter med «The End» etter siste stave', () => {
-  renderApp('/stave/5');
-  act(() => usePlayer.getState().setShow(true));
-  at(getAudio(5)!.starts.length - 1, 1);
-  expect(screen.getByRole('dialog', { name: 'Lantern show' })).toHaveTextContent('The End');
+describe('slutten på boka', () => {
+  const finish = () => {
+    renderApp('/stave/5');
+    act(() => usePlayer.getState().setShow(true));
+    at(getAudio(5)!.starts.length - 1, 1);
+    return within(screen.getByRole('dialog', { name: 'Lantern show' }));
+  };
+
+  it('lar leseren blåse ut lyset før «The End»', () => {
+    const show = finish();
+    expect(show.queryByText('The End')).not.toBeInTheDocument();
+    fireEvent.click(show.getByRole('button', { name: 'Blow out the candle' }));
+    expect(show.getByText('The End')).toBeInTheDocument();
+  });
+
+  it('slukker lyset av seg selv når ingen gjør noe', () => {
+    vi.useFakeTimers();
+    const show = finish();
+    act(() => vi.advanceTimersByTime(15_100));
+    expect(show.getByText('The End')).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('sier fra når mikrofonen ikke er tilgjengelig', async () => {
+    const getUserMedia = vi.fn().mockRejectedValue(new Error('nei'));
+    vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { mediaDevices: { getUserMedia } }));
+    const show = finish();
+    await act(async () => fireEvent.click(show.getByRole('button', { name: 'Use your own breath' })));
+    expect(show.getByRole('status')).toHaveTextContent('The microphone is not available');
+    expect(show.getByRole('button', { name: 'Blow out the candle' })).toBeInTheDocument();
+    vi.unstubAllGlobals();
+  });
+});
+
+it('viser helst bildene til tegneren man velger', async () => {
+  const { user } = renderApp('/stave/1');
+  await user.click(screen.getByRole('button', { name: 'Lantern show' }));
+  const show = within(screen.getByRole('dialog', { name: 'Lantern show' }));
+  await user.click(show.getByRole('button', { name: 'Sounds and pictures' }));
+  await user.selectOptions(show.getByRole('combobox', { name: 'Pictures by' }), 'Arthur Rackham');
+  expect(useSettings.getState().showArtist).toBe('rackham');
+  act(() => useSettings.getState().setShowArtist(null));
 });
 
 it('viser hvor man er, og kan spole og bytte stave', async () => {
@@ -72,7 +109,7 @@ it('har lydene av til man velger dem, og volumet kan justeres', async () => {
   const { user } = renderApp('/stave/1');
   await user.click(screen.getByRole('button', { name: 'Lantern show' }));
   const show = within(screen.getByRole('dialog', { name: 'Lantern show' }));
-  await user.click(show.getByRole('button', { name: 'Sounds in the room' }));
+  await user.click(show.getByRole('button', { name: 'Sounds and pictures' }));
   for (const name of ['Fire', 'Wind', 'Bells'])
     expect(show.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'false');
   await user.click(show.getByRole('button', { name: 'Wind' }));
@@ -91,7 +128,7 @@ it('skjuler alle kontrollene, også på pause og med lydpanelet åpent', () => {
   fireEvent.keyDown(el, { key: ' ' });
   act(() => usePlayer.getState().pause());
   expect(usePlayer.getState().playing).toBe(false);
-  fireEvent.click(show.getByRole('button', { name: 'Sounds in the room' }));
+  fireEvent.click(show.getByRole('button', { name: 'Sounds and pictures' }));
   expect(el).toHaveClass('awake');
   expect(show.getByRole('button', { name: 'Fire' })).toBeInTheDocument();
   act(() => vi.advanceTimersByTime(8100));
