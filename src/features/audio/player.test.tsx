@@ -118,6 +118,34 @@ describe('lydbok', () => {
     expect(usePlayer.getState()).toMatchObject({ playing: false, sleep: null });
   });
 
+  it('blir stående på slutten, og begynner forfra først når man trykker play', async () => {
+    vi.stubGlobal('Audio', FakeAudio);
+    renderApp('/stave/5');
+    const book = getAudio(5)!;
+    act(() => usePlayer.getState().play(book.starts.length - 1));
+    FakeAudio.last.currentTime = book.duration;
+    act(() => void FakeAudio.last.dispatchEvent(new Event('ended')));
+    expect(FakeAudio.last.currentTime).toBe(book.duration);
+    expect(usePlayer.getState()).toMatchObject({ index: book.starts.length - 1, fraction: 1 });
+    act(() => usePlayer.getState().play());
+    expect(FakeAudio.last.currentTime).toBe(book.starts[0]);
+  });
+
+  it('forestillingen begynner der oppleseren sier tittelen', () => {
+    // jsdom har ikke modale dialoger.
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
+    vi.stubGlobal('Audio', FakeAudio);
+    renderApp('/stave/1');
+    act(() => {
+      usePlayer.getState().setShow(true);
+      usePlayer.getState().play();
+    });
+    expect(FakeAudio.last.currentTime).toBe(audio.title);
+    act(() => usePlayer.getState().setShow(false));
+  });
+
   it('innsovningstimeren toner ut og stopper', async () => {
     vi.stubGlobal('Audio', FakeAudio);
     const { user } = renderApp();

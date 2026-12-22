@@ -80,12 +80,14 @@ export function useAudiobook(audio: Audio | undefined, ids: string[], onEnd: () 
     const el = ref.current;
     if (!audio || !el) return;
     let { index, fraction } = usePlayer.getState();
-    if (fraction >= 1 && index >= audio.starts.length - 1) {
-      // Ferdig med staven: start fra begynnelsen.
+    if (playing && fraction >= 1 && index >= audio.starts.length - 1) {
+      // Ferdig med staven, og leseren vil høre den igjen: start fra begynnelsen.
       index = 0;
       fraction = 0;
     }
-    const target = timeAt(audio, index, fraction);
+    // Forestillingen begynner med tittelen, som oppleseren sier rett før første avsnitt.
+    const title = usePlayer.getState().show && index === 0 && fraction === 0;
+    const target = title ? audio.title : timeAt(audio, index, fraction);
     const jump = () => {
       if (Math.abs(el.currentTime - target) > 0.75) el.currentTime = target;
     };

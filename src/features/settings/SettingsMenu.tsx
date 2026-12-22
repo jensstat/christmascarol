@@ -17,6 +17,7 @@ import { getAudio } from '../../content';
 import { useSystemDark } from '../../lib/useSystemDark';
 import { resolveTheme, useSettings, type FontSize, type Theme } from '../../store/settings';
 import { usePlayer, type Sleep } from '../../store/player';
+import { RoomVolume } from '../fire/RoomVolume';
 import { useFire } from '../fire/useFireSound';
 import { OfflineAudio } from '../offline/OfflineAudio';
 import './settings.css';
@@ -117,6 +118,7 @@ export function SettingsMenu() {
                   on={fire}
                   onChange={setFire}
                 />
+                {fire && <RoomVolume label="Fireside volume" />}
                 <SegmentedControl<'book' | 'stave' | 'time'>
                   label="The audiobook stops after"
                   value={sleep === null ? 'book' : sleep === 'stave' ? 'stave' : 'time'}

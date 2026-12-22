@@ -20,6 +20,8 @@ interface SettingsState {
   /** Talglyset som brenner ned gjennom staven. */
   candle: boolean;
   rate: Rate;
+  /** Peisen, vinden og klokkene, 0–1. */
+  roomVolume: number;
   setTheme: (theme: Theme) => void;
   setFontSize: (size: FontSize) => void;
   toggleNotes: () => void;
@@ -27,6 +29,7 @@ interface SettingsState {
   setReveal: (on: boolean) => void;
   setCandle: (on: boolean) => void;
   cycleRate: () => void;
+  setRoomVolume: (volume: number) => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -39,6 +42,7 @@ export const useSettings = create<SettingsState>()(
       reveal: false,
       candle: false,
       rate: 1,
+      roomVolume: 0.5,
       setTheme: (theme) => set({ theme }),
       setFontSize: (fontSize) => set({ fontSize }),
       toggleNotes: () => set((s) => ({ showNotes: !s.showNotes })),
@@ -46,6 +50,7 @@ export const useSettings = create<SettingsState>()(
       setReveal: (reveal) => set({ reveal }),
       setCandle: (candle) => set({ candle }),
       cycleRate: () => set((s) => ({ rate: RATES[(RATES.indexOf(s.rate) + 1) % RATES.length]! })),
+      setRoomVolume: (roomVolume) => set({ roomVolume }),
     }),
     { name: 'carol-settings', version: 1 },
   ),

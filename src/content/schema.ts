@@ -93,6 +93,8 @@ export const audioSchema = z.strictObject({
   src: z.url(),
   /** Lengde i sekunder */
   duration: z.number().positive(),
+  /** Når oppleseren begynner på tittelen («Stave one. Marley’s Ghost.»), like før første avsnitt. */
+  title: z.number().min(0),
   /** Starttid i sekunder for hvert avsnitt, i samme rekkefølge som i staven */
   starts: z.array(z.number().min(0)),
 });

@@ -1,7 +1,9 @@
 import { getAudio, getStave, loadStave, toc } from '../../content';
 import { flatten } from '../reader/flatten';
 import { captionAt, captions } from './captions';
-import { shotsFor } from './shots';
+import { BELLS, bellTimes } from '../fire/bells';
+import focus from './focus.json';
+import { pointsIn, shotsFor } from './shots';
 
 await Promise.all(toc.map((s) => loadStave(s.number)));
 const lines = import.meta.glob<number[][]>('../../content/lines/stave-*.json', {
@@ -56,5 +58,41 @@ describe('tekstene under bildene', () => {
       });
       expect(shots.at(-1)!.end).toBeCloseTo(audio.duration, 3);
     });
+
+    it('har valgt hva kameraet ser på i alle bildene som deles opp', () => {
+      const shots = shotsFor(getStave(number)!, audio);
+      for (const { ill } of shots.filter((s, i) => s.ill === shots[i - 1]?.ill))
+        expect(pointsIn(ill.file).length, ill.file).toBeGreaterThan(0);
+      // Aldri samme utsnitt to ganger på rad.
+      shots.forEach((s, i) => {
+        const before = shots[i - 1];
+        if (before?.ill === s.ill && before.close === s.close) expect(s.point).not.toEqual(before.point);
+      });
+    });
+
+    it('begynner med tittelen rett før første avsnitt', () => {
+      const before = audio.starts[0]! - audio.title;
+      expect(before).toBeGreaterThan(6);
+      expect(before).toBeLessThan(13);
+    });
+
+    it('vet når klokkene slår', () => {
+      const starts = lines[`../../content/lines/stave-${number}.json`]!;
+      const times = bellTimes(number, paragraphs, starts);
+      expect(times).toHaveLength(BELLS.filter((b) => b.stave === number).length);
+    });
   });
+});
+
+it('har bare utsnitt for bilder som finnes', () => {
+  const files = toc
+    .flatMap((s) => getStave(s.number)!.sections.flatMap((x) => x.illustrations ?? []))
+    .map((i) => i.file.replace('.jpg', ''));
+  for (const [file, points] of Object.entries(focus)) {
+    expect(files).toContain(file);
+    for (const n of points.flat()) {
+      expect(n).toBeGreaterThanOrEqual(0);
+      expect(n).toBeLessThanOrEqual(100);
+    }
+  }
 });

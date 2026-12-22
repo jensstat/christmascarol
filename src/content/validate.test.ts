@@ -60,6 +60,7 @@ describe('validateContent', () => {
         source: 'https://example.org/a',
         src: 'https://example.org/a.mp3',
         duration: 10,
+        title: 0,
         starts,
       });
     const base = { 'glossary.json': glossary, 'staves/stave-1.json': stave() };
