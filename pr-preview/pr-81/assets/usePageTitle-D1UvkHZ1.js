@@ -1,0 +1,1 @@
+import{G as e,W as t}from"./index-DMO5MB5V.js";var n=e(t(),1);function r(e){n.useEffect(()=>{document.title=`${e} · A Christmas Carol`,window.scrollTo(0,0)},[e])}export{r as t};
