@@ -1,0 +1,112 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+
+/** 60 sekunder stillhet, så testene ikke er avhengige av archive.org. */
+function silence(): Buffer {
+  const rate = 8000;
+  const data = Buffer.alloc(rate * 60, 128);
+  const head = Buffer.alloc(44);
+  head.write('RIFF', 0);
+  head.writeUInt32LE(36 + data.length, 4);
+  head.write('WAVEfmt ', 8);
+  head.writeUInt32LE(16, 16);
+  head.writeUInt16LE(1, 20);
+  head.writeUInt16LE(1, 22);
+  head.writeUInt32LE(rate, 24);
+  head.writeUInt32LE(rate, 28);
+  head.writeUInt16LE(1, 32);
+  head.writeUInt16LE(8, 34);
+  head.write('data', 36);
+  head.writeUInt32LE(data.length, 40);
+  return Buffer.concat([head, data]);
+}
+
+test.describe('lesing', () => {
+  test.use({ serviceWorkers: 'block' });
+
+  test.beforeEach(async ({ context }) => {
+    await context.route(/archive\.org/, (route) =>
+      route.fulfill({ contentType: 'audio/wav', body: silence() }),
+    );
+  });
+
+  test('begynner fra tittelsiden og går videre til neste stave', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Begin reading' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Marley’s Ghost' })).toBeVisible();
+    await page.getByRole('link', { name: /^The First of the Three Spirits →/ }).click();
+    await expect(page).toHaveURL(/\/stave\/2$/);
+  });
+
+  test('slår opp et ord og får fokus tilbake', async ({ page }) => {
+    await page.goto('/stave/1');
+    const word = page.getByRole('button', { name: 'ironmongery' });
+    await word.click();
+    await expect(page.getByRole('dialog')).toContainText('jernvarer');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(word).toBeFocused();
+  });
+
+  test('spiller av og markerer avsnittet', async ({ page }) => {
+    await page.goto('/stave/1');
+    await page.getByRole('button', { name: 'Play', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+    await expect(page.locator('#marley-was-dead-1')).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('husker stedet og bokmerket', async ({ page }) => {
+    await page.goto('/stave/2#fezziwigs-ball-6');
+    await page.getByRole('button', { name: 'Bookmark' }).click();
+    await expect(page.locator('#fezziwigs-ball-6').getByRole('img', { name: 'Bookmarked' })).toBeAttached();
+    await page.goto('/');
+    await expect(page.getByRole('region', { name: 'Bookmarks' }).getByRole('listitem')).toHaveCount(1);
+    await page.getByRole('link', { name: 'Continue reading' }).click();
+    await expect(page.locator('#fezziwigs-ball-6')).toBeInViewport();
+  });
+
+  test('søker og hopper mellom treff på tvers av staves', async ({ page }) => {
+    await page.goto('/search');
+    await page.getByRole('searchbox').fill('surplus population');
+    await page
+      .getByRole('region', { name: /Stave I:/ })
+      .getByRole('link')
+      .first()
+      .click();
+    await expect(page.locator('#are-there-no-prisons-19')).toBeInViewport();
+    await page.getByRole('button', { name: 'Next match' }).click();
+    await expect(page.locator('#tiny-tim-5')).toBeInViewport();
+  });
+
+  test('åpner et bilde fra galleriet på riktig sted', async ({ page }) => {
+    await page.goto('/pictures');
+    await page.getByRole('link', { name: /Mr\. Fezziwig’s Ball/ }).click();
+    await expect(page).toHaveURL(/\/stave\/2#fezziwigs-ball-/);
+  });
+
+  test('lager et bilde av et sitat', async ({ page }) => {
+    await page.goto('/stave/1');
+    await page.locator('#marley-was-dead-1').evaluate((p) => window.getSelection()!.selectAllChildren(p));
+    await page.getByRole('button', { name: 'Make a picture of this quote' }).click();
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download' }).click();
+    expect((await download).suggestedFilename()).toBe('a-christmas-carol.png');
+  });
+
+  for (const path of ['/', '/stave/1', '/pictures', '/london', '/search?q=ghost']) {
+    test(`${path}: ingen vannrett rulling og ingen axe-funn`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+    });
+  }
+});
+
+test('kan leses uten nett etter første besøk', async ({ page, context }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await context.setOffline(true);
+  await page.goto('/stave/3');
+  await expect(page.locator('.para').first()).toContainText('prodigiously tough snore');
+});
