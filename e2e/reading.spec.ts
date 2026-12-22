@@ -124,6 +124,26 @@ test.describe('lesing', () => {
     await expect(page).toHaveURL(/\/stave\/2$/);
   });
 
+  test('lysbildeforestillingen starter fra tittelsiden, følger lydboken og kan lukkes', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Lantern show' }).click();
+    await expect(page).toHaveURL(/\/stave\/1$/);
+    const show = page.getByRole('dialog', { name: 'Lantern show' });
+    await expect(show).toBeVisible();
+    await expect(show.getByRole('heading', { name: 'Marley’s Ghost' })).toBeVisible();
+    await expect(show.getByRole('button', { name: 'Pause' })).toBeVisible();
+    // Hopp til andre avsnitt: teksten og bildet som hører til, vises.
+    await page.keyboard.press('ArrowRight');
+    await expect(show.locator('.line')).toContainText('Mind!');
+    await expect(show.locator('.shot.on img')).toHaveAttribute('alt', /handwritten manuscript/);
+    expect((await new AxeBuilder({ page }).include('.show').analyze()).violations.map((v) => v.id)).toEqual(
+      [],
+    );
+    await show.getByRole('button', { name: 'Close the show' }).click();
+    await expect(show).toHaveCount(0);
+    await expect(page.locator('#marley-was-dead-2')).toHaveAttribute('aria-current', 'true');
+  });
+
   for (const path of ['/', '/stave/1', '/pictures', '/scenes', '/london', '/search?q=ghost']) {
     test(`${path}: ingen vannrett rulling og ingen axe-funn`, async ({ page }) => {
       await page.goto(path);

@@ -14,6 +14,7 @@ const paths = {
   listen: <path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />,
   bookmark: <path d="M7 4h10v16l-5-3.5L7 20z" />,
   search: <path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5" />,
+  screen: <path d="M3 4h18v12H3zM12 16v4M8 20h8" />,
   up: <path d="M6 15l6-6 6 6" />,
   down: <path d="M6 9l6 6 6-6" />,
   check: <path d="M5 12.5 10 17 19 7" />,
