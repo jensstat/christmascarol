@@ -28,7 +28,7 @@ describe('illustrasjonene', () => {
   });
 
   it('fra Victorian Web krediterer skanneren og lenker til siden sin', () => {
-    const vw = ['eytinge', 'abbey', 'barnard', 'furniss'];
+    const vw = ['eytinge', 'abbey', 'barnard', 'furniss', 'brock', 'copping', 'green'];
     for (const ill of staves.flatMap((st) => st.sections.flatMap((s) => s.illustrations ?? []))) {
       if (!vw.includes(ill.artist ?? 'leech')) continue;
       expect(ill.scan?.by, ill.file).toBeTruthy();

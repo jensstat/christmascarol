@@ -1,14 +1,13 @@
 import { Link } from 'react-router';
 import { usePageTitle } from '../../app/usePageTitle';
 import { getStave, toc } from '../../content';
-import { ARTISTS } from '../../content/artists';
+import { yearOf } from '../../content/artists';
 import scenes from '../../content/scenes.json';
 import { useStaves } from '../../content/useStave';
 import { Figure } from '../reader/Figure';
 import './scenes.css';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
-const YEAR = new Map(ARTISTS.map((a) => [a.key, a.year]));
 
 /** Scener som flere har tegnet, side om side i den rekkefølgen bildene kom ut. */
 export function ScenesPage() {
@@ -46,7 +45,7 @@ export function ScenesPage() {
                 const ratio = ill.width / ill.height;
                 return (
                   <li key={file} style={{ flexGrow: ratio, flexBasis: `${ratio * 17}rem` }}>
-                    <span className="year">{YEAR.get(ill.artist ?? 'leech')}</span>
+                    <span className="year">{yearOf(ill)}</span>
                     <Figure illustration={ill} />
                   </li>
                 );

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Icon } from '../../components/Icon';
 import type { Audio, Stave } from '../../content';
-import { credit } from '../../content/artists';
+import { credit, scanCredit } from '../../content/artists';
 import { usePlayer } from '../../store/player';
 import { timeAt } from '../audio/audiobook';
 import type { FlatParagraph } from '../reader/flatten';
@@ -158,8 +158,7 @@ export function Show({
               <>
                 {' · '}
                 <a href={shot.ill.scan.url} target="_blank" rel="noreferrer">
-                  Scan: {shot.ill.scan.by}
-                  {shot.ill.scan.by !== 'The Victorian Web' && ', The Victorian Web'}
+                  {scanCredit(shot.ill.scan)}
                 </a>
               </>
             )}

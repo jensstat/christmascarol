@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { Illustration } from '../../content';
-import { credit } from '../../content/artists';
+import { credit, scanCredit } from '../../content/artists';
 import { KnockerFace } from './KnockerFace';
 import './reader.css';
 
@@ -59,8 +59,7 @@ export function Figure({
         <span> · {credit(ill)}</span>
         {ill.scan && (
           <a className="fig-scan" href={ill.scan.url}>
-            Scan: {ill.scan.by}
-            {ill.scan.by !== 'The Victorian Web' && ', The Victorian Web'}
+            {scanCredit(ill.scan)}
             {/* Skiller lenkene fra hverandre i skjermleserens lenkeliste. */}
             <span className="visually-hidden">: {ill.title}</span>
           </a>
@@ -102,7 +101,7 @@ export function Figures({
   at: number;
   eager?: boolean;
 }) {
-  const here = illustrations?.filter((ill) => ill.at === at) ?? [];
+  const here = illustrations?.filter((ill) => ill.at === at && ill.inText !== false) ?? [];
   if (here.length === 0) return null;
   const cols = here.length === 1 ? 1 : here.length === 3 ? 3 : 2;
   return (

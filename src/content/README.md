@@ -71,11 +71,21 @@ tillatt uten å spørre, så lenge den som skannet bildet krediteres og bildet l
 av disse bildene feltet `scan` (`by` og `url`), og bildeteksten viser begge. Rene ornamenter og tittelsider er
 utelatt.
 
+C. E. Brock (1905), Harold Copping (1911 og 1924) og Charles Green (1912) er også fra The Victorian Web, på samme
+vilkår. Arthur I. Kellers åtte malerier (1914) er fra Internet Archive (`christmascarol14dick`, Boston Public
+Library). Brock døde i 1938, Copping i 1932, Green i 1898 og Keller i 1924, så alle er fri for opphavsrett i Norge.
+Trykte bildetekster, sidetall og rammer er beskåret bort. Bilder fra et annet år enn tegnerens andre har feltet `year`.
+
+**Ikke bruk** A. C. Michael (1911, døde trolig 1965) eller F. S. Coburn (1900, døde 1960). De er fri i USA, men
+fortsatt vernet i Norge.
+
 Sider fra Dickens’ eget manus (`manuscript-page-NN.jpg`, `"artist": "dickens"`) er fra faksimilen i Project
 Gutenberg (ebook 30368); manuset ligger i Morgan Library i New York. De står i seksjonene som ellers ikke har bilder,
 ved avsnittet der siden begynner (eller i starten av seksjonen når den ligger midt på en side).
 
-Når flere tegnere har tegnet samme øyeblikk, står bildene ved samme avsnitt (`at`) og vises side om side.
+Når flere tegnere har tegnet samme øyeblikk, står bildene ved samme avsnitt (`at`) og vises side om side. Er det flere
+enn teksten har plass til i margen, får noen `"inText": false`. De vises da bare i lysbildeforestillingen, galleriet og
+sammenligningene.
 
 Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
 
