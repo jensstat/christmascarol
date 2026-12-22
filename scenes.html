@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>One moment, many artists · A Christmas Carol</title>
+    <meta name="description" content="Marley’s Ghost, Fezziwig’s ball and sixteen other scenes from A Christmas Carol, each drawn by two to seven different artists." />
+    <link rel="canonical" href="https://jensstat.github.io/christmascarol/scenes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A Christmas Carol" />
+    <meta property="og:title" content="One moment, many artists · A Christmas Carol" />
+    <meta property="og:description" content="Marley’s Ghost, Fezziwig’s ball and sixteen other scenes from A Christmas Carol, each drawn by two to seven different artists." />
+    <meta property="og:url" content="https://jensstat.github.io/christmascarol/scenes" />
+    <meta property="og:image" content="https://jensstat.github.io/christmascarol/og/home.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mr. Fezziwig’s Ball, drawn by John Leech in 1843" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/christmascarol/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/christmascarol/icon-180.png" />
+    <link rel="manifest" href="/christmascarol/manifest.webmanifest" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <script>
+      // Temaet settes før siden tegnes, så den ikke blinker hvitt. Samme regel som resolveTheme.
+      try {
+        const saved = JSON.parse(localStorage.getItem('carol-settings') ?? '{}').state?.theme;
+        const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = saved ?? (dark ? 'red' : 'light');
+      } catch {}
+    </script>
+    <script type="module" crossorigin src="/christmascarol/assets/index-SJfrcwil.js"></script>
+    <link rel="stylesheet" crossorigin href="/christmascarol/assets/index-BQPIjaUH.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
