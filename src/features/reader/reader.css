@@ -484,20 +484,48 @@
   pointer-events: none;
 }
 
-.curtain > div {
+.curtain .run {
   position: absolute;
-  inset: 0;
-  background: var(--bg);
-  pointer-events: auto;
-  transition: transform 0.6s ease-out;
+  inset: 0 0 auto;
+  box-sizing: border-box;
+  height: calc(100% + 200vh);
 }
 
-.curtain > div::before {
+.curtain .veil {
+  position: sticky;
+  top: 65vh;
+  height: 200vh;
+  background: var(--bg);
+  pointer-events: auto;
+  transition: top 0.7s ease-out;
+}
+
+.curtain .veil::before {
   content: '';
   position: absolute;
   inset: auto 0 100%;
   height: 120px;
   background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+
+/* Lydboken: forhenget følger stemmen, ikke skjermen. Den melder seg omtrent fire ganger i sekundet. */
+.curtain .run.voice {
+  transition: padding-top 0.5s linear;
+}
+
+.curtain .run.voice .veil {
+  position: relative;
+  top: 0;
+  transition: none;
+}
+
+.curtain .run.open {
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.curtain .run.open .veil {
   pointer-events: none;
 }
 

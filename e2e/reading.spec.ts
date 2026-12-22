@@ -104,7 +104,8 @@ test.describe('lesing', () => {
     const covered = (id: string) =>
       page.evaluate((id) => {
         const p = document.getElementById(id)!.getBoundingClientRect();
-        return p.bottom > document.querySelector('.curtain > div')!.getBoundingClientRect().top;
+        if (document.querySelector('.curtain .open')) return false;
+        return p.bottom > document.querySelector('.curtain .veil')!.getBoundingClientRect().top;
       }, id);
     await page.goto('/stave/1');
     await expect(page.locator('.curtain')).toBeAttached();

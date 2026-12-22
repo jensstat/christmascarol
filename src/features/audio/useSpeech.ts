@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
-import { scrollIntoViewIfNeeded } from './scroll';
+import { followReading } from './scroll';
 import { pickVoice, sentences, speechSupported } from './speech';
 
 /**
@@ -23,7 +23,7 @@ export function useSpeech(paragraphs: { id: string; text: string }[], enabled = 
       const p = paragraphs[pi];
       if (!p) return finish();
       const list = sentences(p.text);
-      if (si === 0) scrollIntoViewIfNeeded(p.id);
+      followReading(p.id, si / list.length, si === 0);
       const u = new SpeechSynthesisUtterance(list[si]);
       const voice = pickVoice();
       if (voice) u.voice = voice;
