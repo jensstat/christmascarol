@@ -1,1 +1,0 @@
-import{R as e,z as t}from"./index-DO_FcT7V.js";var n=t(e(),1);function r(e){n.useEffect(()=>{document.title=`${e} · A Christmas Carol`,window.scrollTo(0,0)},[e])}export{r as t};
