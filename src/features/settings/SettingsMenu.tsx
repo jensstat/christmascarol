@@ -12,13 +12,19 @@ import {
 import { useState } from 'react';
 import { useMatch } from 'react-router';
 import { SegmentedControl } from '../../components/SegmentedControl';
+import { Switch } from '../../components/Switch';
 import { getAudio } from '../../content';
 import { useSystemDark } from '../../lib/useSystemDark';
 import { resolveTheme, useSettings, type FontSize, type Theme } from '../../store/settings';
+import { usePlayer, type Sleep } from '../../store/player';
+import { useFire } from '../fire/useFireSound';
 import { OfflineAudio } from '../offline/OfflineAudio';
 import './settings.css';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+
+const sleepFrom = (v: 'book' | 'stave' | 'time'): Sleep =>
+  v === 'book' ? null : v === 'stave' ? 'stave' : Date.now() + 30 * 60_000;
 
 export function SettingsMenu() {
   const [open, setOpen] = useState(false);
@@ -26,6 +32,9 @@ export function SettingsMenu() {
   const { setTheme, setFontSize, setWordHelp, setReveal, setCandle } = useSettings();
   const stave = Number(useMatch('/stave/:n')?.params.n);
   const audio = getAudio(stave);
+  const sleep = usePlayer((s) => s.sleep);
+  const setSleep = usePlayer((s) => s.setSleep);
+  const { on: fire, setOn: setFire } = useFire();
   const systemDark = useSystemDark();
   const { refs, floatingStyles, context } = useFloating({
     open,
@@ -84,18 +93,6 @@ export function SettingsMenu() {
                 { value: 'dark', label: 'Dark' },
               ]}
             />
-            <SegmentedControl<'on' | 'off'>
-              label="Word help"
-              value={wordHelp ? 'on' : 'off'}
-              onChange={(v) => setWordHelp(v === 'on')}
-              options={[
-                { value: 'on', label: 'On' },
-                { value: 'off', label: 'Off' },
-              ]}
-            />
-            <p className="set-note">
-              Underlined words give a modern meaning, a Norwegian translation and a little history.
-            </p>
             <SegmentedControl<'all' | 'reveal'>
               label="The text appears"
               value={reveal ? 'reveal' : 'all'}
@@ -105,15 +102,33 @@ export function SettingsMenu() {
                 { value: 'reveal', label: 'As you read' },
               ]}
             />
-            <SegmentedControl<'on' | 'off'>
-              label="A candle that burns down through the stave"
-              value={candle ? 'on' : 'off'}
-              onChange={(v) => setCandle(v === 'on')}
-              options={[
-                { value: 'on', label: 'On' },
-                { value: 'off', label: 'Off' },
-              ]}
+            <Switch
+              label="Word help"
+              note="Meanings and Norwegian translations for underlined words"
+              on={wordHelp}
+              onChange={setWordHelp}
             />
+            <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
+            {audio && (
+              <>
+                <Switch
+                  label="Fireside"
+                  note="The sound of a fire while you read"
+                  on={fire}
+                  onChange={setFire}
+                />
+                <SegmentedControl<'book' | 'stave' | 'time'>
+                  label="The audiobook stops after"
+                  value={sleep === null ? 'book' : sleep === 'stave' ? 'stave' : 'time'}
+                  onChange={(v) => setSleep(sleepFrom(v))}
+                  options={[
+                    { value: 'book', label: 'The book' },
+                    { value: 'stave', label: 'This stave' },
+                    { value: 'time', label: '30 minutes' },
+                  ]}
+                />
+              </>
+            )}
             {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
           </div>
         </FloatingFocusManager>

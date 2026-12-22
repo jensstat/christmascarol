@@ -37,7 +37,7 @@ export function GalleryPage() {
       <h1>Pictures</h1>
       <p className="intro">
         Seven artists have drawn Scrooge here, from the first edition to 1915. Choose a picture to go to its
-        place in the story.
+        place in the story, or see <Link to="/scenes">how they drew the same scenes</Link>.
       </p>
       {ready && (
         <>

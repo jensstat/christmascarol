@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import type { Illustration } from '../../content';
 import { credit } from '../../content/artists';
+import { KnockerFace } from './KnockerFace';
+import './reader.css';
 
 const dir = `${import.meta.env.BASE_URL}illustrations/`;
 
@@ -49,6 +51,7 @@ export function Figure({
       >
         {/* Knappens navn blir alt-teksten pluss «Enlarge», så beskrivelsen går ikke tapt. */}
         <Picture ill={ill} eager={eager} />
+        {ill.file === 'eytinge-marleys-face.jpg' && <KnockerFace src={dir + 'eytinge-marleys-face.avif'} />}
         <span className="visually-hidden">Enlarge</span>
       </button>
       <figcaption>

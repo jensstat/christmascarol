@@ -7,6 +7,7 @@ import type { FlatParagraph } from '../reader/flatten';
 import { formatTime, positionAt, timeAt } from './audiobook';
 import { speechSupported } from './speech';
 import { useAudiobook } from './useAudiobook';
+import { useListening } from './useListening';
 import { useSpeech } from './useSpeech';
 import './player.css';
 
@@ -15,13 +16,18 @@ interface Props {
   paragraphs: FlatParagraph[];
   /** Innlest lydbok. Uten den leser nettleseren høyt med syntetisk tale. */
   audio?: Audio;
+  /** Når staven er lest ferdig */
+  onEnd?: () => void;
 }
 
-export function Player({ staveLabel, paragraphs, audio }: Props) {
+const nothing = () => {};
+
+export function Player({ staveLabel, paragraphs, audio, onEnd = nothing }: Props) {
   const ids = useMemo(() => paragraphs.map((p) => p.id), [paragraphs]);
-  useAudiobook(audio, ids);
+  useAudiobook(audio, ids, onEnd);
+  useListening(audio, staveLabel);
   useSpeech(paragraphs, !audio);
-  const { index, playing, fraction, seek, play, pause, goTo } = usePlayer();
+  const { index, playing, fraction, seek, sleep, sleepLeft, play, pause, goTo } = usePlayer();
   const rate = useSettings((s) => s.rate);
   const cycleRate = useSettings((s) => s.cycleRate);
   const supported = audio !== undefined || speechSupported();
@@ -95,7 +101,13 @@ export function Player({ staveLabel, paragraphs, audio }: Props) {
               {audio ? (
                 <>
                   {formatTime(time)} / {formatTime(audio.duration)}
-                  <span className="by"> · Read by {audio.reader}</span>
+                  {sleep === 'stave' ? (
+                    <span> · stops after this stave</span>
+                  ) : sleep !== null ? (
+                    <span> · stops in {sleepLeft} min</span>
+                  ) : (
+                    <span className="by"> · Read by {audio.reader}</span>
+                  )}
                 </>
               ) : (
                 <>

@@ -29,6 +29,7 @@ describe('tilgjengelighet (axe)', () => {
 
   it.each([
     ['/pictures', 'Pictures'],
+    ['/scenes', 'One moment, many artists'],
     ['/london', 'Scrooge’s London'],
     ['/search?q=ghost', 'Search'],
   ])('%s har ingen funn', async (path, title) => {
