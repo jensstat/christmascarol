@@ -96,7 +96,24 @@ Bilder av London (og ett av et fyr) fyller lysbildeforestillingen der ingen har 
 - `grimshaw-*`: malerier av John Atkinson Grimshaw (1880–1892), fra Wikimedia Commons.
 - `melbye-*`: maleri tilskrevet Vilhelm Melbye, uten kjent årstall, fra Wikimedia Commons.
 - Enkeltbilder av andre kunstnere har `"artist": "others"` og navnet i `by`. De er fra Wikimedia Commons: Maclise,
-  Delacroix, Walker, du Maurier, Calderon, Hughes, Garrett (død 1929), R. D. Wilkie (død 1903; bildet er tilskrevet ham, ca. 1850), David Wilkie, Holl og Buss.
+  Delacroix, Walker, du Maurier, Calderon, Hughes, Garrett (død 1929), R. D. Wilkie (død 1903; bildet er tilskrevet ham, ca. 1850), David Wilkie, Holl, Buss
+  og Horsley (det første julekortet, 1843).
+- Barna i gruvene og på fabrikken (1843–44) og bildet av en lanterna magica er fra Wellcome Collection via Wikimedia
+  Commons, med lisensen CC BY 4.0. Derfor har de feltet `scan`.
+
+### Filmklipp
+
+Femten bilder har `"artist": "films"`. De er stillbilder, og feltet `film` peker til et stumt klipp i `public/films/` som
+spilles over stillbildet i lysbildeforestillingen. `seconds` er lengden på klippet. Er det bare et klipp ved avsnittet,
+kommer bildet som sto før, tilbake etterpå. Klippene lagres ikke for lesing uten nett; da vises stillbildet.
+
+- `booth-*`: _Scrooge, or, Marley’s Ghost_ (1901) av Walter R. Booth (død 1938), fra Internet Archive
+  (`silent-scrooge-or-marleys-ghost`). Kopien har en svart kant, som `show.css` skjuler.
+- `dawley-*`: _A Christmas Carol_ (Edison, 1910) av J. Searle Dawley (død 1949), fra Internet Archive
+  (`BillSpragueCollectionAChristmasCarolAsProducedBtThomasEdison`).
+
+Klippene er kopiert ut uten å komprimeres på nytt, så de må begynne på et nøkkelbilde. Stillbildene er fra Wikimedia
+Commons. Begge vises i sort-hvitt, fordi kopiene er farget i blått og brunt.
 
 Hvert bilde ligger som JPEG og AVIF med samme navn. Lag AVIF med `avifenc -q 45 -s 2 bilde.jpg bilde.avif`.
 

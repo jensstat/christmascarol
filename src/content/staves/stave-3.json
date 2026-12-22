@@ -55,6 +55,20 @@
           }
         },
         {
+          "at": 1,
+          "file": "dawley-christmas-present.jpg",
+          "title": "The Ghost of Christmas Present",
+          "alt": "A still from a silent film. Scrooge bows his head beside a huge, shining spirit, who sits with a torch in his hand.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-christmas-present.mp4",
+          "seconds": 9.9,
+          "year": 1910,
+          "inText": false
+        },
+        {
           "at": 3,
           "file": "eytinge-scrooges-christmas-visitors.jpg",
           "title": "Scrooge’s Christmas Visitors",
@@ -533,6 +547,20 @@
           }
         },
         {
+          "at": 5,
+          "file": "booth-the-toast.jpg",
+          "title": "To Mr. Scrooge!",
+          "alt": "A still from a silent film. The Cratchits lift their glasses under a sign that says “God bless us, every one”, while Scrooge and the Ghost look on.",
+          "width": 825,
+          "height": 610,
+          "artist": "films",
+          "by": "Film by Walter R. Booth",
+          "film": "booth-the-toast.mp4",
+          "seconds": 15.3,
+          "year": 1901,
+          "inText": false
+        },
+        {
           "at": 6,
           "file": "copping-tiny-tim.jpg",
           "title": "Tiny Tim with his crutch",
@@ -591,6 +619,22 @@
           "scan": {
             "by": "The Victorian Web",
             "url": "https://victorianweb.org/art/illustration/dore/london/7.html"
+          }
+        },
+        {
+          "at": 4,
+          "file": "children-in-the-mines.jpg",
+          "title": "Children in the mines",
+          "alt": "A wood engraving. In a low, dark tunnel a worker in a belt and chain bends double to drag a heavy tub of coal, and a boy pushes from behind.",
+          "width": 1064,
+          "height": 702,
+          "artist": "others",
+          "by": "Unknown artist",
+          "year": 1843,
+          "inText": false,
+          "scan": {
+            "by": "Wellcome Collection (CC BY 4.0)",
+            "url": "https://commons.wikimedia.org/wiki/File:Children_working_in_mines,_1843_Wellcome_L0008350.jpg"
           }
         },
         {
@@ -792,6 +836,18 @@
             "url": "https://victorianweb.org/art/illustration/copping/105.html"
           },
           "inText": false
+        },
+        {
+          "at": 2,
+          "file": "horsley-forfeits.jpg",
+          "title": "Forfeits",
+          "alt": "A painting. A family plays forfeits in a farmhouse: a man kneels and hides his face in a laughing woman’s lap while she holds something up behind his back.",
+          "width": 1200,
+          "height": 913,
+          "artist": "others",
+          "by": "John Callcott Horsley",
+          "year": 1887,
+          "inText": false
         }
       ]
     },
@@ -864,6 +920,38 @@
           "height": 525,
           "alt": "Two thin, ragged children, a boy and a girl, stand barefoot in a dark street at the feet of the pale, ghostly Spirit. Scrooge, in his nightcap, leans towards them with an open hand, shocked.",
           "plate": true
+        },
+        {
+          "at": 3,
+          "file": "children-in-the-mines-2.jpg",
+          "title": "Children in the narrow seam",
+          "alt": "A wood engraving. Two children crawl through a tunnel no higher than a kitchen table, one pulling and one pushing a loaded coal wagon.",
+          "width": 1076,
+          "height": 641,
+          "artist": "others",
+          "by": "Unknown artist",
+          "year": 1843,
+          "inText": false,
+          "scan": {
+            "by": "Wellcome Collection (CC BY 4.0)",
+            "url": "https://commons.wikimedia.org/wiki/File:Children_working_in_mines,_1843_Wellcome_L0008350.jpg"
+          }
+        },
+        {
+          "at": 5,
+          "file": "children-in-the-cotton-mill.jpg",
+          "title": "Children picking cotton in a factory",
+          "alt": "A wood engraving. Three boys and a woman stand at a long table in a factory and pull raw cotton apart; one of the boys can only just see over the edge.",
+          "width": 1254,
+          "height": 918,
+          "artist": "others",
+          "by": "Unknown artist",
+          "year": 1844,
+          "inText": false,
+          "scan": {
+            "by": "Wellcome Collection (CC BY 4.0)",
+            "url": "https://commons.wikimedia.org/wiki/File:Children_in_a_cotton_factory_%27picking_cotton%27,_1844_Wellcome_M0013539.jpg"
+          }
         },
         {
           "at": 5,

@@ -28,6 +28,20 @@
       "illustrations": [
         {
           "at": 0,
+          "file": "dawley-the-phantom.jpg",
+          "title": "The Ghost of Christmas Yet to Come",
+          "alt": "A still from a silent film. A tall figure under a long veil stands in the bedroom, and Scrooge stares up at it.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-the-phantom.mp4",
+          "seconds": 12,
+          "year": 1910,
+          "inText": false
+        },
+        {
+          "at": 0,
           "file": "dore-the-docks-night-scene.jpg",
           "title": "The Docks — Night Scene",
           "alt": "A wood engraving. A cold moon over a forest of masts. Outside a lit shed a dark crowd presses together, and a single bent figure hurries away across the empty ground.",
@@ -611,7 +625,7 @@
           }
         },
         {
-          "at": 14,
+          "at": 11,
           "file": "furniss-the-last-of-the-spirits.jpg",
           "title": "The Last of the Spirits",
           "alt": "A pen drawing. In a churchyard, the tall black Phantom points down at a gravestone with the name Ebenezer Scrooge carved on it. Scrooge kneels in his nightshirt beside it and covers his head with his hands.",
@@ -622,6 +636,20 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/furniss/63.html"
           }
+        },
+        {
+          "at": 14,
+          "file": "booth-the-gravestone.jpg",
+          "title": "Scrooge at his own grave",
+          "alt": "A still from a silent film. Scrooge kneels in the snow, and the Ghost points to a gravestone with the name Ebenezer Scrooge.",
+          "width": 825,
+          "height": 610,
+          "artist": "films",
+          "by": "Film by Walter R. Booth",
+          "film": "booth-the-gravestone.mp4",
+          "seconds": 9.3,
+          "year": 1901,
+          "inText": false
         },
         {
           "at": 14,
@@ -658,6 +686,20 @@
             "by": "Philip V. Allingham",
             "url": "https://victorianweb.org/art/illustration/eytinge/47.html"
           }
+        },
+        {
+          "at": 21,
+          "file": "dawley-good-spirit.jpg",
+          "title": "“Good Spirit!”",
+          "alt": "A still from a silent film. Scrooge kneels before the veiled spirit, and a gravestone with his name shines in the air.",
+          "width": 928,
+          "height": 696,
+          "artist": "films",
+          "by": "Film by J. Searle Dawley",
+          "film": "dawley-good-spirit.mp4",
+          "seconds": 11.1,
+          "year": 1910,
+          "inText": false
         },
         {
           "at": 23,

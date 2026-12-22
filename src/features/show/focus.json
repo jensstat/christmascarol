@@ -191,5 +191,49 @@
   "buss-the-wassail-bowl": [
     [52, 30],
     [65, 80]
+  ],
+  "horsley-the-first-christmas-card": [
+    [50, 30],
+    [50, 72],
+    [15, 40]
+  ],
+  "children-in-the-mines": [[30, 35]],
+  "children-in-the-mines-2": [[25, 60]],
+  "children-in-the-cotton-mill": [[40, 45]],
+  "horsley-forfeits": [[62, 45]],
+  "spooner-the-magic-lantern": [
+    [42, 45],
+    [65, 75]
+  ],
+  "booth-marleys-face": [[70, 35]],
+  "booth-scrooge-goes-in": [[60, 35]],
+  "booth-the-nightcap": [[80, 40]],
+  "booth-the-ghost-comes-in": [[40, 45]],
+  "dawley-the-gentlemen": [[58, 30]],
+  "dawley-marley-sits-down": [
+    [20, 70],
+    [72, 75]
+  ],
+  "dawley-christmas-past": [
+    [45, 48],
+    [75, 35]
+  ],
+  "dawley-the-ball": [[35, 50]],
+  "dawley-christmas-present": [[45, 30]],
+  "booth-the-toast": [
+    [35, 45],
+    [88, 45]
+  ],
+  "dawley-the-phantom": [[85, 30]],
+  "booth-the-gravestone": [[45, 75]],
+  "dawley-good-spirit": [
+    [15, 60],
+    [72, 75]
+  ],
+  "dawley-as-light-as-a-feather": [[35, 30]],
+  "dawley-in-the-street": [[60, 30]],
+  "furniss-the-ghostly-knocker": [
+    [75, 20],
+    [28, 55]
   ]
 }

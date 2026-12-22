@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import type { ArtistKey } from '../content/artists';
 
 export type Theme = 'light' | 'sepia' | 'red' | 'dark';
 export type FontSize = 'small' | 'medium' | 'large';
@@ -22,6 +23,8 @@ interface SettingsState {
   rate: Rate;
   /** Peisen, vinden og klokkene, 0–1. */
   roomVolume: number;
+  /** Tegneren man helst vil se i lysbildeforestillingen. null = alle. */
+  showArtist: ArtistKey | null;
   setTheme: (theme: Theme) => void;
   setFontSize: (size: FontSize) => void;
   toggleNotes: () => void;
@@ -30,6 +33,7 @@ interface SettingsState {
   setCandle: (on: boolean) => void;
   cycleRate: () => void;
   setRoomVolume: (volume: number) => void;
+  setShowArtist: (artist: ArtistKey | null) => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -43,6 +47,7 @@ export const useSettings = create<SettingsState>()(
       candle: false,
       rate: 1,
       roomVolume: 0.5,
+      showArtist: null,
       setTheme: (theme) => set({ theme }),
       setFontSize: (fontSize) => set({ fontSize }),
       toggleNotes: () => set((s) => ({ showNotes: !s.showNotes })),
@@ -51,6 +56,7 @@ export const useSettings = create<SettingsState>()(
       setCandle: (candle) => set({ candle }),
       cycleRate: () => set((s) => ({ rate: RATES[(RATES.indexOf(s.rate) + 1) % RATES.length]! })),
       setRoomVolume: (roomVolume) => set({ roomVolume }),
+      setShowArtist: (showArtist) => set({ showArtist }),
     }),
     { name: 'carol-settings', version: 1 },
   ),

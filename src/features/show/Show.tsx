@@ -2,11 +2,15 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import type { Audio, Stave } from '../../content';
 import { credit, scanCredit } from '../../content/artists';
 import { usePlayer } from '../../store/player';
+import { useSettings } from '../../store/settings';
 import { timeAt } from '../audio/audiobook';
 import type { FlatParagraph } from '../reader/flatten';
 import { captionAt, captions } from './captions';
 import { bellTimes } from '../fire/bells';
 import { useBells } from '../fire/useFireSound';
+import { Film } from './Film';
+import { Flame } from './Flame';
+import { LastLight } from './LastLight';
 import { closeShow } from './openShow';
 import { ShowBar } from './ShowBar';
 import { shotsFor } from './shots';
@@ -48,10 +52,10 @@ function useControls() {
     setAwake(false);
     setSounds(false);
   };
-  const wake = (open = sounds) => {
+  const wake = (open = sounds, ms = open ? 8000 : 4000) => {
     setAwake(true);
     clearTimeout(timer.current);
-    timer.current = setTimeout(hide, open ? 8000 : 4000);
+    timer.current = setTimeout(hide, ms);
   };
   useEffect(() => {
     timer.current = setTimeout(() => setAwake(false), 4000);
@@ -69,24 +73,13 @@ function useControls() {
     onMove: () => {
       if (performance.now() > quietUntil.current) wake();
     },
+    /** Mens listen over tegnere er åpen, merker vi ikke at musen rører seg. */
+    linger: () => wake(true, 20_000),
     setSounds: (open: boolean) => {
       setSounds(open);
       wake(open);
     },
   };
-}
-
-/** Flammen på tittelkortet. Den tennes når forestillingen begynner, og slukkes når boka er slutt. */
-function Flame({ out = false }: { out?: boolean }) {
-  return (
-    <svg className={out ? 'flame out' : 'flame'} viewBox="0 0 20 40" aria-hidden="true">
-      <path className="smoke" d="M10 26c-4-5 4-8 0-13s3-7 0-12" />
-      <g>
-        <path d="M10 0C16 12 19 18 19 26a9 9 0 0 1-18 0C1 18 4 12 10 0Z" fill="#e9a23b" />
-        <path d="M10 16c3 6 4.5 8 4.5 12a4.5 4.5 0 0 1-9 0c0-4 1.5-6 4.5-12Z" fill="#fbe7ae" />
-      </g>
-    </svg>
-  );
 }
 
 /**
@@ -104,10 +97,11 @@ export function Show({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { index, fraction, playing, play, pause, goTo } = usePlayer();
-  const { awake, sounds, wake, toggle, onMove, setSounds } = useControls();
+  const { awake, sounds, wake, linger, toggle, onMove, setSounds } = useControls();
   /** Om knappene var framme da fingeren eller musen ble trykket ned. */
   const wasAwake = useRef(true);
-  const shots = useMemo(() => shotsFor(stave, audio), [stave, audio]);
+  const artist = useSettings((s) => s.showArtist);
+  const shots = useMemo(() => shotsFor(stave, audio, artist), [stave, audio, artist]);
   const lines = useLines(stave.number);
 
   useEffect(() => {
@@ -120,6 +114,12 @@ export function Show({
     document.addEventListener('fullscreenchange', onFullscreen);
     return () => document.removeEventListener('fullscreenchange', onFullscreen);
   }, []);
+
+  // Når knappen man brukte forsvinner, må dialogen ta over fokus. Ellers slutter tastene å virke.
+  const keepFocus = () => {
+    if (document.activeElement === document.body) dialog.current?.focus();
+  };
+  useEffect(keepFocus, [sounds]);
 
   const last = paragraphs.length - 1;
   const time = timeAt(audio, index, Math.min(fraction, 1));
@@ -135,13 +135,18 @@ export function Show({
   useBells(bells, time);
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    const choosing = !!(e.target as Element).closest('select');
+    if (e.key.toLowerCase() === 'h' && !choosing && !e.metaKey && !e.ctrlKey && !e.altKey) {
       toggle();
       return;
     }
     wake();
     // Skyveknappene bruker piltastene selv.
-    if ((e.target as Element).closest('input') && e.key !== ' ') return;
+    if (
+      (e.target as Element).closest('input, select') &&
+      !(e.key === ' ' && (e.target as Element).closest('input'))
+    )
+      return;
     if (e.key === 'ArrowRight') goTo(Math.min(last, index + 1));
     else if (e.key === 'ArrowLeft') goTo(Math.max(0, index - 1));
     else if (e.key === ' ' && !(e.target as Element).closest('button, a')) (playing ? pause : play)();
@@ -154,6 +159,7 @@ export function Show({
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <dialog
       ref={dialog}
+      tabIndex={-1}
       className={`show${awake ? ' awake' : ''}${playing ? '' : ' paused'}`}
       aria-label="Lantern show"
       onCancel={(e) => {
@@ -168,7 +174,7 @@ export function Show({
       }}
       // Et trykk på bildet skjuler knappene. Var de borte, henter trykket dem fram.
       onClick={(e) => {
-        if (wasAwake.current && !(e.target as Element).closest('.show-bar, a')) toggle();
+        if (wasAwake.current && !(e.target as Element).closest('.show-bar, a, button')) toggle();
       }}
     >
       {/* Et svakt skjær av bildet ut i rommet, så det ikke står alene i alt det svarte. */}
@@ -182,12 +188,12 @@ export function Show({
       </div>
       <div className="screen">
         <div className={`card${shot ? '' : ' on'}`}>
-          {ended ? (
+          {ended && stave.number === 5 ? (
+            <LastLight onOut={keepFocus} />
+          ) : ended ? (
             <>
               <Flame out />
-              <p className="end">
-                {stave.number === 5 ? 'The End' : `End of Stave ${WORDS[stave.number - 1]}`}
-              </p>
+              <p className="end">End of Stave {WORDS[stave.number - 1]}</p>
             </>
           ) : (
             <>
@@ -210,7 +216,8 @@ export function Show({
         {/* Forrige og neste er med, så de kan tone over i hverandre. */}
         {shots.slice(Math.max(0, now - 1), now + 2).map((s) => (
           <div key={s.key} className={`shot${s === shot ? ' on' : ''}`} aria-hidden={s !== shot}>
-            <picture
+            <div
+              className="frame"
               style={
                 {
                   aspectRatio: `${s.ill.width} / ${s.ill.height}`,
@@ -218,17 +225,22 @@ export function Show({
                 } as object
               }
             >
-              <source srcSet={dir + s.ill.file.replace(/\.jpg$/, '.avif')} type="image/avif" />
-              <img
-                src={dir + s.ill.file}
-                alt={s.ill.alt}
-                className={s.close ? 'close' : ''}
-                style={{
-                  animationDuration: `${s.end - s.start + 4}s`,
-                  transformOrigin: `${s.point[0]}% ${s.point[1]}%`,
-                }}
-              />
-            </picture>
+              <picture>
+                <source srcSet={dir + s.ill.file.replace(/\.jpg$/, '.avif')} type="image/avif" />
+                <img
+                  src={dir + s.ill.file}
+                  alt={s.ill.alt}
+                  className={s.close ? 'close' : ''}
+                  style={{
+                    animationDuration: `${s.end - s.start + 4}s`,
+                    transformOrigin: `${s.point[0]}% ${s.point[1]}%`,
+                  }}
+                />
+              </picture>
+              {s.ill.film && (
+                <Film file={s.ill.film} on={s === shot} playing={playing} time={time - s.start} />
+              )}
+            </div>
           </div>
         ))}
       </div>
@@ -256,6 +268,8 @@ export function Show({
         time={ended ? audio.duration : time}
         sounds={sounds}
         setSounds={setSounds}
+        onChoosing={linger}
+        onChosen={() => wake()}
       />
     </dialog>
   );

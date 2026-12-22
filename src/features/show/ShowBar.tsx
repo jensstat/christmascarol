@@ -1,7 +1,9 @@
 import { useNavigate } from 'react-router';
 import { Icon } from '../../components/Icon';
 import { toc, type Audio } from '../../content';
+import { ARTISTS, STORYTELLERS, type ArtistKey } from '../../content/artists';
 import { usePlayer } from '../../store/player';
+import { useSettings } from '../../store/settings';
 import { formatTime, positionAt } from '../audio/audiobook';
 import { RoomVolume } from '../fire/RoomVolume';
 import { useFire } from '../fire/useFireSound';
@@ -22,6 +24,8 @@ export function ShowBar({
   time,
   sounds,
   setSounds,
+  onChoosing,
+  onChosen,
 }: {
   stave: number;
   audio: Audio;
@@ -29,10 +33,13 @@ export function ShowBar({
   /** Om panelet med lydene er åpent. */
   sounds: boolean;
   setSounds: (open: boolean) => void;
+  onChoosing: () => void;
+  onChosen: () => void;
 }) {
   const { playing, play, pause, goTo, continueWith } = usePlayer();
   const navigate = useNavigate();
   const room = useFire();
+  const { showArtist, setShowArtist } = useSettings();
 
   const open = (n: number) => {
     if (n === stave) {
@@ -83,7 +90,7 @@ export function ShowBar({
       </div>
       <button
         type="button"
-        aria-label="Sounds in the room"
+        aria-label="Sounds and pictures"
         aria-expanded={sounds}
         onClick={() => setSounds(!sounds)}
       >
@@ -93,7 +100,7 @@ export function ShowBar({
         <Icon name="cross" size={24} />
       </button>
       {sounds && (
-        <div className="sounds" role="group" aria-label="Sounds in the room">
+        <div className="sounds" role="group" aria-label="Sounds and pictures">
           <button type="button" aria-pressed={room.on} onClick={() => room.setOn(!room.on)}>
             Fire
           </button>
@@ -104,6 +111,28 @@ export function ShowBar({
             Bells
           </button>
           <RoomVolume label="Volume" />
+          <label className="artist">
+            <span>Pictures by</span>
+            <select
+              value={showArtist ?? ''}
+              onFocus={onChoosing}
+              onPointerDown={(e) => {
+                e.stopPropagation();
+                onChoosing();
+              }}
+              onChange={(e) => {
+                setShowArtist((e.target.value || null) as ArtistKey | null);
+                onChosen();
+              }}
+            >
+              <option value="">everyone</option>
+              {ARTISTS.filter((a) => STORYTELLERS.includes(a.key)).map((a) => (
+                <option key={a.key} value={a.key}>
+                  {a.name}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       )}
     </div>
