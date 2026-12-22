@@ -44,8 +44,11 @@ export const illustrationSchema = z.strictObject({
       'dore',
       'grimshaw',
       'melbye',
+      'others',
     ])
     .optional(),
+  /** Navnet på kunstneren når `artist` er `others`. */
+  by: nonEmpty.optional(),
   /** Når bildet kom ut, hvis det var et annet år enn tegnerens andre (se artists.ts). */
   year: z.number().int().optional(),
   /**

@@ -116,6 +116,11 @@ export const ARTISTS: Artist[] = [
     name: 'Vilhelm Melbye',
     about: 'A Danish painter of the sea. The picture is thought to be his; the date is not known.',
   },
+  {
+    key: 'others',
+    name: 'Pictures from the same century',
+    about: 'Single pictures by other artists, chosen because they fit the words being read.',
+  },
 ];
 
 const byKey = new Map(ARTISTS.map((a) => [a.key, a]));
@@ -126,7 +131,7 @@ export function artistLine({ name, year }: Pick<Artist, 'name' | 'year'>): strin
 }
 
 export function credit(ill: Illustration): string {
-  return artistLine({ name: byKey.get(ill.artist ?? 'leech')!.name, year: yearOf(ill) });
+  return artistLine({ name: ill.by ?? byKey.get(ill.artist ?? 'leech')!.name, year: yearOf(ill) });
 }
 
 export function yearOf(ill: Illustration): number | undefined {

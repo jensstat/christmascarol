@@ -448,6 +448,17 @@
           "width": 487,
           "height": 265,
           "artist": "dickens"
+        },
+        {
+          "at": 1,
+          "file": "buss-the-wassail-bowl.jpg",
+          "title": "Christmas: the wassail bowl",
+          "alt": "A steel engraving. Old Christmas, white-bearded and crowned with holly, sits enthroned above a steaming bowl of punch, with music, feasting and games all round him.",
+          "width": 1122,
+          "height": 916,
+          "artist": "others",
+          "by": "Robert William Buss",
+          "inText": false
         }
       ]
     }

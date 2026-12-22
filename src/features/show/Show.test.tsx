@@ -26,7 +26,7 @@ it('viser tittelen først, så bildet og teksten som hører til avsnittet', asyn
   expect(show.querySelector('.line')).toHaveTextContent(/^Mind! I don’t mean to say/);
   expect(show.querySelector('.shot.on img')).toHaveAttribute(
     'src',
-    expect.stringContaining('manuscript-page-01'),
+    expect.stringContaining('maclise-charles-dickens'),
   );
 });
 

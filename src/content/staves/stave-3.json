@@ -485,6 +485,18 @@
           "width": 491,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 1,
+          "file": "holl-hush.jpg",
+          "title": "Hush!",
+          "alt": "A painting. In a dark, poor kitchen a mother sits with her chin on her hand and watches over a sick child in a cradle; a small girl stands quite still beside it.",
+          "width": 1188,
+          "height": 891,
+          "artist": "others",
+          "by": "Frank Holl",
+          "year": 1877,
+          "inText": false
         }
       ]
     },
@@ -654,6 +666,17 @@
           "width": 493,
           "height": 600,
           "artist": "dickens"
+        },
+        {
+          "at": 7,
+          "file": "garrett-snapdragon.jpg",
+          "title": "Snapdragon",
+          "alt": "A wood engraving. A laughing family leans in over a bowl of burning brandy to snatch raisins from the flames, their faces lit from below; a large dog looks on.",
+          "width": 1259,
+          "height": 998,
+          "artist": "others",
+          "by": "Edmund H. Garrett",
+          "inText": false
         }
       ]
     },
@@ -682,6 +705,30 @@
         "Uncle Scrooge had imperceptibly become so gay and light of heart, that he would have pledged the unconscious company in return, and thanked them in an inaudible speech, if the Ghost had given him time. But the whole scene passed off in the breath of the last word spoken by his nephew; and he and the Spirit were again upon their travels."
       ],
       "illustrations": [
+        {
+          "at": 0,
+          "file": "rd-wilkie-the-christmas-party.jpg",
+          "title": "The Christmas party",
+          "alt": "A painting. A big, dark room full of people on Christmas night: a couple dance in the middle, children tumble on the floor, and old people sit by a blazing fire.",
+          "width": 784,
+          "height": 436,
+          "artist": "others",
+          "by": "Robert David Wilkie",
+          "year": 1850,
+          "inText": false
+        },
+        {
+          "at": 1,
+          "file": "wilkie-blind-mans-buff.jpg",
+          "title": "Blind man’s buff",
+          "alt": "A painting. A blindfolded young man gropes forward with both arms out, while the others duck, crawl and tumble over one another to get away.",
+          "width": 1200,
+          "height": 784,
+          "artist": "others",
+          "by": "David Wilkie",
+          "year": 1811,
+          "inText": false
+        },
         {
           "at": 1,
           "file": "rackham-the-plump-sister.jpg",

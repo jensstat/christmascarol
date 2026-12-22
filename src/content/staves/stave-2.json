@@ -546,6 +546,30 @@
       ],
       "illustrations": [
         {
+          "at": 2,
+          "file": "calderon-broken-vows.jpg",
+          "title": "Broken vows",
+          "alt": "A painting. A young woman in black leans against an ivy-covered wall with her eyes closed and a hand to her heart; through the fence behind her you glimpse the man she loves with someone else.",
+          "width": 1039,
+          "height": 1400,
+          "artist": "others",
+          "by": "Philip Hermogenes Calderon",
+          "year": 1856,
+          "inText": false
+        },
+        {
+          "at": 11,
+          "file": "hughes-the-long-engagement.jpg",
+          "title": "The long engagement",
+          "alt": "A painting. A couple hold hands under a tree. She looks up at him; he looks away into the branches. Ivy has grown over the name once carved in the bark.",
+          "width": 689,
+          "height": 1400,
+          "artist": "others",
+          "by": "Arthur Hughes",
+          "year": 1859,
+          "inText": false
+        },
+        {
           "at": 19,
           "file": "keller-i-release-you.jpg",
           "title": "I release you",
