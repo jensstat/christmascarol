@@ -6,7 +6,7 @@ describe('ordliste-popover', () => {
     const { user } = renderApp();
     await user.click(screen.getAllByRole('button', { name: 'door-nail' })[0]!);
     const dialog = screen.getByRole('dialog', { name: 'door-nail' });
-    expect(within(dialog).getByText('steindød (dead as a door-nail)')).toHaveAttribute('lang', 'no');
+    expect(within(dialog).getByText('dørspiker («steindød»)')).toHaveAttribute('lang', 'no');
     expect(dialog).toHaveTextContent('A large-headed nail');
     expect(dialog).toHaveTextContent('already an old saying');
   });

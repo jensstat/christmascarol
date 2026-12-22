@@ -7,7 +7,7 @@
   },
   "door-nail": {
     "term": "door-nail",
-    "no": "steindød (dead as a door-nail)",
+    "no": "dørspiker («steindød»)",
     "definition": "A large-headed nail hammered into old wooden doors.",
     "context": "“Dead as a door-nail” was already an old saying in the 1300s. Dickens plays with it: what makes a nail especially dead?"
   },
@@ -25,7 +25,7 @@
   },
   "executor": {
     "term": "executor",
-    "no": "bobestyrer",
+    "no": "testamentfullbyrder, bobestyrer",
     "definition": "The person named in a will to carry out its instructions.",
     "context": "The list (executor, administrator, assign, legatee) is legal jargon: Scrooge is everything to Marley on paper, and nothing more."
   },
@@ -49,7 +49,7 @@
   },
   "st-pauls": {
     "term": "Saint Paul’s Churchyard",
-    "no": "St Paul’s-kirkegården",
+    "no": "plassen rundt St. Paul’s-katedralen",
     "definition": "The busy, windy area around St Paul’s Cathedral in the City of London.",
     "context": "A very ordinary place — a middle-aged man walking there at night would be nothing special unless he were a ghost."
   },
@@ -169,7 +169,7 @@
   },
   "union-workhouses": {
     "term": "Union workhouses",
-    "no": "fattighus",
+    "no": "arbeidshus, fattighus",
     "definition": "Institutions where the poor had to live and work in exchange for food and shelter.",
     "context": "After the 1834 Poor Law, parishes joined in “Unions” to run workhouses. Families were split up and conditions were deliberately harsh."
   },
@@ -253,7 +253,7 @@
   },
   "fain": {
     "term": "fain",
-    "no": "nødt til",
+    "no": "nødt til, glad for å",
     "definition": "Old word: obliged, or glad, to do something.",
     "context": "Even Scrooge must feel his way in the dark yard."
   },
@@ -271,7 +271,7 @@
   },
   "coach-and-six": {
     "term": "drive a coach-and-six through",
-    "no": "kjøre med seks hester gjennom",
+    "no": "kjøre tvers gjennom med seks hester",
     "definition": "To find a huge loophole in a law.",
     "context": "An old saying about badly written Acts of Parliament. Dickens jokes that the staircase is wide enough for a hearse."
   },
@@ -289,7 +289,7 @@
   },
   "hob": {
     "term": "hob",
-    "no": "kokeplate ved peisen",
+    "no": "hylle ved ildstedet (til kjeler)",
     "definition": "A shelf beside a fireplace for keeping a pan warm.",
     "context": "Scrooge’s supper waits on the hob of his tiny fire."
   },
@@ -355,7 +355,7 @@
   },
   "the-ward": {
     "term": "the Ward",
-    "no": "bydelens vakthold",
+    "no": "bydelen og vaktene der",
     "definition": "The local district of the City and its officials.",
     "context": "A joke: the ghost is so noisy that the neighbourhood could take it to court for disturbing the peace."
   },
@@ -379,7 +379,7 @@
   },
   "dirge": {
     "term": "dirge",
-    "no": "sorgsang",
+    "no": "sørgesang",
     "definition": "A slow, sad song for the dead.",
     "context": "Marley joins the ghosts outside in a song of regret."
   },
@@ -397,13 +397,13 @@
   },
   "us-security": {
     "term": "United States’ security",
-    "no": "verdiløst verdipapir",
+    "no": "amerikansk statspapir (regnet som verdiløst)",
     "definition": "A bond from an American state.",
     "context": "Several US states stopped paying their debts around 1840, so their bonds were a byword for worthless paper."
   },
   "half-recumbent": {
     "term": "half-recumbent",
-    "no": "halvt liggende",
+    "no": "halvliggende",
     "definition": "Half lying down, half sitting up.",
     "context": "Scrooge half sits up in bed to face the visitor."
   },
@@ -487,7 +487,7 @@
   },
   "postboy": {
     "term": "postboy",
-    "no": "postgutt, kusk",
+    "no": "postiljong (rir på en av hestene)",
     "definition": "The driver who rides one of the horses pulling a coach.",
     "context": "He has tasted the schoolmaster’s wine before and would rather not."
   },
@@ -523,7 +523,7 @@
   },
   "jack-robinson": {
     "term": "before you can say Jack Robinson",
-    "no": "før du rekker å si piff",
+    "no": "før du vet ordet av det",
     "definition": "Very quickly.",
     "context": "An old English saying. Nobody knows for sure who Jack Robinson was."
   },
@@ -589,7 +589,7 @@
   },
   "pitch-and-toss": {
     "term": "from pitch-and-toss to manslaughter",
-    "no": "fra kronestykke-spill til drap",
+    "no": "fra å kaste på stikka til drap",
     "definition": "A joke meaning “anything at all”, from a coin-throwing street game to the most serious crime.",
     "context": "The narrator teases men who boast that nothing surprises them."
   },
@@ -607,7 +607,7 @@
   },
   "twelfth-cakes": {
     "term": "Twelfth-cake",
-    "no": "trettendagskake",
+    "no": "helligtrekongerskake",
     "definition": "A large decorated cake eaten on Twelfth Night, 6 January.",
     "context": "A bean was baked inside; whoever found it was king for the night."
   },
@@ -649,7 +649,7 @@
   },
   "kith-and-kin": {
     "term": "kith and kin",
-    "no": "venner og slekt",
+    "no": "slekt og venner",
     "definition": "Friends and relatives.",
     "context": "The Spirit says that people who do cruel things in his name are no family of his."
   },
@@ -673,7 +673,7 @@
   },
   "copper": {
     "term": "copper",
-    "no": "vaskegryte",
+    "no": "bryggepanne (stor vaskegryte)",
     "definition": "A big metal tub used for boiling washing.",
     "context": "The Christmas pudding is boiled in it, wrapped in a cloth. Hence the smell “like a washing-day”."
   },
@@ -727,7 +727,7 @@
   },
   "furze": {
     "term": "furze",
-    "no": "gyvel",
+    "no": "gulltorn",
     "definition": "A prickly yellow-flowered bush that grows on moors.",
     "context": "Also called gorse."
   },
@@ -751,7 +751,7 @@
   },
   "aromatic-vinegar": {
     "term": "aromatic vinegar",
-    "no": "luktesalt",
+    "no": "krydret eddik (brukt som luktesalt)",
     "definition": "Strong-smelling vinegar sniffed to stop fainting.",
     "context": "The plump sister uses it to stop herself laughing."
   },
@@ -787,7 +787,7 @@
   },
   "almshouse": {
     "term": "almshouse",
-    "no": "fattighus",
+    "no": "stiftelse for fattige og gamle",
     "definition": "A house built by a charity where poor or old people could live.",
     "context": "The Spirit brings his blessing even there."
   },
@@ -811,7 +811,7 @@
   },
   "snuff": {
     "term": "snuff",
-    "no": "snus",
+    "no": "luktesnus, snustobakk",
     "definition": "Powdered tobacco sniffed up the nose.",
     "context": "Very fashionable among older gentlemen."
   },
@@ -847,13 +847,13 @@
   },
   "pent-house": {
     "term": "pent-house",
-    "no": "skur",
+    "no": "halvtak, skråtak",
     "definition": "A sloping roof attached to the side of a building.",
     "context": "Not a luxury flat: in 1843 it meant a lean-to shed."
   },
   "offal": {
     "term": "offal",
-    "no": "innmat, avfall",
+    "no": "slakteavfall, innmat",
     "definition": "The guts and leftover parts of an animal.",
     "context": "Old Joe buys anything that can be sold again, however filthy."
   },
@@ -889,7 +889,7 @@
   },
   "calico": {
     "term": "calico",
-    "no": "kalikoskjorte, bomullsstoff",
+    "no": "kaliko (billig bomullsstoff)",
     "definition": "A cheap plain cotton cloth.",
     "context": "Good enough for a burial, says the charwoman, so she keeps the fine shirt."
   },
@@ -919,7 +919,7 @@
   },
   "keeping-company": {
     "term": "keeping company",
-    "no": "kjæreste, gå ut med",
+    "no": "være kjærester",
     "definition": "Courting; having a sweetheart.",
     "context": "His sisters tease Peter, and he grins."
   },
@@ -955,7 +955,7 @@
   },
   "my-buck": {
     "term": "my buck",
-    "no": "kompis",
+    "no": "gutten min",
     "definition": "Old slang for a lively young man: “my lad”.",
     "context": "Scrooge is enjoying himself enormously."
   },
@@ -979,7 +979,7 @@
   },
   "cab": {
     "term": "cab",
-    "no": "drosje",
+    "no": "hestedrosje",
     "definition": "A horse-drawn carriage for hire.",
     "context": "Scrooge, who once grudged coal, pays for a cab for a turkey."
   },
@@ -991,7 +991,7 @@
   },
   "farthing": {
     "term": "farthing",
-    "no": "kvartpenny",
+    "no": "kvart penny",
     "definition": "The smallest English coin, a quarter of a penny.",
     "context": "“Not a farthing less.”"
   },
