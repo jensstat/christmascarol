@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "path": "pictures",
+    "title": "Pictures",
+    "description": "Every illustration in the book, by seven artists from 1843 to 1915, and pages from Dickens’ own manuscript."
+  },
+  {
+    "path": "london",
+    "title": "Scrooge’s London",
+    "description": "The places in A Christmas Carol on a map of London from 1843, the year the book came out."
+  },
+  {
+    "path": "search",
+    "title": "Search",
+    "description": "Search the whole text of A Christmas Carol and its glossary of old words."
+  }
+]

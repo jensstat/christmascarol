@@ -1,0 +1,126 @@
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  font: 600 17px/1.1 var(--font-serif);
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  min-height: var(--tap);
+}
+
+.brand svg {
+  color: var(--acc);
+  flex: none;
+}
+
+.brand small {
+  display: block;
+  font: 400 12px var(--font-serif);
+  color: var(--mute);
+}
+
+.staves ul {
+  /* Holder skjult tekst (position: absolute) inne i scrolleområdet, så siden ikke blir bredere enn skjermen. */
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 6px;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.staves li {
+  flex: none;
+}
+
+.staves a,
+.staves span[aria-disabled] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 2px solid transparent;
+  padding: 0 12px;
+  font-size: 14px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.staves .num {
+  white-space: nowrap;
+  font: 600 15px var(--font-serif);
+}
+
+.staves .ttl {
+  font: 400 15px var(--font-serif);
+}
+
+.staves a:hover {
+  border-bottom-color: var(--line);
+}
+
+.staves a[aria-current='page'] {
+  border-bottom-color: var(--acc);
+}
+
+.staves span[aria-disabled] {
+  color: var(--mute);
+  opacity: 0.7;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .bar {
+    padding: 6px 12px;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  /* På lesesidene trengs plassen til knappene; staven står i linjen under. */
+  .top.reading .brand > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Bare ikonet vises, men teksten er fortsatt knappens navn for skjermlesere. */
+  .bar .ib {
+    position: relative;
+  }
+
+  .bar .ib span:not(.aa) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

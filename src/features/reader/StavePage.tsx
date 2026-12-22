@@ -6,6 +6,8 @@ import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
 import { NotFound } from '../../app/NotFound';
 import { Player } from '../audio/Player';
+import { QuoteCard } from '../quote/QuoteCard';
+import { SearchBar } from '../search/SearchBar';
 import { flatten } from './flatten';
 import { SectionView } from './SectionView';
 import { useTrackPlace } from './useTrackPlace';
@@ -98,6 +100,8 @@ export function StavePage() {
           </footer>
         )}
       </main>
+      <SearchBar stave={n} />
+      <QuoteCard staveLabel={`${label}: ${stave.title}`} />
       <Player staveLabel={label} paragraphs={paragraphs} audio={getAudio(n)} />
     </>
   );

@@ -68,3 +68,32 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* Sidene utenom selve boka: bilder, kart og søk. */
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px 96px;
+  font: 17px/1.6 var(--font-serif);
+}
+
+.page h1 {
+  margin: 0;
+  font: 400 clamp(30px, 5vw, 44px) / 1.15 var(--font-serif);
+}
+
+.page h2 {
+  margin: 0 0 8px;
+  font: 400 26px/1.25 var(--font-serif);
+}
+
+.page section > p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--mute);
+}
+
+.page .intro {
+  max-width: 60ch;
+  margin: 12px 0 0;
+}

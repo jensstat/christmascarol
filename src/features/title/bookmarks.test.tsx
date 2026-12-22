@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { useReading } from '../../store/reading';
 import { renderApp } from '../../test/render';
 
@@ -34,6 +34,8 @@ describe('fortsett der du slapp', () => {
 describe('bokmerker', () => {
   it('settes fra headeren for avsnittet man er ved, og merkes i teksten', async () => {
     const { user } = renderApp('/stave/1');
+    // Vent til siden selv har målt stedet én gang, så målingen ikke overstyrer det vi setter her.
+    await waitFor(() => expect(useReading.getState().last).not.toBeNull());
     act(() => useReading.getState().setLast({ stave: 1, id: 'marley-was-dead-2' }));
     const button = screen.getByRole('button', { name: 'Bookmark' });
     expect(button).toHaveAttribute('aria-pressed', 'false');
