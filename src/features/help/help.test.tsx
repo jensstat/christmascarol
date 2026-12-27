@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { getStave } from '../../content';
+import { getStave, toc } from '../../content';
 import { loadHelp } from '../../content/help';
 import { useSettings } from '../../store/settings';
 import { renderApp } from '../../test/render';
@@ -47,8 +47,9 @@ it('har hele staven på norsk når man vil ha det', async () => {
   expect(document.querySelectorAll('.help-no')).toHaveLength(count);
 });
 
-it('tilbyr ikke hjelp i staver som ikke har fått den ennå', async () => {
-  const { user } = renderApp('/stave/2');
-  await user.click(screen.getByRole('button', { name: 'Reading settings' }));
-  expect(screen.queryByText('Norwegian translation')).not.toBeInTheDocument();
+it('finnes i alle stavene', async () => {
+  for (const { number } of toc) {
+    const help = await loadHelp(number);
+    expect(help?.number).toBe(number);
+  }
 });
