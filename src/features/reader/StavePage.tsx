@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { getAudio, isAvailable, loadStave, toc } from '../../content';
+import { useHelp } from '../../content/help';
 import { useStave } from '../../content/useStave';
 import { usePlayer } from '../../store/player';
 import { useSettings } from '../../store/settings';
@@ -24,6 +25,10 @@ export function StavePage() {
   const stave = useStave(n);
   const showNotes = useSettings((s) => s.showNotes);
   const reveal = useSettings((s) => s.reveal);
+  const help = useHelp(
+    n,
+    useSettings((s) => s.explain !== 'none' || s.norwegian !== 'off'),
+  );
   const candle = useSettings((s) => s.candle);
   const { hash } = useLocation();
   const paragraphs = useMemo(() => (stave ? flatten(stave) : []), [stave]);
@@ -105,7 +110,7 @@ export function StavePage() {
           <h1>{stave.title}</h1>
         </div>
         {stave.sections.map((section, i) => (
-          <SectionView key={section.id} section={section} firstIndex={firstIndex[i]!} />
+          <SectionView key={section.id} section={section} firstIndex={firstIndex[i]!} help={help} />
         ))}
         {next && (
           <nav className="next-stave" aria-label="Next stave">

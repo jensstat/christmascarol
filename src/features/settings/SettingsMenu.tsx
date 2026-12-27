@@ -14,8 +14,16 @@ import { useMatch } from 'react-router';
 import { SegmentedControl } from '../../components/SegmentedControl';
 import { Switch } from '../../components/Switch';
 import { getAudio } from '../../content';
+import { hasHelp } from '../../content/help';
 import { useSystemDark } from '../../lib/useSystemDark';
-import { resolveTheme, useSettings, type FontSize, type Theme } from '../../store/settings';
+import {
+  resolveTheme,
+  useSettings,
+  type Explain,
+  type FontSize,
+  type Norwegian,
+  type Theme,
+} from '../../store/settings';
 import { usePlayer, type Sleep } from '../../store/player';
 import { RoomVolume } from '../fire/RoomVolume';
 import { useFire } from '../fire/useFireSound';
@@ -31,6 +39,7 @@ export function SettingsMenu() {
   const [open, setOpen] = useState(false);
   const { theme, fontSize, wordHelp, reveal, candle } = useSettings();
   const { setTheme, setFontSize, setWordHelp, setReveal, setCandle } = useSettings();
+  const { explain, norwegian, setExplain, setNorwegian } = useSettings();
   const stave = Number(useMatch('/stave/:n')?.params.n);
   const audio = getAudio(stave);
   const sleep = usePlayer((s) => s.sleep);
@@ -109,6 +118,31 @@ export function SettingsMenu() {
               on={wordHelp}
               onChange={setWordHelp}
             />
+            {hasHelp(stave) && (
+              <>
+                <SegmentedControl<Explain>
+                  label="Explanations in Norwegian"
+                  value={explain}
+                  onChange={setExplain}
+                  options={[
+                    { value: 'none', label: 'None' },
+                    { value: 'some', label: 'Some' },
+                    { value: 'more', label: 'More' },
+                  ]}
+                />
+                <SegmentedControl<Norwegian>
+                  label="Norwegian translation"
+                  value={norwegian}
+                  onChange={setNorwegian}
+                  options={[
+                    { value: 'off', label: 'Off' },
+                    { value: 'tap', label: 'On tap' },
+                    { value: 'always', label: 'Always' },
+                  ]}
+                />
+                {norwegian === 'tap' && <p className="seg-note">Tap a paragraph to see it in Norwegian.</p>}
+              </>
+            )}
             <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
             {audio && (
               <>

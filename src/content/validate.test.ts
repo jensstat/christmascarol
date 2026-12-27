@@ -1,6 +1,6 @@
 import { formatErrors, validateContent } from './validate';
 
-const raw = import.meta.glob<string>(['./*.json', './staves/*.json', './audio/*.json'], {
+const raw = import.meta.glob<string>(['./*.json', './staves/*.json', './audio/*.json', './help/*.json'], {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -69,6 +69,23 @@ describe('validateContent', () => {
       validateContent({ ...base, 'audio/stave-1.json': audio(starts) }).map((e) => e.message);
     expect(messages([1, 2])).toContainEqual(expect.stringContaining('starts har 2 tider, men staven har 1'));
     expect(messages([12])).toContainEqual(expect.stringContaining('etter slutten'));
+  });
+
+  it('finner avsnitt som mangler i den norske hjelpen, og avsnitt som ikke finnes', () => {
+    const base = { 'glossary.json': glossary, 'staves/stave-1.json': stave() };
+    const messages = (...ids: string[]) =>
+      validateContent({
+        ...base,
+        'help/stave-1.json': JSON.stringify({
+          number: 1,
+          paragraphs: Object.fromEntries(ids.map((id) => [id, { no: 'Hard som flint.' }])),
+        }),
+      }).map((e) => e.message);
+    expect(messages('a-1')).toEqual([]);
+    expect(messages('a-2')).toEqual([
+      'avsnittet «a-2» finnes ikke i stave 1',
+      'avsnittet «a-1» mangler norsk oversettelse',
+    ]);
   });
 
   it('finner tomme seksjoner', () => {

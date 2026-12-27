@@ -1,0 +1,62 @@
+/* Hjelpen hører til avsnittet over, og skal være lett å hoppe over for den som bare vil lese. */
+.help {
+  margin: -0.7em 0 1.5em -10px;
+  padding: 0 8px 0 10px;
+  border-radius: 6px;
+  color: var(--mute);
+  transition: background 0.25s;
+}
+
+.help p {
+  margin: 0;
+  padding: 0.3em 0;
+}
+
+.help-no {
+  font-size: 0.92em;
+  line-height: 1.65;
+}
+
+.help p.help-why {
+  max-width: 62ch;
+  padding-left: 1.8em;
+  font-size: max(15px, 0.82em);
+  line-height: 1.55;
+}
+
+.help.on {
+  background: var(--hl);
+  color: inherit;
+}
+
+.para.tappable {
+  cursor: pointer;
+}
+
+.help-toggle:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.help-toggle:focus-visible {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid var(--mute);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: 15px var(--font-serif);
+}
+
+@media (max-width: 900px) {
+  .help {
+    margin-left: -8px;
+  }
+
+  .help p.help-why {
+    padding-left: 1em;
+  }
+}

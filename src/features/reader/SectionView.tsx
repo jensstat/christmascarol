@@ -1,5 +1,6 @@
 import { Fragment, useState } from 'react';
 import { paragraphId, type Section } from '../../content';
+import type { Help } from '../../content/help';
 import { NotesPanel } from '../notes/NotesPanel';
 import { Figures } from './Figure';
 import { Paragraph } from './Paragraph';
@@ -8,9 +9,10 @@ interface Props {
   section: Section;
   /** Indeksen til seksjonens første avsnitt i stavens flate liste */
   firstIndex: number;
+  help: Help | undefined;
 }
 
-export function SectionView({ section, firstIndex }: Props) {
+export function SectionView({ section, firstIndex, help }: Props) {
   const [notesOpen, setNotesOpen] = useState(false);
   const notesId = `notes-${section.id}`;
   const headingId = `section-${section.id}`;
@@ -44,6 +46,7 @@ export function SectionView({ section, firstIndex }: Props) {
               id={paragraphId(section.id, i)}
               index={firstIndex + i}
               text={p}
+              help={help?.paragraphs[paragraphId(section.id, i)]}
               dropCap={firstIndex === 0 && i === 0}
             />
           </Fragment>

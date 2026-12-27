@@ -166,6 +166,17 @@ men mangler i ordlisten, eller finnes i ordlisten men aldri brukes.
 Hvert avsnitt får id-en `<seksjons-id>-<nummer>`, f.eks. `marley-was-dead-2`. Legg nye avsnitt til
 på slutten av en seksjon, eller lag en ny seksjon, så eksisterende lenker og bokmerker fortsatt virker.
 
+## Norsk hjelp
+
+`help/stave-N.json` har oversettelse og forklaringer, med avsnitts-id som nøkkel. Filen lastes først når leseren
+slår det på under «Aa», og valgene vises bare i staver som har en slik fil.
+
+- `no`: avsnittet på naturlig norsk. Alle avsnitt må ha det. Oversettelsen er laget for denne siden.
+- `some`: kort forklaring der de fleste ville stoppet opp. Vises på «Some» og «More».
+- `more`: ironien, tida boka er skrevet i, og det som er lett å gå glipp av. Vises bare på «More».
+
+Forklar bare der det trengs, siter boka ordrett, og røp aldri hva som skjer senere.
+
 ## Tekstene i lysbildeforestillingen
 
 `lines/stave-N.json` har ett tidspunkt for hver bit av teksten som vises under bildene. Bitene lages av
