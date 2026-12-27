@@ -61,7 +61,7 @@ export function GlossaryTerm({ termKey, text }: { termKey: string; text: string 
                 Norsk: <span lang="no">{entry.no}</span>
               </p>
               <p>{entry.definition}</p>
-              <p className="ctx">{entry.context}</p>
+              {entry.context && <p className="ctx">{entry.context}</p>}
             </div>
           </FloatingFocusManager>
         </FloatingPortal>

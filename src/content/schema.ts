@@ -7,7 +7,8 @@ export const glossaryEntrySchema = z.strictObject({
   /** Norsk oversettelse */
   no: nonEmpty,
   definition: nonEmpty,
-  context: nonEmpty,
+  /** Bakgrunn, der det er noe mer å si enn hva ordet betyr. */
+  context: nonEmpty.optional(),
 });
 
 export const glossarySchema = z.record(

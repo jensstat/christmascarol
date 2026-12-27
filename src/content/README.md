@@ -158,6 +158,8 @@ Endres avsnittsinndelingen, må tidene lages på nytt.
 }
 ```
 
+`context` kan sløyfes når det ikke er mer å si. Merk et ord første gang det brukes i hver stave.
+
 Nøkler skrives med små bokstaver, tall og bindestrek. Valideringen feiler hvis en nøkkel brukes i teksten
 men mangler i ordlisten, eller finnes i ordlisten men aldri brukes.
 
