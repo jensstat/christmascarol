@@ -1,7 +1,7 @@
 import { findNodeAtLocation, parseTree, type Node } from 'jsonc-parser';
 import type { z } from 'zod';
 import { malformedMarkup, termKeys } from '../lib/markup';
-import { audioSchema, glossarySchema, staveSchema, tocSchema, type Stave } from './schema';
+import { audioSchema, glossarySchema, helpSchema, staveSchema, tocSchema, type Stave } from './schema';
 
 export interface ContentError {
   file: string;
@@ -125,6 +125,28 @@ export function validateContent(files: Record<string, string>): ContentError[] {
           message: `starttiden ${t} for avsnitt ${i + 1} er i feil rekkefølge eller etter slutten`,
         });
     });
+  }
+
+  for (const [file, text] of entries.filter(([f]) => /help\/stave-\d+\.json$/.test(f))) {
+    const help = check(file, text, helpSchema, errors);
+    if (!help) continue;
+    const tree = parseTree(text);
+    const ids = new Set(
+      staves.get(help.number)?.sections.flatMap((s) => s.paragraphs.map((_, i) => `${s.id}-${i + 1}`)),
+    );
+    for (const id of Object.keys(help.paragraphs))
+      if (!ids.delete(id))
+        errors.push({
+          file,
+          line: lineOf(text, tree, ['paragraphs', id]),
+          message: `avsnittet «${id}» finnes ikke i stave ${help.number}`,
+        });
+    for (const id of ids)
+      errors.push({
+        file,
+        line: lineOf(text, tree, ['paragraphs']),
+        message: `avsnittet «${id}» mangler norsk oversettelse`,
+      });
   }
 
   if (glossary && glossaryFile) {

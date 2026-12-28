@@ -1,0 +1,576 @@
+{
+  "number": 4,
+  "paragraphs": {
+    "the-silent-phantom-1": {
+      "no": "Skikkelsen nærmet seg, langsomt, alvorlig, taust. Da den kom nær ham, falt Scrooge på kne, for det var som om denne ånden spredte mørke og gåter i selve lufta den beveget seg gjennom.",
+      "some": "Den tredje ånden sier aldri et ord. De to første kunne man snakke med. Denne kan man bare følge."
+    },
+    "the-silent-phantom-2": {
+      "no": "Den var innhyllet i en dypsvart kledning som skjulte hode, ansikt og kropp, og som ikke lot noe være synlig annet enn én utstrakt hånd. Uten den ville det ha vært vanskelig å skille skikkelsen fra natta og mørket rundt den.",
+      "some": "Den ligner på Døden slik den ofte blir tegnet: svart kappe, skjult ansikt og én hånd som peker.",
+      "more": "Fortida hadde et lys på hodet, og nåtida hadde en fakkel. Framtida har ikke noe lys. Ingen vet hvordan den ser ut."
+    },
+    "the-silent-phantom-3": {
+      "no": "Han følte at den var høy og majestetisk da den kom opp på siden av ham, og at det gåtefulle nærværet fylte ham med en høytidelig redsel. Mer visste han ikke, for ånden verken snakket eller rørte seg."
+    },
+    "the-silent-phantom-4": {
+      "no": "«Står jeg foran ånden for den jula som skal komme?» sa Scrooge."
+    },
+    "the-silent-phantom-5": {
+      "no": "Ånden svarte ikke, men pekte framover med hånda."
+    },
+    "the-silent-phantom-6": {
+      "no": "«Du skal vise meg skygger av ting som ikke har hendt, men som kommer til å hende i tida foran oss,» fortsatte Scrooge. «Er det slik, ånd?»"
+    },
+    "the-silent-phantom-7": {
+      "no": "Den øverste delen av kledningen la seg et øyeblikk i folder, som om ånden hadde bøyd hodet. Det var det eneste svaret han fikk."
+    },
+    "the-silent-phantom-8": {
+      "no": "Enda Scrooge nå var godt vant til spøkelsesselskap, var han så redd for den tause skikkelsen at beina skalv under ham, og han merket at han knapt kunne stå da han gjorde seg klar til å følge den. Ånden stoppet et øyeblikk, som om den så hvordan det var med ham og ga ham tid til å komme seg."
+    },
+    "the-silent-phantom-9": {
+      "no": "Men det gjorde det bare verre for Scrooge. Det gikk et uklart, ubestemt gys gjennom ham ved å vite at det bak det mørke svøpet var spøkelsesøyne som stirret stivt på ham, mens han selv, hvor mye han enn anstrengte sine egne, ikke kunne se annet enn ei spøkelseshånd og en stor, svart masse."
+    },
+    "the-silent-phantom-10": {
+      "no": "«Framtidas ånd!» utbrøt han. «Jeg er reddere for deg enn for noe annet gjenferd jeg har sett. Men siden jeg vet at du vil meg vel, og siden jeg håper å leve som en annen mann enn den jeg var, er jeg klar til å følge deg, og jeg gjør det med et takknemlig hjerte. Vil du ikke snakke til meg?»",
+      "more": "Scrooge er redd, men går frivillig og med takk. Sammenlign det med den første natta, da han prøvde å slippe unna."
+    },
+    "the-silent-phantom-11": {
+      "no": "Den ga ikke noe svar. Hånda pekte rett fram."
+    },
+    "the-silent-phantom-12": {
+      "no": "«Gå foran!» sa Scrooge. «Gå foran! Natta er snart over, og tida er dyrebar for meg, det vet jeg. Gå foran, ånd!»",
+      "some": "«The night is waning fast» betyr at natta snart er over."
+    },
+    "the-silent-phantom-13": {
+      "no": "Skikkelsen gled bort slik den var kommet. Scrooge fulgte i skyggen av kledningen, som han syntes løftet ham og bar ham med seg."
+    },
+    "on-change-1": {
+      "no": "De så knapt ut til å gå inn i byen, det var heller som om byen skjøt opp rundt dem og omringet dem av seg selv. Men der var de, midt i hjertet av den, på Børsen, blant kjøpmennene, som hastet opp og ned, klirret med pengene i lommene, snakket sammen i grupper, så på klokka og fingret tankefullt med de store gullsignetene sine, og så videre, slik Scrooge ofte hadde sett dem.",
+      "some": "«’Change» er Børsen. Dette er Scrooges egen verden. «Seals» er små stempler av gull som rike menn bar i klokkekjedet."
+    },
+    "on-change-2": {
+      "no": "Ånden stoppet ved en liten klynge av forretningsmenn. Scrooge så at hånda pekte på dem, og gikk nærmere for å høre hva de snakket om."
+    },
+    "on-change-3": {
+      "no": "«Nei,» sa en stor, feit mann med ei uhyrlig hake, «jeg vet ikke stort om det, verken det ene eller det andre. Jeg vet bare at han er død.»",
+      "some": "Mennene snakker om en som nettopp er død. De sier ikke hvem, og ingen av dem er lei seg."
+    },
+    "on-change-4": {
+      "no": "«Når døde han?» spurte en annen."
+    },
+    "on-change-5": {
+      "no": "«I går kveld, tror jeg.»"
+    },
+    "on-change-6": {
+      "no": "«Hva var det som feilte ham, da?» spurte en tredje og tok en kjempeporsjon snus fra en svært stor snusdåse. «Jeg trodde aldri han kom til å dø.»",
+      "more": "«I thought he’d never die» blir sagt som en spøk. Mens de snakker om døden, tar de snus, gjesper og tenker på lunsj."
+    },
+    "on-change-7": {
+      "no": "«Det vet Gud,» sa den første og gjespet."
+    },
+    "on-change-8": {
+      "no": "«Hva har han gjort med pengene sine?» spurte en rødmusset herre med en dinglende utvekst på nesetippen, som skalv som hudlappene på en kalkunhane."
+    },
+    "on-change-9": {
+      "no": "«Det har jeg ikke hørt,» sa mannen med den store haka og gjespet igjen. «Testamentert dem til lauget sitt, kanskje. Han har ikke testamentert dem til meg. Det er alt jeg vet.»",
+      "some": "«His company» er her lauget, foreningen for folk i samme yrke. Rike menn uten arvinger kunne la pengene gå dit."
+    },
+    "on-change-10": {
+      "no": "Alle lo av denne morsomheten."
+    },
+    "on-change-11": {
+      "no": "«Det blir nok en svært billig begravelse,» sa den samme mannen, «for jeg kan ved min sjel ikke komme på noen som vil gå i den. Skal vi danne et lag og melde oss frivillig?»"
+    },
+    "on-change-12": {
+      "no": "«Jeg går gjerne hvis det blir lunsj,» sa herren med utveksten på nesa. «Men jeg må ha mat hvis jeg skal være med.»"
+    },
+    "on-change-13": {
+      "no": "Ny latter."
+    },
+    "on-change-14": {
+      "no": "«Nå, da er visst jeg den mest uegennyttige av dere, når alt kommer til alt,» sa den første, «for jeg går aldri med svarte hansker, og jeg spiser aldri lunsj. Men jeg skal gå, hvis noen andre gjør det. Når jeg tenker over det, er jeg slett ikke sikker på at jeg ikke var hans nærmeste venn, for vi pleide å stoppe og snakke når vi møttes. Adjø, adjø!»",
+      "some": "«Disinterested» betyr uegennyttig, ikke uinteressert. Han spøker: Han vil verken ha svarte hansker, som man ga til sørgende, eller lunsj.",
+      "more": "«His most particular friend», fordi de pleide å hilse. Så lite skal det til for å være den som sto ham nærmest."
+    },
+    "on-change-15": {
+      "no": "De som hadde snakket, og de som hadde lyttet, slentret av gårde og blandet seg med andre grupper. Scrooge kjente mennene og så på ånden for å få en forklaring."
+    },
+    "old-scratch-1": {
+      "no": "Skikkelsen gled videre ut på ei gate. Fingeren pekte på to personer som møttes. Scrooge lyttet igjen og tenkte at forklaringen kanskje lå her."
+    },
+    "old-scratch-2": {
+      "no": "Disse mennene kjente han også svært godt. De var forretningsmenn, meget rike og meget viktige. Han hadde alltid lagt vekt på å stå høyt i kurs hos dem, forretningsmessig sett, vel å merke, rent forretningsmessig.",
+      "more": "«Strictly in a business point of view»: Fortelleren sier det to ganger, så vi skal skjønne hvor lite det er verdt."
+    },
+    "old-scratch-3": {
+      "no": "«Hvordan har du det?» sa den ene."
+    },
+    "old-scratch-4": {
+      "no": "«Hvordan har du det?» svarte den andre."
+    },
+    "old-scratch-5": {
+      "no": "«Nå,» sa den første, «så har Gamle-Erik endelig fått tak i sin mann, hva?»",
+      "some": "«Old Scratch» er djevelen. De mener at han endelig har hentet en som var hans."
+    },
+    "old-scratch-6": {
+      "no": "«Jeg har hørt det,» svarte den andre. «Kaldt, ikke sant?»"
+    },
+    "old-scratch-7": {
+      "no": "«Slik det skal være ved juletider. Du går vel ikke på skøyter?»"
+    },
+    "old-scratch-8": {
+      "no": "«Nei. Nei. Har annet å tenke på. God morgen!»"
+    },
+    "old-scratch-9": {
+      "no": "Ikke et ord til. Det var møtet, samtalen og avskjeden deres.",
+      "more": "Et helt menneskeliv får én setning, og så går praten over til været."
+    },
+    "old-scratch-10": {
+      "no": "Scrooge ble først litt overrasket over at ånden la vekt på samtaler som virket så ubetydelige. Men han var sikker på at de måtte ha en skjult hensikt, og begynte å gruble på hva den kunne være. De kunne neppe ha noe å gjøre med dødsfallet til Jacob, den gamle kompanjongen hans, for det hørte fortida til, og denne åndens område var framtida. Han kunne heller ikke komme på noen som sto ham nær, og som de kunne gjelde. Men siden han ikke tvilte på at de inneholdt en skjult lærdom til hans eget beste, hvem de enn gjaldt, bestemte han seg for å ta vare på hvert ord han hørte og alt han så, og særlig å legge merke til skyggen av seg selv når den dukket opp. For han ventet at måten hans framtidige jeg oppførte seg på, ville gi ham den nøkkelen han manglet, og gjøre det lett å løse disse gåtene.",
+      "some": "Scrooge skjønner at samtalene betyr noe, men ikke hva. Han leter etter seg selv for å finne svaret."
+    },
+    "old-scratch-11": {
+      "no": "Han så seg om på stedet etter sitt eget bilde, men en annen mann sto i det vante hjørnet hans, og enda klokka viste den tida han pleide å være der, så han ingen som lignet ham blant mengden som strømmet inn gjennom portalen. Det overrasket ham likevel ikke stort, for han hadde gått og tenkt på å legge om livet sitt, og trodde og håpet at det var de nye forsettene han så satt ut i livet her.",
+      "some": "Han ser seg ikke på den vanlige plassen og tolker det som et godt tegn: Han har kanskje sluttet å henge på Børsen."
+    },
+    "old-scratch-12": {
+      "no": "Stille og mørk sto skikkelsen ved siden av ham med utstrakt hånd. Da han våknet opp fra den tankefulle letingen, syntes han på måten hånda vendte på, og hvor den var i forhold til ham selv, at de usynlige øynene så skarpt på ham. Han grøsset og ble svært kald."
+    },
+    "old-joes-shop-1": {
+      "no": "De forlot det travle stedet og gikk inn i en avsides del av byen, der Scrooge aldri hadde vært før, enda han visste hvor den lå, og hvilket dårlig rykte den hadde. Gatene var skitne og trange, butikkene og husene elendige, folk var halvnakne, fulle, sjuskete og stygge. Smug og portrom spydde som kloakk-kummer ut sin stank og skitt og sitt liv i de krokete gatene, og hele strøket stinket av forbrytelser, møkk og elendighet.",
+      "some": "De er kommet til den fattigste delen av byen. «Disgorged» betyr at smugene spyr ut lukt, skitt og mennesker."
+    },
+    "old-joes-shop-2": {
+      "no": "Dypt inne i dette beryktede hullet lå det en lav butikk med framskutt front under et skråtak, der de kjøpte jern, gamle filler, flasker, bein og fett slakteavfall. Inne på gulvet lå det hauger av rustne nøkler, spikre, lenker, hengsler, filer, vekter, lodd og skrapjern av alle slag. Hemmeligheter som få ville hatt lyst til å granske, ble avlet og gjemt i fjell av ekle filler, masser av harskt fett og gravkamre av knokler. Midt blant varene han handlet med, ved en kullovn laget av gammel murstein, satt en gråhåret kjeltring på nesten sytti år. Han hadde skjermet seg mot den kalde lufta utenfor med et illeluktende forheng av alle slags laser hengt over ei snor, og røykte pipa si i all den luksus et rolig otium kan by på.",
+      "some": "Butikken kjøper gammelt skrot og spør ikke hvor det kommer fra. «Beetling» og «low-browed» får huset til å ligne et truende ansikt.",
+      "more": "«Smoked his pipe in all the luxury of calm retirement»: Midt i alt dette sitter kjøpmannen og koser seg som en pensjonert herre på landet."
+    },
+    "old-joes-shop-3": {
+      "no": "Scrooge og skikkelsen kom fram til denne mannen akkurat idet ei kvinne med en tung bylt lusket inn i butikken. Men hun var knapt kommet inn før ei annen kvinne med en lignende bylt også kom, og rett etter henne en mann i falmet svart, som skvatt like mye da han så dem, som de hadde gjort da de kjente igjen hverandre. Etter en kort stund med målløs forbauselse, der den gamle med pipa også var med, brast de i latter alle tre.",
+      "some": "Tre personer kommer med tyvegods samtidig og blir redde, til de skjønner at alle er ute i samme ærend."
+    },
+    "old-joes-shop-4": {
+      "no": "«La vaskekona være den første!» ropte hun som var kommet først. «La klesvaskeren være den andre, og la mannen fra begravelsesbyrået være den tredje. Se her, gamle Joe, for et treff! Tenk at alle tre skulle møtes her uten å mene det!»"
+    },
+    "old-joes-shop-5": {
+      "no": "«Dere kunne ikke møttes på et bedre sted,» sa gamle Joe og tok pipa ut av munnen. «Kom inn i stua. Du har hatt fri adgang dit lenge, det vet du, og de to andre er ikke fremmede. Vent til jeg får lukket butikkdøra. Å! Som den skriker! Det finnes ikke et så rustent stykke metall her på stedet som hengslene dens, tror jeg, og jeg er sikker på at det ikke finnes så gamle knokler her som mine. Ha, ha! Vi passer til yrket vårt alle sammen, vi er et godt lag. Kom inn i stua. Kom inn i stua.»",
+      "some": "«Made free of it» betyr at hun har fri adgang. Hun har altså vært her mange ganger før."
+    },
+    "old-joes-shop-6": {
+      "no": "Stua var rommet bak forhenget av filler. Den gamle rakte sammen ilden med ei gammel trappestang, og da han hadde stelt den osende lampa (for det var natt) med pipestilken, stakk han den i munnen igjen."
+    },
+    "old-joes-shop-7": {
+      "no": "Mens han gjorde det, kastet kvinnen som alt hadde snakket, bylten på gulvet og satte seg utfordrende på en krakk, la albuene over kors på knærne og så dristig og trassig på de to andre."
+    },
+    "old-joes-shop-8": {
+      "no": "«Hva så, da? Hva så, fru Dilber?» sa kvinnen. «Enhver har rett til å passe på seg selv. Det gjorde alltid han.»",
+      "some": "«What odds» betyr «hva gjør vel det?». Hun mener at de bare gjør som den døde: passer på seg selv."
+    },
+    "old-joes-shop-9": {
+      "no": "«Ja, det er sikkert og visst!» sa klesvaskeren. «Ingen mer enn han.»"
+    },
+    "old-joes-shop-10": {
+      "no": "«Så ikke stå der og glo som om du var redd, kvinne! Hvem får vite det? Vi skal vel ikke sladre på hverandre?»",
+      "some": "«Pick holes in each other’s coats» betyr å finne feil hos hverandre."
+    },
+    "old-joes-shop-11": {
+      "no": "«Nei, langt ifra!» sa fru Dilber og mannen i kor. «Det skulle vi da ikke tro.»"
+    },
+    "old-joes-shop-12": {
+      "no": "«Godt, da!» ropte kvinnen. «Det holder. Hvem lider noe ved å miste et par slike ting? Ikke en død mann, vel?»"
+    },
+    "old-joes-shop-13": {
+      "no": "«Nei, langt ifra,» sa fru Dilber og lo."
+    },
+    "old-joes-shop-14": {
+      "no": "«Hvis han ville beholde dem etter at han var død, den onde gamle gnieren,» fortsatte kvinnen, «hvorfor var han ikke som folk mens han levde? Hadde han vært det, ville han hatt noen til å stelle seg da døden slo til, i stedet for å ligge der og gispe ut sitt siste, helt alene.»",
+      "some": "«Screw» er slang for en gnier. Hadde han vært snill, ville noen ha sittet hos ham da han døde.",
+      "more": "Hun er en tyv, og likevel har hun rett. Dickens lar ofte de minst respektable si det som er sant."
+    },
+    "old-joes-shop-15": {
+      "no": "«Det er det sanneste ordet som noen gang er sagt,» sa fru Dilber. «Det er straffen hans.»"
+    },
+    "old-joes-shop-16": {
+      "no": "«Jeg skulle ønske straffen var litt tyngre,» svarte kvinnen, «og det hadde den blitt, det kan du stole på, om jeg hadde fått tak i noe mer. Åpne den bylten, gamle Joe, og si meg hva den er verdt. Snakk rett ut. Jeg er ikke redd for å være den første, og ikke for at de ser det heller. Vi visste vel godt at vi forsynte oss, før vi møttes her, tenker jeg. Det er ingen synd. Åpne bylten, Joe.»"
+    },
+    "old-joes-shop-17": {
+      "no": "Men vennene hennes var for galante til å tillate det, og mannen i det falmede svarte gikk først løs på oppgaven og la fram byttet sitt. Det var ikke mye. Et signet eller to, et blyantetui, et par mansjettknapper og ei brosje uten større verdi, det var alt. Gamle Joe undersøkte og takserte dem én for én, skrev summen han ville gi for hver av dem, på veggen med kritt, og la dem sammen da han så at det ikke kom mer.",
+      "some": "«Mounting the breach first» er et militært uttrykk for å være den første som stormer inn. Her betyr det å være den første som viser fram tyvegodset.",
+      "more": "«The gallantry of her friends»: Fortelleren gjør narr av hvor høflige de er mot hverandre mens de deler et bytte."
+    },
+    "old-joes-shop-18": {
+      "no": "«Det er regnskapet ditt,» sa Joe, «og jeg ville ikke gi en sixpence til om jeg så ble kokt for det. Hvem er neste?»"
+    },
+    "old-joes-shop-19": {
+      "no": "Fru Dilber var neste. Laken og håndklær, noen klær, to gammeldagse teskjeer av sølv, ei sukkerklype og noen støvler. Regnskapet hennes ble satt opp på veggen på samme måte."
+    },
+    "old-joes-shop-20": {
+      "no": "«Jeg gir alltid for mye til damer. Det er en svakhet jeg har, og slik ruinerer jeg meg selv,» sa gamle Joe. «Det er regnskapet ditt. Hvis du ba om en penny til og begynte å prute, ville jeg angre på at jeg var så raus, og trekke fra to og en halv shilling.»",
+      "some": "Joe sier at han betaler for mye fordi han er svak for damer. Det er bare snakk. Han har ikke tenkt å gi en penny mer."
+    },
+    "bed-curtains-1": {
+      "no": "«Og nå kan du pakke opp min bylt, Joe,» sa den første kvinnen."
+    },
+    "bed-curtains-2": {
+      "no": "Joe la seg på kne for å få den lettere opp, og da han hadde løst en mengde knuter, dro han fram en stor og tung rull av noe mørkt stoff."
+    },
+    "bed-curtains-3": {
+      "no": "«Hva kaller du dette?» sa Joe. «Sengeforheng!»",
+      "some": "«Bed-curtains» er forhenget rundt senga. Hun har tatt det ned mens den døde lå der."
+    },
+    "bed-curtains-4": {
+      "no": "«Ja!» svarte kvinnen, lo og lente seg fram over de korslagte armene. «Sengeforheng!»"
+    },
+    "bed-curtains-5": {
+      "no": "«Du mener vel ikke at du tok dem ned, med ringer og alt, mens han lå der?» sa Joe."
+    },
+    "bed-curtains-6": {
+      "no": "«Jo, det gjør jeg,» svarte kvinnen. «Hvorfor ikke?»"
+    },
+    "bed-curtains-7": {
+      "no": "«Du er født til å gjøre lykke,» sa Joe, «og det kommer du sannelig til å gjøre.»"
+    },
+    "bed-curtains-8": {
+      "no": "«Jeg holder så visst ikke hånda tilbake når jeg kan få noe i den bare ved å strekke den ut, for en slik mann som Han var, det lover jeg deg, Joe,» svarte kvinnen kaldt. «Ikke drypp den oljen på ullteppene, nå.»",
+      "some": "«Hold my hand» betyr her å la være å ta noe."
+    },
+    "bed-curtains-9": {
+      "no": "«Hans ulltepper?» spurte Joe."
+    },
+    "bed-curtains-10": {
+      "no": "«Hvem sine tror du ellers?» svarte kvinnen. «Han blir vel neppe forkjølet uten dem.»"
+    },
+    "bed-curtains-11": {
+      "no": "«Jeg håper da ikke han døde av noe smittsomt? Hva?» sa gamle Joe, stoppet i arbeidet og så opp."
+    },
+    "bed-curtains-12": {
+      "no": "«Det trenger du ikke være redd for,» svarte kvinnen. «Så glad var jeg ikke i selskapet hans at jeg ville ha hengt rundt ham for slikt, om han hadde gjort det. Å! Du kan se gjennom den skjorta til øynene verker, men du finner ikke et hull i den, og ikke en slitt flekk. Det er den beste han hadde, og fin er den også. De ville ha kastet den bort, om det ikke hadde vært for meg.»"
+    },
+    "bed-curtains-13": {
+      "no": "«Hva mener du med å kaste den bort?» spurte gamle Joe."
+    },
+    "bed-curtains-14": {
+      "no": "«Tatt den på ham da han skulle begraves, selvsagt,» svarte kvinnen og lo. «Noen var dum nok til å gjøre det, men jeg tok den av ham igjen. Hvis ikke bomull er godt nok til det, er det ikke godt nok til noe. Det kler liket like godt. Han kan ikke se styggere ut enn han gjorde i den der.»",
+      "some": "«Calico» er billig bomull. Hun tok av den døde den fine skjorta og lot ham ligge i en billig."
+    },
+    "bed-curtains-15": {
+      "no": "Scrooge lyttet til samtalen med gru. Der de satt samlet om byttet sitt i det knappe lyset fra den gamles lampe, så han på dem med en avsky og vemmelse som knapt kunne ha vært større om de hadde vært motbydelige demoner som falbød selve liket."
+    },
+    "bed-curtains-16": {
+      "no": "«Ha, ha!» lo den samme kvinnen da gamle Joe tok fram en flanellspose med penger og telte opp på gulvet det hver av dem hadde tjent. «Der ser dere hvordan det endte! Han skremte alle bort fra seg da han levde, så vi skulle tjene på ham når han var død! Ha, ha, ha!»"
+    },
+    "bed-curtains-17": {
+      "no": "«Ånd!» sa Scrooge og skalv fra topp til tå. «Jeg ser det, jeg ser det. Det kunne ha gått meg som denne ulykkelige mannen. Mitt liv går den veien nå. Barmhjertige himmel, hva er dette!»",
+      "some": "Scrooge tror at ånden vil vise ham en som ligner på ham selv, som en advarsel."
+    },
+    "the-bed-1": {
+      "no": "Han vek skrekkslagen tilbake, for scenen hadde skiftet, og nå rørte han nesten ved en seng. Det var en naken seng uten forheng, og på den, under et fillete laken, lå det noe tildekket, som var stumt, men likevel sa hva det var, i et forferdelig språk."
+    },
+    "the-bed-2": {
+      "no": "Rommet var svært mørkt, for mørkt til at man kunne se det nøye, enda Scrooge så seg om, drevet av en hemmelig trang til å vite hva slags rom det var. Et blekt lys som steg opp der ute, falt rett på senga, og på den, plyndret og berøvet, uten noen som våket, uten noen som gråt, uten noen som brydde seg, lå liket av denne mannen.",
+      "some": "«Bereft» er en som er fratatt alt. Tre ord med «un-» sier det samme på tre måter: Ingen våker, ingen gråter, og ingen bryr seg."
+    },
+    "the-bed-3": {
+      "no": "Scrooge kikket på skikkelsen. Den stødige hånda pekte på hodet. Lakenet var lagt så skjødesløst på at det minste løft, bare en bevegelse med en av Scrooges fingrer, ville ha avslørt ansiktet. Han tenkte på det, kjente hvor lett det ville være, og lengtet etter å gjøre det, men han hadde like lite makt til å trekke sløret bort som til å sende bort gjenferdet ved siden av seg.",
+      "some": "Han kunne ha sett hvem det var ved å løfte lakenet litt. Han klarer det ikke."
+    },
+    "the-bed-4": {
+      "no": "Å, kalde, kalde, stive, fryktelige død, reis ditt alter her, og smykk det med alle de redsler du rår over, for dette er ditt rike! Men på et hode som er elsket, æret og aktet, kan du ikke krumme et hår for dine grufulle formål, og ikke gjøre et eneste trekk heslig. Det er ikke det at hånda er tung og faller ned når man slipper den, og det er ikke det at hjertet og pulsen er stille. Men hånda VAR åpen, gavmild og trofast, hjertet modig, varmt og ømt, og pulsen var et menneskes. Slå, skygge, slå! Og se de gode gjerningene hans springe fram av såret og så verden med udødelig liv!",
+      "some": "Fortelleren snakker direkte til Døden: Du kan ta kroppen, men ikke det gode et menneske har gjort.",
+      "more": "«Thou», «thine» og «hast» er gammelt, høytidelig engelsk, som i Bibelen. Dødens makt er stor over en mann som ingen elsket. Over en som var elsket, har den nesten ingen."
+    },
+    "the-bed-5": {
+      "no": "Ingen stemme sa disse ordene i Scrooges øre, og likevel hørte han dem da han så på senga. Han tenkte: Hvis denne mannen kunne reises opp nå, hva ville være det første han tenkte på? Griskhet, harde handler, knugende bekymringer? De har sannelig gitt ham en rik slutt!",
+      "some": "«They have brought him to a rich end, truly!» er bitter ironi. Alle pengene, og dette er hva han fikk igjen."
+    },
+    "the-bed-6": {
+      "no": "Han lå i det mørke, tomme huset uten en mann, en kvinne eller et barn som kunne si at han var snill mot meg en gang, og for det ene vennlige ordets skyld vil jeg være snill mot ham. En katt klorte på døra, og det hørtes gnagende rotter under peishella. Hva de ville i dødens rom, og hvorfor de var så rastløse og urolige, våget ikke Scrooge å tenke på.",
+      "more": "Fortelleren sier ikke at han var ond, bare at ingen kunne huske ett vennlig ord. Så lite hadde vært nok."
+    },
+    "the-bed-7": {
+      "no": "«Ånd!» sa han. «Dette er et fryktelig sted. Når jeg forlater det, skal jeg ikke forlate det jeg har lært her, stol på meg. La oss gå!»"
+    },
+    "the-bed-8": {
+      "no": "Fortsatt pekte ånden med urørlig finger på hodet."
+    },
+    "the-bed-9": {
+      "no": "«Jeg forstår deg,» svarte Scrooge, «og jeg ville gjort det om jeg kunne. Men jeg har ikke makt til det, ånd. Jeg har ikke makt til det.»"
+    },
+    "the-bed-10": {
+      "no": "Igjen var det som om den så på ham."
+    },
+    "the-bed-11": {
+      "no": "«Hvis det finnes noen i byen som føler noe ved denne mannens død,» sa Scrooge, helt fra seg, «så vis meg det mennesket, ånd, jeg bønnfaller deg!»",
+      "some": "Scrooge ber om å få se noen som føler noe ved dødsfallet. Han mener sorg."
+    },
+    "caroline-1": {
+      "no": "Skikkelsen bredte et øyeblikk den mørke kledningen ut foran ham som en vinge, og da den trakk den tilbake, viste den et rom i dagslys, der det var en mor og barna hennes."
+    },
+    "caroline-2": {
+      "no": "Hun ventet noen, og med engstelig iver, for hun gikk opp og ned i rommet, skvatt ved hver lyd, så ut av vinduet, kikket på klokka, prøvde forgjeves å sy, og kunne nesten ikke holde ut stemmene til barna som lekte."
+    },
+    "caroline-3": {
+      "no": "Endelig kom bankingen hun hadde ventet på så lenge. Hun skyndte seg til døra og møtte mannen sin. Han hadde et ansikt som var tynget og merket av bekymringer, enda han var ung. Det var et merkelig uttrykk i det nå, en slags alvorlig glede som han skammet seg over og kjempet for å holde tilbake.",
+      "some": "Mannen er lettet, men skammer seg over det, for noen er død."
+    },
+    "caroline-4": {
+      "no": "Han satte seg til middagen som var blitt holdt varm for ham ved peisen, og da hun spurte ham svakt hva nytt han hadde (og det var ikke før etter en lang stillhet), så det ut som om han ikke visste hva han skulle svare."
+    },
+    "caroline-5": {
+      "no": "«Er det gode nyheter,» sa hun, «eller dårlige?» for å hjelpe ham."
+    },
+    "caroline-6": {
+      "no": "«Dårlige,» svarte han."
+    },
+    "caroline-7": {
+      "no": "«Er vi helt ruinert?»"
+    },
+    "caroline-8": {
+      "no": "«Nei. Det er håp ennå, Caroline.»"
+    },
+    "caroline-9": {
+      "no": "«Hvis han gir etter,» sa hun forbauset, «så er det det! Ingenting er håpløst hvis et slikt mirakel har skjedd.»",
+      "some": "«Relents» betyr gir etter. De skylder penger til en som aldri ga noen utsettelse."
+    },
+    "caroline-10": {
+      "no": "«Det er for sent for ham å gi etter,» sa mannen hennes. «Han er død.»"
+    },
+    "caroline-11": {
+      "no": "Hun var et mildt og tålmodig menneske, hvis ansiktet hennes talte sant, men hun var takknemlig i hele sin sjel for å høre det, og det sa hun, med foldede hender. I neste øyeblikk ba hun om tilgivelse og angret, men det første var det som kom fra hjertet.",
+      "more": "Hun er et godt menneske, og hun ble glad da han døde. Det er en hard dom over ham og ikke over henne."
+    },
+    "caroline-12": {
+      "no": "«Det den halvfulle kvinnen jeg fortalte deg om i går kveld, sa til meg da jeg prøvde å få snakke med ham og få en ukes utsettelse, og som jeg trodde bare var en unnskyldning for å slippe meg, har vist seg å være helt sant. Han var ikke bare svært syk da, han var døende.»"
+    },
+    "caroline-13": {
+      "no": "«Hvem får vi gjelden til nå?»"
+    },
+    "caroline-14": {
+      "no": "«Jeg vet ikke. Men innen den tid har vi pengene klare, og selv om vi ikke hadde det, måtte vi være svært uheldige om vi fikk en like ubarmhjertig kreditor etter ham. Vi kan sove med lett hjerte i natt, Caroline!»",
+      "some": "«Creditor» er den man skylder penger. Den neste kan umulig bli like hard."
+    },
+    "caroline-15": {
+      "no": "Ja. De kunne dempe det så mye de ville, men hjertene var lettere. Barna, som hadde flokket seg stille rundt dem for å høre det de forsto så lite av, ble lysere i ansiktet, og det var et lykkeligere hus fordi denne mannen var død! Den eneste følelsen ånden kunne vise ham som skyldtes det som hadde hendt, var glede.",
+      "more": "Scrooge ba om å få se noen som følte noe. Dette var følelsen: glede."
+    },
+    "caroline-16": {
+      "no": "«La meg få se litt ømhet ved et dødsfall,» sa Scrooge, «ellers vil det mørke rommet vi nettopp forlot, ånd, alltid stå for meg.»",
+      "some": "Nå ber han om å få se ømhet i stedet."
+    },
+    "the-quiet-house-1": {
+      "no": "Ånden førte ham gjennom flere gater som føttene hans kjente godt, og mens de gikk, så Scrooge hit og dit for å finne seg selv, men han var ikke å se noe sted. De gikk inn i huset til stakkars Bob Cratchit, hjemmet han hadde besøkt før, og fant moren og barna sittende rundt peisen."
+    },
+    "the-quiet-house-2": {
+      "no": "Stille. Svært stille. De bråkete små Cratchit-barna satt som statuer i en krok og så opp på Peter, som hadde ei bok foran seg. Moren og døtrene holdt på med søm. Men de var da så svært stille!",
+      "some": "Huset var fullt av bråk sist. Nå er selv de minste stille."
+    },
+    "the-quiet-house-3": {
+      "no": "«‘Og han tok et lite barn og stilte det midt iblant dem.’»",
+      "some": "Peter leser fra Bibelen, Markusevangeliet, der Jesus setter et barn midt blant disiplene."
+    },
+    "the-quiet-house-4": {
+      "no": "Hvor hadde Scrooge hørt de ordene? Han hadde ikke drømt dem. Gutten måtte ha lest dem høyt idet han og ånden gikk over terskelen. Hvorfor fortsatte han ikke?"
+    },
+    "the-quiet-house-5": {
+      "no": "Moren la sytøyet på bordet og førte hånda opp til ansiktet."
+    },
+    "the-quiet-house-6": {
+      "no": "«Fargen er vond for øynene mine,» sa hun.",
+      "some": "De syr sørgeklær. Fargen er svart, og hun sier at det er den som får øynene til å renne.",
+      "more": "Dickens skriver ikke at noen er død. Han lar oss forstå det av en farge og et avbrudd."
+    },
+    "the-quiet-house-7": {
+      "no": "Fargen? Å, stakkars Tiny Tim!"
+    },
+    "the-quiet-house-8": {
+      "no": "«Nå er de bedre igjen,» sa kona til Cratchit. «De blir svake av talglyset, og jeg vil ikke for alt i verden vise faren deres svake øyne når han kommer hjem. Han må være her snart.»",
+      "some": "Hun vil ikke at Bob skal se at hun har grått."
+    },
+    "the-quiet-house-9": {
+      "no": "«Han skulle heller ha vært her alt,» svarte Peter og lukket boka. «Men jeg synes han har gått litt langsommere enn han pleide de siste kveldene, mor.»",
+      "some": "Bob gikk fort da han hadde Tim på skuldrene. Nå går han langsomt."
+    },
+    "the-quiet-house-10": {
+      "no": "De ble svært stille igjen. Til slutt sa hun, med en stødig og munter stemme som bare sviktet én gang:"
+    },
+    "the-quiet-house-11": {
+      "no": "«Jeg har sett ham gå med … jeg har sett ham gå med Tiny Tim på skulderen, og riktig fort også.»"
+    },
+    "the-quiet-house-12": {
+      "no": "«Det har jeg også!» ropte Peter. «Mange ganger.»"
+    },
+    "the-quiet-house-13": {
+      "no": "«Det har jeg også!» utbrøt en annen. Det hadde de alle."
+    },
+    "the-quiet-house-14": {
+      "no": "«Men han var svært lett å bære,» fortsatte hun, opptatt av arbeidet sitt, «og faren hans var så glad i ham at det ikke var noe bry, ikke noe bry. Og der er faren deres i døra!»",
+      "more": "Alle prøver å trøste hverandre ved å late som ingenting. «It was no trouble: no trouble» er det nærmeste hun kommer å gråte."
+    },
+    "bobs-return-1": {
+      "no": "Hun skyndte seg ut for å møte ham, og inn kom lille Bob med skjerfet sitt. Han trengte det, stakkar. Teen sto klar til ham på peishylla, og alle prøvde å være den som hjalp ham mest. Så krøp de to små opp på knærne hans, og hver av dem la et lite kinn mot ansiktet hans, som om de sa: «Ikke tenk på det, far. Ikke vær lei deg!»"
+    },
+    "bobs-return-2": {
+      "no": "Bob var svært munter med dem og snakket hyggelig til hele familien. Han så på sytøyet på bordet og roste fru Cratchit og jentene for hvor flittige og raske de var. De ville bli ferdige lenge før søndag, sa han."
+    },
+    "bobs-return-3": {
+      "no": "«Søndag! Så du gikk dit i dag, Robert?» sa kona."
+    },
+    "bobs-return-4": {
+      "no": "«Ja, kjære deg,» svarte Bob. «Jeg skulle ønske du kunne ha gått. Det ville ha gjort deg godt å se hvor grønt det er der. Men du får se det ofte. Jeg lovte ham at jeg skulle gå dit om søndagene. Det lille, lille barnet mitt!» ropte Bob. «Det lille barnet mitt!»",
+      "some": "Bob har vært på kirkegården og sett hvor Tim skal ligge."
+    },
+    "bobs-return-5": {
+      "no": "Han brøt helt sammen, med ett. Han kunne ikke noe for det. Hadde han kunnet noe for det, ville han og barnet hans kanskje ha vært lenger fra hverandre enn de var.",
+      "some": "«Farther apart perhaps than they were»: Hadde Bob klart å la være å gråte, ville han vært mindre glad i gutten sin."
+    },
+    "bobs-return-6": {
+      "no": "Han gikk ut av rommet og opp trappa til rommet over, som var muntert opplyst og pyntet til jul. Det sto en stol tett ved barnet, og det var tegn til at noen hadde vært der nylig. Stakkars Bob satte seg på den, og da han hadde tenkt litt og samlet seg, kysset han det lille ansiktet. Han hadde forsonet seg med det som var hendt, og gikk ned igjen, ganske lykkelig.",
+      "some": "Barnet ligger fortsatt i rommet ovenpå. Det var vanlig å ha den døde hjemme til begravelsen."
+    },
+    "bobs-return-7": {
+      "no": "De satte seg rundt peisen og snakket, og jentene og moren arbeidet videre. Bob fortalte dem om den usedvanlige vennligheten til herr Scrooges nevø, som han nesten bare hadde sett én gang. Nevøen hadde møtt ham på gata den dagen, og da han så at han virket litt … «bare litt nedfor, vet dere,» sa Bob, hadde han spurt hva som hadde hendt og gjort ham trist. «Og da,» sa Bob, «for han er den hyggeligste herren dere kan tenke dere å snakke med, fortalte jeg ham det. ‘Det gjør meg hjertelig vondt, herr Cratchit,’ sa han, ‘og hjertelig vondt for den gode kona di.’ Hvordan han forresten kunne vite det, skjønner jeg ikke.»",
+      "some": "Nevøen er Fred. Han kjente nesten ikke Bob, men stoppet og spurte hvordan det var.",
+      "more": "Sammenlign dette med Børsen: Der lo rike menn av et dødsfall. Her trøster en mann en han knapt kjenner."
+    },
+    "bobs-return-8": {
+      "no": "«Vite hva, kjære deg?»"
+    },
+    "bobs-return-9": {
+      "no": "«At du er ei god kone, vel,» svarte Bob."
+    },
+    "bobs-return-10": {
+      "no": "«Det vet jo alle!» sa Peter."
+    },
+    "bobs-return-11": {
+      "no": "«Riktig godt sagt, gutten min!» ropte Bob. «Det håper jeg de gjør. ‘Hjertelig vondt,’ sa han, ‘for den gode kona di. Hvis jeg kan hjelpe deg på noen måte,’ sa han og ga meg kortet sitt, ‘så er det der jeg bor. Kom til meg, er du snill.’ Og det var ikke så mye for det han kanskje kunne gjøre for oss,» ropte Bob, «som for den vennlige måten hans, at det var så rent ut herlig. Det var virkelig som om han hadde kjent Tiny Tim og følte med oss.»"
+    },
+    "bobs-return-12": {
+      "no": "«Han er sikkert en god sjel!» sa fru Cratchit."
+    },
+    "bobs-return-13": {
+      "no": "«Du ville vært enda sikrere på det, kjære deg,» svarte Bob, «om du hadde sett ham og snakket med ham. Det ville ikke overraske meg det minste – merk dere hva jeg sier! – om han skaffet Peter en bedre stilling.»"
+    },
+    "bobs-return-14": {
+      "no": "«Hør på det, du, Peter,» sa fru Cratchit."
+    },
+    "bobs-return-15": {
+      "no": "«Og så,» ropte en av jentene, «får Peter seg kjæreste og sitt eget hjem.»",
+      "some": "«Keeping company» er å ha kjæreste, og «setting up for himself» er å få sitt eget hjem."
+    },
+    "bobs-return-16": {
+      "no": "«Å, gi deg!» svarte Peter og gliste."
+    },
+    "bobs-return-17": {
+      "no": "«Det kan godt skje,» sa Bob, «en vakker dag, men det er god tid til det, vennen min. Men når og hvordan vi enn skilles fra hverandre, er jeg sikker på at ingen av oss vil glemme stakkars Tiny Tim – vil vi vel? – eller denne første avskjeden som var blant oss?»"
+    },
+    "bobs-return-18": {
+      "no": "«Aldri, far!» ropte de alle."
+    },
+    "bobs-return-19": {
+      "no": "«Og jeg vet,» sa Bob, «jeg vet, kjære dere, at når vi husker hvor tålmodig og mild han var, enda han var et lite, lite barn, så skal vi ikke så lett krangle med hverandre og glemme stakkars Tiny Tim når vi gjør det.»",
+      "some": "Når vi husker hvor mild han var, skal vi la være å krangle. Det er minnet Tim etterlater seg."
+    },
+    "bobs-return-20": {
+      "no": "«Nei, aldri, far!» ropte de alle igjen."
+    },
+    "bobs-return-21": {
+      "no": "«Jeg er svært lykkelig,» sa lille Bob, «jeg er svært lykkelig!»"
+    },
+    "bobs-return-22": {
+      "no": "Fru Cratchit kysset ham, døtrene kysset ham, de to små kysset ham, og Peter og han tok hverandre i hånda. Tiny Tims ånd, ditt barnlige vesen var fra Gud!",
+      "more": "Det finnes to dødsfall i denne staven. Det ene etterlot en haug med tyvegods, det andre etterlot en familie som holder sammen."
+    },
+    "the-churchyard-1": {
+      "no": "«Ånd,» sa Scrooge, «noe sier meg at det snart er på tide at vi skilles. Jeg vet det, men jeg vet ikke hvordan. Si meg, hvem var den mannen vi så ligge død?»",
+      "some": "Scrooge spør endelig rett ut om hvem den døde var."
+    },
+    "the-churchyard-2": {
+      "no": "Ånden for den jula som skal komme, førte ham som før – men på et annet tidspunkt, syntes han, ja, det så ikke ut til å være noen orden i disse siste synene, bortsett fra at de hørte framtida til – til steder der forretningsmenn holder til, men den viste ham ikke seg selv. Ånden stoppet faktisk ikke for noe, men gikk rett fram, som mot det målet han nettopp hadde bedt om, til Scrooge tryglet den om å vente et øyeblikk."
+    },
+    "the-churchyard-3": {
+      "no": "«Dette smuget,» sa Scrooge, «som vi skynder oss gjennom nå, er der jeg arbeider, og har gjort det lenge. Jeg ser huset. La meg få se hva jeg skal bli i dagene som kommer!»"
+    },
+    "the-churchyard-4": {
+      "no": "Ånden stoppet. Hånda pekte et annet sted."
+    },
+    "the-churchyard-5": {
+      "no": "«Huset er der borte,» utbrøt Scrooge. «Hvorfor peker du bort?»"
+    },
+    "the-churchyard-6": {
+      "no": "Den ubønnhørlige fingeren forandret seg ikke.",
+      "some": "«Inexorable» betyr ubønnhørlig, umulig å stanse eller be om nåde."
+    },
+    "the-churchyard-7": {
+      "no": "Scrooge skyndte seg bort til vinduet på kontoret sitt og så inn. Det var fortsatt et kontor, men ikke hans. Møblene var ikke de samme, og skikkelsen i stolen var ikke ham selv. Ånden pekte som før.",
+      "some": "Kontoret har fått en ny eier."
+    },
+    "the-churchyard-8": {
+      "no": "Han sluttet seg til den igjen, og mens han undret seg over hvorfor han var borte, og hvor han var blitt av, fulgte han den til de kom til en jernport. Han stoppet for å se seg om før han gikk inn."
+    },
+    "the-churchyard-9": {
+      "no": "En kirkegård. Her, altså, under jorda, lå den ulykkelige mannen som han nå skulle få vite navnet på. Det var et verdig sted. Innestengt av hus, overgrodd av gress og ugress, vekster av død og ikke av liv, kvalt av for mange begravelser, fett av overmett appetitt. Et verdig sted!",
+      "some": "«A worthy place» er ironisk. Kirkegården er trang, overgrodd og full av altfor mange graver."
+    },
+    "the-churchyard-10": {
+      "no": "Ånden sto blant gravene og pekte ned på én. Han gikk skjelvende mot den. Skikkelsen var akkurat som før, men han var redd for at han så en ny mening i den alvorlige formen."
+    },
+    "the-churchyard-11": {
+      "no": "«Før jeg går nærmere den steinen du peker på,» sa Scrooge, «svar meg på ett spørsmål. Er dette skyggene av det som vil hende, eller bare skygger av det som kan hende?»",
+      "some": "Dette er hovedspørsmålet i boka: Er framtida bestemt, eller kan den forandres?"
+    },
+    "the-churchyard-12": {
+      "no": "Fortsatt pekte ånden ned på graven den sto ved."
+    },
+    "the-churchyard-13": {
+      "no": "«Veiene menneskene går, varsler om en viss slutt, som de må føre til om man holder fram på dem,» sa Scrooge. «Men hvis man forlater veiene, blir slutten en annen. Si at det er slik med det du viser meg!»",
+      "some": "Scrooge svarer selv: Går man veien videre, kommer man dit den fører. Men man kan gå en annen vei."
+    },
+    "the-churchyard-14": {
+      "no": "Ånden var like urørlig som alltid."
+    },
+    "the-churchyard-15": {
+      "no": "Scrooge krøp mot den, skjelvende, og da han fulgte fingeren, leste han på steinen på den forsømte graven sitt eget navn: EBENEZER SCROOGE.",
+      "some": "Den døde mannen er Scrooge selv.",
+      "more": "Mange lesere har skjønt det lenge. Scrooge har hatt alle ledetrådene og ikke våget å se dem. Navnet i store bokstaver er første gang han ikke kan se bort."
+    },
+    "the-churchyard-16": {
+      "no": "«Er jeg den mannen som lå på senga?» ropte han på kne."
+    },
+    "the-churchyard-17": {
+      "no": "Fingeren pekte fra graven til ham, og tilbake igjen."
+    },
+    "the-churchyard-18": {
+      "no": "«Nei, ånd! Å nei, nei!»"
+    },
+    "the-churchyard-19": {
+      "no": "Fingeren var der fortsatt."
+    },
+    "the-churchyard-20": {
+      "no": "«Ånd!» ropte han og klynget seg til kledningen. «Hør på meg! Jeg er ikke den mannen jeg var. Jeg vil ikke bli den mannen jeg måtte ha blitt uten dette samværet. Hvorfor viser du meg dette, hvis det ikke er noe håp for meg?»",
+      "some": "«Intercourse» betyr her samværet med åndene. Han spør hvorfor han får se dette hvis alt er for sent."
+    },
+    "the-churchyard-21": {
+      "no": "For første gang så det ut til at hånda skalv.",
+      "more": "Hånda har pekt uten å røre seg i hele staven. At den skjelver, er det eneste svaret han får."
+    },
+    "the-churchyard-22": {
+      "no": "«Gode ånd,» fortsatte han mens han falt ned på bakken foran den, «ditt vesen ber for meg og har medlidenhet med meg. Lov meg at jeg ennå kan forandre disse skyggene du har vist meg, ved å leve et annet liv!»"
+    },
+    "the-churchyard-23": {
+      "no": "Den vennlige hånda skalv."
+    },
+    "the-churchyard-24": {
+      "no": "«Jeg vil ære jula i mitt hjerte og prøve å holde den hele året. Jeg vil leve i fortida, nåtida og framtida. Åndene fra dem alle tre skal virke i meg. Jeg vil ikke stenge ute det de lærer meg. Å, si meg at jeg kan viske ut skriften på denne steinen!»",
+      "some": "«Sponge away» er å viske ut, som med en våt svamp på en tavle.",
+      "more": "De tre åndene får en ny mening: Han vil huske det som var, se dem som er her nå, og tenke på hva som kommer."
+    },
+    "the-churchyard-25": {
+      "no": "I sin angst grep han spøkelseshånda. Den prøvde å gjøre seg fri, men han var sterk i sin bønn og holdt den fast. Ånden var enda sterkere og støtte ham fra seg."
+    },
+    "the-churchyard-26": {
+      "no": "Da han løftet hendene i en siste bønn om å få skjebnen sin endret, så han en forandring i hetten og kledningen til skikkelsen. Den krympet, falt sammen og skrumpet inn til en sengestolpe.",
+      "some": "Den svarte skikkelsen blir til en sengestolpe."
+    }
+  }
+}

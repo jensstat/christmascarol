@@ -7,7 +7,8 @@ export const glossaryEntrySchema = z.strictObject({
   /** Norsk oversettelse */
   no: nonEmpty,
   definition: nonEmpty,
-  context: nonEmpty,
+  /** Bakgrunn, der det er noe mer å si enn hva ordet betyr. */
+  context: nonEmpty.optional(),
 });
 
 export const glossarySchema = z.record(
@@ -110,6 +111,21 @@ export const audioSchema = z.strictObject({
   starts: z.array(z.number().min(0)),
 });
 
+export const helpEntrySchema = z.strictObject({
+  /** Avsnittet på norsk */
+  no: nonEmpty,
+  /** Kort forklaring der de fleste stopper opp. Vises på «Some» og «More». */
+  some: nonEmpty.optional(),
+  /** Ironien, tida boka er skrevet i, og det som er vanskelig å få med seg. Vises bare på «More». */
+  more: nonEmpty.optional(),
+});
+
+/** Norsk hjelp til én stave, med avsnitts-id som nøkkel. */
+export const helpSchema = z.strictObject({
+  number: z.number().int().min(1).max(5),
+  paragraphs: z.record(z.string(), helpEntrySchema),
+});
+
 export const tocSchema = z
   .array(z.strictObject({ number: z.number().int().min(1).max(5), title: nonEmpty }))
   .length(5);
@@ -120,4 +136,6 @@ export type Section = z.infer<typeof sectionSchema>;
 export type Illustration = z.infer<typeof illustrationSchema>;
 export type Stave = z.infer<typeof staveSchema>;
 export type Audio = z.infer<typeof audioSchema>;
+export type HelpEntry = z.infer<typeof helpEntrySchema>;
+export type Help = z.infer<typeof helpSchema>;
 export type TocEntry = z.infer<typeof tocSchema>[number];

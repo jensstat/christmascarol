@@ -1048,5 +1048,1132 @@
     "no": "totalavholdsprinsippet",
     "definition": "The rule of the temperance movement: never drink alcohol at all.",
     "context": "A joke: Scrooge gives up spirits, meaning ghosts, not drink."
+  },
+  "undertaker": {
+    "term": "undertaker",
+    "no": "begravelsesagent",
+    "definition": "A person whose job is to arrange funerals."
+  },
+  "chief-mourner": {
+    "term": "chief mourner",
+    "no": "den som fulgte den døde nærmest til graven",
+    "definition": "The most important person grieving at a funeral, usually the closest relative.",
+    "context": "Marley had no family there, only his business partner."
+  },
+  "unhallowed": {
+    "term": "unhallowed",
+    "no": "syndig, uinnviet",
+    "definition": "Not holy.",
+    "context": "The narrator pretends that changing an old saying would be a sin."
+  },
+  "administrator": {
+    "term": "administrator",
+    "no": "bobestyrer",
+    "definition": "The person who looks after a dead person’s money and property."
+  },
+  "solemnised": {
+    "term": "solemnised",
+    "no": "høytideliggjorde",
+    "definition": "Marked an occasion with a serious ceremony.",
+    "context": "Scrooge’s ceremony was a good bargain."
+  },
+  "ramparts": {
+    "term": "ramparts",
+    "no": "festningsmurer",
+    "definition": "The broad defensive walls around a castle."
+  },
+  "wrenching": {
+    "term": "wrenching",
+    "no": "vridende",
+    "definition": "Pulling and twisting hard."
+  },
+  "gait": {
+    "term": "gait",
+    "no": "gange",
+    "definition": "The way a person walks."
+  },
+  "shrewdly": {
+    "term": "shrewdly",
+    "no": "skarpt, bitende",
+    "definition": "Here: sharply, bitingly.",
+    "context": "Today “shrewd” means clever in practical matters."
+  },
+  "wiry": {
+    "term": "wiry",
+    "no": "seig, stri",
+    "definition": "Thin, tough and stiff, like wire."
+  },
+  "entreaty": {
+    "term": "entreaty",
+    "no": "bønn, tryglende anmodning",
+    "definition": "A serious, humble request.",
+    "context": "You cannot beg rain to stop, and you cannot beg Scrooge for anything."
+  },
+  "gladsome": {
+    "term": "gladsome",
+    "no": "glad",
+    "definition": "Cheerful. An old, poetic word."
+  },
+  "implored": {
+    "term": "implored",
+    "no": "bønnfalt",
+    "definition": "Begged."
+  },
+  "trifle": {
+    "term": "trifle",
+    "no": "liten sum, bagatell",
+    "definition": "A very small amount, or something of little importance."
+  },
+  "wheezing": {
+    "term": "wheezing",
+    "no": "hvesende",
+    "definition": "Breathing noisily and with difficulty."
+  },
+  "ruddy": {
+    "term": "ruddy",
+    "no": "rødlig",
+    "definition": "Red, or reddish."
+  },
+  "palpable": {
+    "term": "palpable",
+    "no": "til å ta og føle på",
+    "definition": "So strong or thick that you can almost touch it."
+  },
+  "chink": {
+    "term": "chink",
+    "no": "sprekk",
+    "definition": "A narrow opening."
+  },
+  "dingy": {
+    "term": "dingy",
+    "no": "skitten og mørk",
+    "definition": "Dark and dirty-looking."
+  },
+  "dismal": {
+    "term": "dismal",
+    "no": "trist, dyster",
+    "definition": "Gloomy and depressing."
+  },
+  "replenish": {
+    "term": "replenish",
+    "no": "fylle på",
+    "definition": "To fill something up again."
+  },
+  "morose": {
+    "term": "morose",
+    "no": "gretten, mutt",
+    "definition": "Bad-tempered and unwilling to talk."
+  },
+  "indignantly": {
+    "term": "indignantly",
+    "no": "indignert, harmfullt",
+    "definition": "Angrily, because something seems unfair or wrong."
+  },
+  "veneration": {
+    "term": "veneration",
+    "no": "ærefrykt",
+    "definition": "Deep respect, especially for something holy."
+  },
+  "impropriety": {
+    "term": "impropriety",
+    "no": "upassende oppførsel",
+    "definition": "Behaviour that is not proper.",
+    "context": "A clerk was not supposed to applaud in front of his master."
+  },
+  "resolute": {
+    "term": "resolute",
+    "no": "bestemt, ubøyelig",
+    "definition": "Firmly decided; impossible to persuade."
+  },
+  "homage": {
+    "term": "homage",
+    "no": "hyllest",
+    "definition": "Something done to show honour or respect."
+  },
+  "portly": {
+    "term": "portly",
+    "no": "staselig, litt rund",
+    "definition": "Rather fat, in a dignified way."
+  },
+  "credentials": {
+    "term": "credentials",
+    "no": "papirer som viser hvem man er",
+    "definition": "Papers that prove who someone is."
+  },
+  "ominous": {
+    "term": "ominous",
+    "no": "illevarslende",
+    "definition": "Suggesting that something bad is going to happen."
+  },
+  "destitute": {
+    "term": "destitute",
+    "no": "dem som ingenting har",
+    "definition": "People without money, food or a home."
+  },
+  "facetious": {
+    "term": "facetious",
+    "no": "spøkefull",
+    "definition": "Joking, often at the wrong moment."
+  },
+  "proffering": {
+    "term": "proffering",
+    "no": "tilbydende",
+    "definition": "Offering."
+  },
+  "gruff": {
+    "term": "gruff",
+    "no": "grov, morsk",
+    "definition": "Rough and low in voice; unfriendly in manner."
+  },
+  "congealed": {
+    "term": "congealed",
+    "no": "størknet",
+    "definition": "Turned from liquid to solid."
+  },
+  "misanthropic": {
+    "term": "misanthropic",
+    "no": "menneskefiendtlig",
+    "definition": "Disliking people.",
+    "context": "The ice behaves like Scrooge."
+  },
+  "poulterers": {
+    "term": "poulterers",
+    "no": "vilthandlere",
+    "definition": "Shopkeepers who sold chickens, geese and game."
+  },
+  "pageant": {
+    "term": "pageant",
+    "no": "praktfullt opptog",
+    "definition": "A splendid show or procession."
+  },
+  "regale": {
+    "term": "regale",
+    "no": "underholde",
+    "definition": "To entertain or delight someone."
+  },
+  "congenial": {
+    "term": "congenial",
+    "no": "som passer en godt",
+    "definition": "Pleasant because it suits your own nature.",
+    "context": "Fog and frost are better company for Scrooge than a carol."
+  },
+  "tacitly": {
+    "term": "tacitly",
+    "no": "stilltiende",
+    "definition": "Without saying it in words."
+  },
+  "ill-used": {
+    "term": "ill-used",
+    "no": "dårlig behandlet",
+    "definition": "Treated badly."
+  },
+  "melancholy": {
+    "term": "melancholy",
+    "no": "trist, tungsindig",
+    "definition": "Sad and gloomy."
+  },
+  "beguiled": {
+    "term": "beguiled",
+    "no": "fordrev tida",
+    "definition": "Here: made the time pass pleasantly.",
+    "context": "A bank-book is a strange thing to read for fun."
+  },
+  "livid": {
+    "term": "livid",
+    "no": "blygrå",
+    "definition": "The bluish-grey colour of lead or a bruise.",
+    "context": "The word can also mean pale, or furiously angry."
+  },
+  "hearse": {
+    "term": "hearse",
+    "no": "likvogn",
+    "definition": "The carriage that takes a coffin to a funeral."
+  },
+  "splinter-bar": {
+    "term": "splinter-bar",
+    "no": "tverrstangen foran på en vogn",
+    "definition": "The crossbar at the front of a carriage, to which the horses’ harness is fastened."
+  },
+  "balustrades": {
+    "term": "balustrades",
+    "no": "rekkverk",
+    "definition": "A row of small posts with a rail on top, along a staircase."
+  },
+  "lumber-room": {
+    "term": "lumber-room",
+    "no": "bod",
+    "definition": "A room for storing old furniture and things not in use.",
+    "context": "“Lumber” meant unwanted household things."
+  },
+  "poker": {
+    "term": "poker",
+    "no": "ildraker",
+    "definition": "A metal rod for stirring a fire."
+  },
+  "butter-boats": {
+    "term": "butter-boats",
+    "no": "smørkopper",
+    "definition": "Small boat-shaped dishes for melted butter."
+  },
+  "inexplicable": {
+    "term": "inexplicable",
+    "no": "uforklarlig",
+    "definition": "Impossible to explain."
+  },
+  "clanking": {
+    "term": "clanking",
+    "no": "klirrende",
+    "definition": "The heavy sound of metal hitting metal."
+  },
+  "casks": {
+    "term": "casks",
+    "no": "fat, tønner",
+    "definition": "Barrels for wine or beer."
+  },
+  "ledgers": {
+    "term": "ledgers",
+    "no": "regnskapsbøker",
+    "definition": "Large books where a business writes down its money coming in and going out."
+  },
+  "deeds": {
+    "term": "deeds",
+    "no": "skjøter",
+    "definition": "Legal papers that show who owns a house or land."
+  },
+  "kerchief": {
+    "term": "kerchief",
+    "no": "tørkle",
+    "definition": "A piece of cloth tied around the head or neck."
+  },
+  "incredulous": {
+    "term": "incredulous",
+    "no": "vantro",
+    "definition": "Not willing or able to believe something."
+  },
+  "caustic": {
+    "term": "caustic",
+    "no": "bitende, sarkastisk",
+    "definition": "Cruelly sharp in what one says."
+  },
+  "marrow": {
+    "term": "marrow",
+    "no": "marg",
+    "definition": "The soft substance inside bones.",
+    "context": "To be frightened to the marrow is to be frightened to the very core."
+  },
+  "infernal": {
+    "term": "infernal",
+    "no": "fra helvete",
+    "definition": "Belonging to hell."
+  },
+  "goblins": {
+    "term": "goblins",
+    "no": "nisser og troll",
+    "definition": "Small, ugly and mischievous spirits."
+  },
+  "appalling": {
+    "term": "appalling",
+    "no": "grufull",
+    "definition": "Shocking and terrible."
+  },
+  "swoon": {
+    "term": "swoon",
+    "no": "besvimelse",
+    "definition": "A faint."
+  },
+  "apparition": {
+    "term": "apparition",
+    "no": "syn, gjenferd",
+    "definition": "A ghost, or something that appears suddenly and strangely."
+  },
+  "ponderous": {
+    "term": "ponderous",
+    "no": "tung",
+    "definition": "Very heavy."
+  },
+  "imploringly": {
+    "term": "imploringly",
+    "no": "bønnfallende",
+    "definition": "In a begging voice."
+  },
+  "remorse": {
+    "term": "remorse",
+    "no": "anger",
+    "definition": "Deep regret for something you have done."
+  },
+  "indicting": {
+    "term": "indicting",
+    "no": "det å anmelde eller tiltale",
+    "definition": "Formally accusing someone of a crime."
+  },
+  "nuisance": {
+    "term": "nuisance",
+    "no": "her: husbråk, forstyrrelse av ro og orden",
+    "definition": "Something that annoys or disturbs people."
+  },
+  "amends": {
+    "term": "amends",
+    "no": "oppreisning, det å gjøre godt igjen",
+    "definition": "Something done to make up for a wrong."
+  },
+  "forbearance": {
+    "term": "forbearance",
+    "no": "overbærenhet",
+    "definition": "Patience and self-control towards other people."
+  },
+  "benevolence": {
+    "term": "benevolence",
+    "no": "godhet, velvilje",
+    "definition": "Kindness and the wish to do good."
+  },
+  "unavailing": {
+    "term": "unavailing",
+    "no": "fåfengt, nytteløs",
+    "definition": "Having no effect; useless."
+  },
+  "abode": {
+    "term": "abode",
+    "no": "bolig",
+    "definition": "The place where someone lives. An old word."
+  },
+  "perspiration": {
+    "term": "perspiration",
+    "no": "svette",
+    "definition": "Sweat."
+  },
+  "procuring": {
+    "term": "procuring",
+    "no": "det å skaffe noe til veie",
+    "definition": "Getting something, usually with some effort."
+  },
+  "countenance": {
+    "term": "countenance",
+    "no": "ansikt",
+    "definition": "A person’s face or expression."
+  },
+  "shun": {
+    "term": "shun",
+    "no": "unngå, sky",
+    "definition": "To keep well away from something."
+  },
+  "beckoned": {
+    "term": "beckoned",
+    "no": "vinket til seg",
+    "definition": "Made a sign with the hand to come closer."
+  },
+  "incoherent": {
+    "term": "incoherent",
+    "no": "usammenhengende",
+    "definition": "Not clear or connected; hard to understand."
+  },
+  "lamentation": {
+    "term": "lamentation",
+    "no": "klage, gråt",
+    "definition": "Loud expression of grief."
+  },
+  "self-accusatory": {
+    "term": "self-accusatory",
+    "no": "full av selvbebreidelse",
+    "definition": "Blaming oneself."
+  },
+  "piteously": {
+    "term": "piteously",
+    "no": "hjerteskjærende",
+    "definition": "In a way that makes you feel pity."
+  },
+  "enshrouded": {
+    "term": "enshrouded",
+    "no": "innhyllet",
+    "definition": "Covered and hidden.",
+    "context": "A shroud is the cloth a dead body is wrapped in."
+  },
+  "repose": {
+    "term": "repose",
+    "no": "hvile",
+    "definition": "Rest or sleep."
+  },
+  "opaque": {
+    "term": "opaque",
+    "no": "ugjennomsiktig",
+    "definition": "Not possible to see through."
+  },
+  "ferret-eyes": {
+    "term": "ferret eyes",
+    "no": "skarpe øyne, som en ilder",
+    "definition": "Small, sharp, searching eyes.",
+    "context": "A ferret is a slim animal used for hunting rabbits in the dark."
+  },
+  "preposterous": {
+    "term": "preposterous",
+    "no": "helt urimelig",
+    "definition": "Completely unreasonable and absurd."
+  },
+  "groped": {
+    "term": "groped",
+    "no": "famlet seg fram",
+    "definition": "Felt one’s way with the hands in the dark."
+  },
+  "perplexed": {
+    "term": "perplexed",
+    "no": "forvirret, rådvill",
+    "definition": "Confused by something one cannot understand."
+  },
+  "supernatural-medium": {
+    "term": "supernatural medium",
+    "no": "overnaturlig slør",
+    "definition": "Here: something ghostly that the figure is seen through.",
+    "context": "It is as if the Spirit stands both near and far away."
+  },
+  "fluctuated": {
+    "term": "fluctuated",
+    "no": "vekslet, forandret seg",
+    "definition": "Kept changing."
+  },
+  "reverently": {
+    "term": "reverently",
+    "no": "med ærbødighet",
+    "definition": "With deep respect."
+  },
+  "wilfully": {
+    "term": "wilfully",
+    "no": "med vilje",
+    "definition": "On purpose."
+  },
+  "conducive": {
+    "term": "conducive",
+    "no": "gunstig for",
+    "definition": "Helping something to happen."
+  },
+  "supplication": {
+    "term": "supplication",
+    "no": "bønn",
+    "definition": "A humble prayer or request."
+  },
+  "fowls": {
+    "term": "fowls",
+    "no": "høns",
+    "definition": "Chickens and other farm birds."
+  },
+  "coach-houses": {
+    "term": "coach-houses",
+    "no": "vognskjul",
+    "definition": "Buildings where carriages were kept."
+  },
+  "panelling": {
+    "term": "panelling",
+    "no": "veggpanel",
+    "definition": "Wood covering the lower part of a wall."
+  },
+  "despondent": {
+    "term": "despondent",
+    "no": "motløs",
+    "definition": "Without hope or energy.",
+    "context": "Even the poplar tree seems to have given up."
+  },
+  "poplar": {
+    "term": "poplar",
+    "no": "poppel",
+    "definition": "A tall, slim tree."
+  },
+  "decanter": {
+    "term": "decanter",
+    "no": "karaffel",
+    "definition": "A glass bottle from which wine is served."
+  },
+  "chaise": {
+    "term": "chaise",
+    "no": "lett reisevogn",
+    "definition": "A light carriage for travellers."
+  },
+  "hoar-frost": {
+    "term": "hoar-frost",
+    "no": "rimfrost",
+    "definition": "White, frozen dew on grass and leaves."
+  },
+  "thoroughfares": {
+    "term": "thoroughfares",
+    "no": "ferdselsårer, gater",
+    "definition": "Busy main streets."
+  },
+  "tumult": {
+    "term": "tumult",
+    "no": "larm og ståk",
+    "definition": "Loud, confused noise from a crowd."
+  },
+  "capacious": {
+    "term": "capacious",
+    "no": "rommelig",
+    "definition": "With plenty of room."
+  },
+  "jovial": {
+    "term": "jovial",
+    "no": "gemyttlig",
+    "definition": "Cheerful and friendly."
+  },
+  "porter": {
+    "term": "porter",
+    "no": "mørkt øl",
+    "definition": "A dark, bitter beer."
+  },
+  "calves": {
+    "term": "calves",
+    "no": "legger",
+    "definition": "The back part of the legs, below the knee."
+  },
+  "curtsey": {
+    "term": "curtsey",
+    "no": "neie",
+    "definition": "A small bow made by bending the knees, done by women and girls."
+  },
+  "corkscrew": {
+    "term": "corkscrew",
+    "no": "korketrekker (en dansefigur)",
+    "definition": "Here: a figure in the dance where couples wind in and out."
+  },
+  "thread-the-needle": {
+    "term": "thread-the-needle",
+    "no": "tre nålen (en dansefigur)",
+    "definition": "Here: a figure where dancers pass under the raised arms of others."
+  },
+  "agitation": {
+    "term": "agitation",
+    "no": "sinnsbevegelse, uro",
+    "definition": "A state of strong and restless feeling."
+  },
+  "sordid": {
+    "term": "sordid",
+    "no": "smålig, uverdig",
+    "definition": "Dirty and mean; caring only for money."
+  },
+  "aspirations": {
+    "term": "aspirations",
+    "no": "drømmer, mål",
+    "definition": "Hopes of achieving something better."
+  },
+  "engrosses": {
+    "term": "engrosses",
+    "no": "opptar fullstendig",
+    "definition": "Takes up all of someone’s attention."
+  },
+  "tumultuous": {
+    "term": "tumultuous",
+    "no": "bråkete, vill",
+    "definition": "Noisy and out of control."
+  },
+  "pillaged": {
+    "term": "pillaged",
+    "no": "plyndret",
+    "definition": "Robbed by force, as in a war."
+  },
+  "brigands": {
+    "term": "brigands",
+    "no": "røvere",
+    "definition": "Robbers who live in groups in wild places."
+  },
+  "onslaught": {
+    "term": "onslaught",
+    "no": "voldsomt angrep",
+    "definition": "A fierce attack."
+  },
+  "despoil": {
+    "term": "despoil",
+    "no": "plyndre",
+    "definition": "To rob someone of everything."
+  },
+  "irresistible": {
+    "term": "irresistible",
+    "no": "som ingen kan motstå",
+    "definition": "Too strong to be stopped or refused."
+  },
+  "haggard": {
+    "term": "haggard",
+    "no": "herjet, utslitt",
+    "definition": "Looking worn out and unhappy."
+  },
+  "relentless": {
+    "term": "relentless",
+    "no": "ubarmhjertig",
+    "definition": "Never stopping or showing mercy."
+  },
+  "drowsiness": {
+    "term": "drowsiness",
+    "no": "søvnighet",
+    "definition": "The feeling of being almost asleep."
+  },
+  "prodigiously": {
+    "term": "prodigiously",
+    "no": "voldsomt",
+    "definition": "Enormously."
+  },
+  "apprehensive": {
+    "term": "apprehensive",
+    "no": "engstelig",
+    "definition": "Worried about what might happen."
+  },
+  "spectre": {
+    "term": "spectre",
+    "no": "gjenferd",
+    "definition": "A ghost."
+  },
+  "petrification": {
+    "term": "petrification",
+    "no": "noe dødt og forsteinet",
+    "definition": "Something turned to stone.",
+    "context": "A joke about how dull Scrooge’s fireplace has always been."
+  },
+  "sucking-pigs": {
+    "term": "sucking-pigs",
+    "no": "spegriser",
+    "definition": "Very young pigs, roasted whole."
+  },
+  "seething": {
+    "term": "seething",
+    "no": "kokende, bølgende",
+    "definition": "Boiling and bubbling."
+  },
+  "plentys-horn": {
+    "term": "Plenty’s horn",
+    "no": "overflødighetshornet",
+    "definition": "A horn overflowing with fruit and flowers, an ancient picture of having more than enough."
+  },
+  "mistletoe": {
+    "term": "mistletoe",
+    "no": "misteltein",
+    "definition": "A plant with white berries, hung up at Christmas.",
+    "context": "People who meet under it are supposed to kiss."
+  },
+  "demeanour": {
+    "term": "demeanour",
+    "no": "måte å være på",
+    "definition": "The way a person behaves and appears."
+  },
+  "unconstrained": {
+    "term": "unconstrained",
+    "no": "fri og naturlig",
+    "definition": "Free and natural; not held back."
+  },
+  "artifice": {
+    "term": "artifice",
+    "no": "kunstgrep",
+    "definition": "A clever trick."
+  },
+  "furrows": {
+    "term": "furrows",
+    "no": "furer",
+    "definition": "Long, narrow tracks."
+  },
+  "sooty": {
+    "term": "sooty",
+    "no": "sotete",
+    "definition": "Covered with the black dust from burning coal."
+  },
+  "pot-bellied": {
+    "term": "pot-bellied",
+    "no": "med stor mage",
+    "definition": "With a big, round belly."
+  },
+  "broad-girthed": {
+    "term": "broad-girthed",
+    "no": "bred om livet",
+    "definition": "Wide around the middle."
+  },
+  "wanton": {
+    "term": "wanton",
+    "no": "leken og flørtende",
+    "definition": "Playful and flirting.",
+    "context": "The onions wink at the girls who walk past."
+  },
+  "filberts": {
+    "term": "filberts",
+    "no": "hasselnøtter",
+    "definition": "Hazelnuts."
+  },
+  "canisters": {
+    "term": "canisters",
+    "no": "bokser",
+    "definition": "Metal boxes for tea or coffee."
+  },
+  "candied": {
+    "term": "candied",
+    "no": "kandisert",
+    "definition": "Preserved in sugar."
+  },
+  "bilious": {
+    "term": "bilious",
+    "no": "kvalm",
+    "definition": "Feeling sick after eating rich food."
+  },
+  "wicker": {
+    "term": "wicker",
+    "no": "flettet pil",
+    "definition": "Thin branches woven into baskets."
+  },
+  "steeples": {
+    "term": "steeples",
+    "no": "kirketårn",
+    "definition": "Tall, pointed church towers."
+  },
+  "incense": {
+    "term": "incense",
+    "no": "røkelse",
+    "definition": "Something burned to give a sweet smell, often in religious ceremonies."
+  },
+  "bigotry": {
+    "term": "bigotry",
+    "no": "trangsynthet, fordommer",
+    "definition": "Unreasonable hatred of people who think or believe differently."
+  },
+  "threadbare": {
+    "term": "threadbare",
+    "no": "loslitt",
+    "definition": "Worn so thin that the threads show."
+  },
+  "crutch": {
+    "term": "crutch",
+    "no": "krykke",
+    "definition": "A stick that helps a person with a bad leg to walk."
+  },
+  "credulity": {
+    "term": "credulity",
+    "no": "godtroenhet",
+    "definition": "Being too ready to believe things."
+  },
+  "ubiquitous": {
+    "term": "ubiquitous",
+    "no": "som er overalt på én gang",
+    "definition": "Seeming to be everywhere at the same time."
+  },
+  "eked-out": {
+    "term": "eked out",
+    "no": "drøyd",
+    "definition": "Made to last longer by adding something else."
+  },
+  "livid-3": {
+    "term": "livid",
+    "no": "likblek",
+    "definition": "Here: pale with shock."
+  },
+  "compounded": {
+    "term": "compounded",
+    "no": "blandet sammen",
+    "definition": "Mixed together from several things."
+  },
+  "tumblers": {
+    "term": "tumblers",
+    "no": "drikkeglass",
+    "definition": "Drinking glasses without a stem."
+  },
+  "penitence": {
+    "term": "penitence",
+    "no": "anger",
+    "definition": "Being sorry for having done wrong."
+  },
+  "rebuke": {
+    "term": "rebuke",
+    "no": "irettesettelse",
+    "definition": "A sharp telling-off."
+  },
+  "odious": {
+    "term": "odious",
+    "no": "avskyelig",
+    "definition": "Hateful and very unpleasant."
+  },
+  "stingy": {
+    "term": "stingy",
+    "no": "gjerrig",
+    "definition": "Unwilling to spend or give."
+  },
+  "milliner": {
+    "term": "milliner",
+    "no": "motehandler, hattemaker",
+    "definition": "A person who makes and sells women’s hats."
+  },
+  "scanty": {
+    "term": "scanty",
+    "no": "for liten, knapp",
+    "definition": "Too small or too little."
+  },
+  "moor": {
+    "term": "moor",
+    "no": "hei, lynghei",
+    "definition": "Open, wild land with grass and heather."
+  },
+  "sullen": {
+    "term": "sullen",
+    "no": "mutt",
+    "definition": "Bad-tempered and silent."
+  },
+  "reef": {
+    "term": "reef",
+    "no": "rev",
+    "definition": "A line of rocks just below or above the sea."
+  },
+  "helmsman": {
+    "term": "helmsman",
+    "no": "rormann",
+    "definition": "The person who steers a ship."
+  },
+  "contagious": {
+    "term": "contagious",
+    "no": "smittsom",
+    "definition": "Spreading easily from one person to another."
+  },
+  "sexton": {
+    "term": "sexton",
+    "no": "graver, kirketjener",
+    "definition": "The man who looked after a church and dug the graves."
+  },
+  "fire-irons": {
+    "term": "fire-irons",
+    "no": "ildtang og ildraker",
+    "definition": "The tools used for looking after a fire."
+  },
+  "whitechapel": {
+    "term": "Whitechapel",
+    "no": "Whitechapel (bydel i London)",
+    "definition": "A part of East London.",
+    "context": "Its needles were famous for being sharp."
+  },
+  "precepts": {
+    "term": "precepts",
+    "no": "læresetninger",
+    "definition": "Rules about how to live."
+  },
+  "scowling": {
+    "term": "scowling",
+    "no": "skulende",
+    "definition": "Looking angry, with lowered eyebrows."
+  },
+  "prostrate": {
+    "term": "prostrate",
+    "no": "liggende flatt",
+    "definition": "Lying face down on the ground."
+  },
+  "shrivelled": {
+    "term": "shrivelled",
+    "no": "skrumpet, vissen",
+    "definition": "Dried up and wrinkled."
+  },
+  "degradation": {
+    "term": "degradation",
+    "no": "fornedrelse",
+    "definition": "Being brought down to a miserable state."
+  },
+  "slander": {
+    "term": "slander",
+    "no": "baktale",
+    "definition": "To say false and harmful things about someone."
+  },
+  "factious": {
+    "term": "factious",
+    "no": "partisk, som skaper splid",
+    "definition": "Causing quarrels between political groups.",
+    "context": "The Spirit warns against using the children’s misery to win political fights."
+  },
+  "shrouded": {
+    "term": "shrouded",
+    "no": "innhyllet",
+    "definition": "Covered and hidden, as in a burial cloth."
+  },
+  "stately": {
+    "term": "stately",
+    "no": "verdig, majestetisk",
+    "definition": "Dignified and impressive."
+  },
+  "dusky": {
+    "term": "dusky",
+    "no": "mørk",
+    "definition": "Dark and shadowy."
+  },
+  "pendulous": {
+    "term": "pendulous",
+    "no": "hengende",
+    "definition": "Hanging down loosely."
+  },
+  "disinterested": {
+    "term": "disinterested",
+    "no": "uegennyttig",
+    "definition": "Not acting for one’s own gain.",
+    "context": "The speaker is joking: he will only come if lunch is served."
+  },
+  "reeked": {
+    "term": "reeked",
+    "no": "stinket",
+    "definition": "Smelled strongly and badly."
+  },
+  "cesspools": {
+    "term": "cesspools",
+    "no": "kloakk-kummer",
+    "definition": "Pits for dirty water and sewage."
+  },
+  "slipshod": {
+    "term": "slipshod",
+    "no": "sjusket, i utgåtte sko",
+    "definition": "Untidy; wearing loose, worn-out shoes."
+  },
+  "infamous": {
+    "term": "infamous",
+    "no": "beryktet",
+    "definition": "Known for something bad."
+  },
+  "refuse": {
+    "term": "refuse",
+    "no": "avfall",
+    "definition": "Rubbish."
+  },
+  "frousy": {
+    "term": "frousy",
+    "no": "skitten og illeluktende",
+    "definition": "Dirty, untidy and stuffy."
+  },
+  "tatters": {
+    "term": "tatters",
+    "no": "filler",
+    "definition": "Torn pieces of cloth."
+  },
+  "rags": {
+    "term": "rags",
+    "no": "filler",
+    "definition": "Old, torn cloth."
+  },
+  "brooch": {
+    "term": "brooch",
+    "no": "brosje",
+    "definition": "A piece of jewellery pinned to clothes."
+  },
+  "bereft": {
+    "term": "bereft",
+    "no": "berøvet, alene igjen",
+    "definition": "Robbed or left without something or someone."
+  },
+  "unwept": {
+    "term": "unwept",
+    "no": "ubegrått",
+    "definition": "With nobody crying for one."
+  },
+  "plundered": {
+    "term": "plundered",
+    "no": "plyndret",
+    "definition": "Robbed."
+  },
+  "dominion": {
+    "term": "dominion",
+    "no": "herredømme",
+    "definition": "Power and control."
+  },
+  "revered": {
+    "term": "revered",
+    "no": "æret",
+    "definition": "Loved and deeply respected."
+  },
+  "gnawing": {
+    "term": "gnawing",
+    "no": "gnagende",
+    "definition": "Chewing on something hard, again and again."
+  },
+  "merciless": {
+    "term": "merciless",
+    "no": "nådeløs",
+    "definition": "Showing no pity."
+  },
+  "overrun": {
+    "term": "overrun",
+    "no": "overgrodd",
+    "definition": "Completely covered."
+  },
+  "foreshadow": {
+    "term": "foreshadow",
+    "no": "varsle",
+    "definition": "To be a sign of something that will come."
+  },
+  "intercedes": {
+    "term": "intercedes",
+    "no": "går i forbønn",
+    "definition": "Pleads on behalf of someone else."
+  },
+  "dwindled": {
+    "term": "dwindled",
+    "no": "skrumpet inn",
+    "definition": "Became smaller and smaller."
+  },
+  "beseech": {
+    "term": "beseech",
+    "no": "be innstendig",
+    "definition": "To beg."
+  },
+  "dispelled": {
+    "term": "dispelled",
+    "no": "jaget bort",
+    "definition": "Made to go away."
+  },
+  "extravagance": {
+    "term": "extravagance",
+    "no": "her: overstrømmende påfunn",
+    "definition": "Here: something wild and exaggerated."
+  },
+  "frisked": {
+    "term": "frisked",
+    "no": "danset og hoppet",
+    "definition": "Jumped about playfully."
+  },
+  "illustrious": {
+    "term": "illustrious",
+    "no": "strålende, berømt",
+    "definition": "Splendid and famous."
+  },
+  "peals": {
+    "term": "peals",
+    "no": "klokkeklang",
+    "definition": "The loud ringing of bells."
+  },
+  "poulterers-5": {
+    "term": "poulterer’s",
+    "no": "vilthandlerens",
+    "definition": "The shop that sold chickens, geese and turkeys."
+  },
+  "recompensed": {
+    "term": "recompensed",
+    "no": "belønnet, betalte",
+    "definition": "Paid or rewarded."
+  },
+  "chuckle": {
+    "term": "chuckle",
+    "no": "liten latter",
+    "definition": "A quiet, contented laugh."
+  },
+  "pang": {
+    "term": "pang",
+    "no": "stikk",
+    "definition": "A sudden, sharp feeling of pain."
+  },
+  "sidled": {
+    "term": "sidled",
+    "no": "smøg seg",
+    "definition": "Moved sideways, carefully and shyly."
+  },
+  "jiffy": {
+    "term": "jiffy",
+    "no": "øyeblikk",
+    "definition": "A very short time."
+  },
+  "feign": {
+    "term": "feign",
+    "no": "late som",
+    "definition": "To pretend."
+  },
+  "endeavour": {
+    "term": "endeavour",
+    "no": "prøve, anstrenge seg",
+    "definition": "To try hard."
+  },
+  "malady": {
+    "term": "malady",
+    "no": "sykdom",
+    "definition": "An illness."
+  },
+  "waistcoat": {
+    "term": "waistcoat",
+    "no": "vest",
+    "definition": "A sleeveless garment worn under a jacket."
   }
 }
