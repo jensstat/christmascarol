@@ -45,10 +45,11 @@
   text-underline-offset: 3px;
 }
 
-/* Menyen er høyere enn små skjermer. */
+/* Menyen er høyere enn små skjermer. Den slutter over avspilleren, og teksten bak ruller ikke med. */
 .popover.settings {
   overflow-y: auto;
-  max-height: calc(100dvh - var(--header-h) - 24px);
+  overscroll-behavior: contain;
+  max-height: calc(100dvh - var(--header-h) - var(--player-h) - 12px);
 }
 
 .settings .room-volume {
