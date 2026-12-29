@@ -96,15 +96,6 @@ export function SettingsMenu() {
                 { value: 'dark', label: 'Dark' },
               ]}
             />
-            <SegmentedControl<'all' | 'reveal'>
-              label="The text appears"
-              value={reveal ? 'reveal' : 'all'}
-              onChange={(v) => setReveal(v === 'reveal')}
-              options={[
-                { value: 'all', label: 'All at once' },
-                { value: 'reveal', label: 'As you read' },
-              ]}
-            />
             <Switch
               label="Word help"
               note="Meanings and Norwegian translations for underlined words"
@@ -115,7 +106,7 @@ export function SettingsMenu() {
               <>
                 <Switch
                   label="Norwegian translation"
-                  note="Tap a paragraph to see it in Norwegian"
+                  note="A button beside each paragraph"
                   on={norwegian}
                   onChange={setNorwegian}
                 />
@@ -130,33 +121,46 @@ export function SettingsMenu() {
                   ]}
                 />
                 {explain !== 'none' && (
-                  <p className="seg-note">Tap a paragraph marked * to see the explanation.</p>
+                  <p className="seg-note">Tap * beside a paragraph to see the explanation.</p>
                 )}
               </>
             )}
-            <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
-            {audio && (
-              <>
-                <Switch
-                  label="Fireside"
-                  note="The sound of a fire while you read"
-                  on={fire}
-                  onChange={setFire}
-                />
-                {fire && <RoomVolume label="Fireside volume" />}
-                <SegmentedControl<'book' | 'stave' | 'time'>
-                  label="The audiobook stops after"
-                  value={sleep === null ? 'book' : sleep === 'stave' ? 'stave' : 'time'}
-                  onChange={(v) => setSleep(sleepFrom(v))}
-                  options={[
-                    { value: 'book', label: 'The book' },
-                    { value: 'stave', label: 'This stave' },
-                    { value: 'time', label: '30 minutes' },
-                  ]}
-                />
-              </>
-            )}
-            {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
+            {/* Det man sjelden endrer, ligger sammenslått, så menyen er kort. */}
+            <details className="more">
+              <summary>More settings</summary>
+              <SegmentedControl<'all' | 'reveal'>
+                label="The text appears"
+                value={reveal ? 'reveal' : 'all'}
+                onChange={(v) => setReveal(v === 'reveal')}
+                options={[
+                  { value: 'all', label: 'All at once' },
+                  { value: 'reveal', label: 'As you read' },
+                ]}
+              />
+              <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
+              {audio && (
+                <>
+                  <Switch
+                    label="Fireside"
+                    note="The sound of a fire while you read"
+                    on={fire}
+                    onChange={setFire}
+                  />
+                  {fire && <RoomVolume label="Fireside volume" />}
+                  <SegmentedControl<'book' | 'stave' | 'time'>
+                    label="The audiobook stops after"
+                    value={sleep === null ? 'book' : sleep === 'stave' ? 'stave' : 'time'}
+                    onChange={(v) => setSleep(sleepFrom(v))}
+                    options={[
+                      { value: 'book', label: 'The book' },
+                      { value: 'stave', label: 'This stave' },
+                      { value: 'time', label: '30 minutes' },
+                    ]}
+                  />
+                </>
+              )}
+              {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
+            </details>
           </div>
         </FloatingFocusManager>
       )}

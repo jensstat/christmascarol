@@ -12,6 +12,7 @@ import {
   useRole,
 } from '@floating-ui/react';
 import { useId, useState } from 'react';
+import { useHoldAudio } from '../audio/holdAudio';
 import { glossary } from '../../content/glossary';
 import './glossary.css';
 
@@ -22,6 +23,7 @@ export function GlossaryTerm({ termKey, text }: { termKey: string; text: string 
   const entry = glossary[termKey];
   const [open, setOpen] = useState(false);
   const headingId = useId();
+  useHoldAudio(open);
   const { refs, floatingStyles, context } = useFloating({
     open,
     onOpenChange: setOpen,

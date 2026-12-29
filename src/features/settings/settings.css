@@ -69,3 +69,14 @@
   font-size: 13px;
   color: var(--mute);
 }
+
+.settings .more {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.settings .more summary {
+  min-height: var(--tap);
+  align-content: center;
+  cursor: pointer;
+}

@@ -12,6 +12,8 @@ import {
   useRole,
 } from '@floating-ui/react';
 import { useId } from 'react';
+import { useHoldAudio } from '../audio/holdAudio';
+import './help.css';
 
 /** Avstand til kantene, med plass til toppen og til spilleren nederst. */
 const PADDING = { top: 72, left: 12, right: 12, bottom: 80 };
@@ -19,14 +21,16 @@ const PADDING = { top: 72, left: 12, right: 12, bottom: 80 };
 interface Props {
   /** Avsnittet hjelpen gjelder. */
   anchor: Element;
-  translation: string | undefined;
-  explanations: string[];
+  title: string;
+  /** Teksten, på norsk. */
+  text: string[];
   onClose: () => void;
 }
 
-/** Norsk oversettelse og forklaring i et eget kort under avsnittet, så det ikke forveksles med boka. */
-export function HelpPopup({ anchor, translation, explanations, onClose }: Props) {
-  const id = useId();
+/** Oversettelsen eller forklaringen i et eget kort under avsnittet, så den ikke forveksles med boka. */
+export function HelpPopup({ anchor, title, text, onClose }: Props) {
+  const headingId = useId();
+  useHoldAudio(true);
   const { refs, floatingStyles, context } = useFloating({
     open: true,
     onOpenChange: (open) => !open && onClose(),
@@ -49,29 +53,19 @@ export function HelpPopup({ anchor, translation, explanations, onClose }: Props)
           ref={setFloating}
           style={floatingStyles}
           className="popover help"
-          aria-label="Help with this paragraph"
+          aria-labelledby={headingId}
           {...getFloatingProps()}
         >
           <button type="button" className="x" aria-label="Close" onClick={onClose}>
             ×
           </button>
           <div className="help-body">
-            {translation && (
-              <section aria-labelledby={`${id}-no`}>
-                <h2 id={`${id}-no`}>Norwegian translation</h2>
-                <p lang="nb">{translation}</p>
-              </section>
-            )}
-            {explanations.length > 0 && (
-              <section aria-labelledby={`${id}-why`}>
-                <h2 id={`${id}-why`}>Explanation</h2>
-                {explanations.map((e) => (
-                  <p key={e} lang="nb">
-                    {e}
-                  </p>
-                ))}
-              </section>
-            )}
+            <h2 id={headingId}>{title}</h2>
+            {text.map((t) => (
+              <p key={t} lang="nb">
+                {t}
+              </p>
+            ))}
           </div>
         </div>
       </FloatingFocusManager>

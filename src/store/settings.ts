@@ -19,7 +19,7 @@ interface SettingsState {
   /** Om ordlisteordene er understreket og kan trykkes på. */
   wordHelp: boolean;
   explain: Explain;
-  /** Om man får oversettelsen når man trykker på et avsnitt. */
+  /** Om avsnittene har en knapp for norsk oversettelse. */
   norwegian: boolean;
   /** Teksten kommer fram etter hvert som man leser, i stedet for å ligge der fra starten. */
   reveal: boolean;
