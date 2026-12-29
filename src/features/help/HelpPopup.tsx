@@ -6,6 +6,7 @@ import {
   limitShift,
   offset,
   shift,
+  size,
   useDismiss,
   useFloating,
   useInteractions,
@@ -16,7 +17,7 @@ import { useHoldAudio } from '../audio/holdAudio';
 import './help.css';
 
 /** Avstand til kantene, med plass til toppen og til spilleren nederst. */
-const PADDING = { top: 72, left: 12, right: 12, bottom: 80 };
+const PADDING = { top: 72, left: 0, right: 0, bottom: 80 };
 
 interface Props {
   /** Avsnittet hjelpen gjelder. */
@@ -38,6 +39,12 @@ export function HelpPopup({ anchor, title, text, onClose }: Props) {
     placement: 'bottom-start',
     middleware: [
       offset(6),
+      // Like bredt som avsnittet. Må stå før flip og shift, for bredden avgjør høyden.
+      size({
+        apply: ({ rects, elements }) => {
+          elements.floating.style.width = `${rects.reference.width}px`;
+        },
+      }),
       flip({ padding: PADDING, fallbackStrategy: 'initialPlacement' }),
       // Er avsnittet høyere enn skjermen, legger kortet seg nederst i det man ser.
       shift({ padding: PADDING, crossAxis: true, limiter: limitShift() }),
