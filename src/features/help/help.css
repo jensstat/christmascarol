@@ -1,62 +1,90 @@
-/* Hjelpen hører til avsnittet over, og skal være lett å hoppe over for den som bare vil lese. */
-.help {
-  margin: -0.7em 0 1.5em -10px;
-  padding: 0 8px 0 10px;
-  border-radius: 6px;
-  color: var(--mute);
-  transition: background 0.25s;
-}
-
-.help p {
-  margin: 0;
-  padding: 0.3em 0;
-}
-
-.help-no {
-  font-size: 0.92em;
-  line-height: 1.65;
-}
-
-.help p.help-why {
-  max-width: 62ch;
-  padding-left: 1.8em;
-  font-size: max(15px, 0.82em);
-  line-height: 1.55;
-}
-
-.help.on {
-  background: var(--hl);
-  color: inherit;
-}
-
 .para.tappable {
   cursor: pointer;
 }
 
-.help-toggle:not(:focus-visible) {
+.para.helped {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+}
+
+/*
+ * Stjernen etter siste ord viser at avsnittet har en forklaring, som en fotnote i en bok.
+ * Den er tegnet med CSS, så den ikke blir med når man kopierer teksten, og tar ikke plass på linja.
+ */
+.help-mark {
   position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--acc);
+  font: 600 1.2em/1 var(--font-serif);
+  cursor: pointer;
+}
+
+.help-mark::before {
+  content: '*';
+}
+
+.help-mark::after {
+  content: '';
+  position: absolute;
+  /* Mot venstre, så trykkflaten ikke gjør siden bredere enn skjermen. */
+  inset: calc((100% - var(--tap)) / 2) -4px;
+  left: calc(100% + 4px - var(--tap));
+}
+
+/* Uten forklaring trykker man på selve avsnittet. Knappen er da bare for tastatur og skjermlesere. */
+.help-mark.quiet:not(:focus-visible) {
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
 }
 
-.help-toggle:focus-visible {
-  min-height: var(--tap);
-  padding: 0 12px;
-  border: 1px solid var(--mute);
-  border-radius: 6px;
-  background: none;
-  color: inherit;
-  font: 15px var(--font-serif);
+.popover.help {
+  width: min(480px, calc(100vw - 24px));
+  padding: 0;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-@media (max-width: 900px) {
-  .help {
-    margin-left: -8px;
-  }
+/* Teksten i boka skal synes ved siden av, også når oversettelsen er lang. */
+.help-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 48dvh;
+  padding: 14px 16px;
+}
 
-  .help p.help-why {
-    padding-left: 1em;
-  }
+.help section + section {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.help h2 {
+  margin: 0 0 4px;
+  padding-right: 30px;
+  color: var(--acc);
+  font: 600 15px var(--font-serif);
+}
+
+.help p {
+  margin: 0;
+}
+
+.help p + p {
+  margin-top: 8px;
+}
+
+.help .x {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--mute);
+  font-size: 22px;
 }

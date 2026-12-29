@@ -27,7 +27,7 @@ export function StavePage() {
   const reveal = useSettings((s) => s.reveal);
   const help = useHelp(
     n,
-    useSettings((s) => s.explain !== 'none' || s.norwegian !== 'off'),
+    useSettings((s) => s.explain !== 'none' || s.norwegian),
   );
   const candle = useSettings((s) => s.candle);
   const { hash } = useLocation();

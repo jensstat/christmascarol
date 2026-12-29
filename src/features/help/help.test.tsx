@@ -1,50 +1,58 @@
-import { act, fireEvent, screen } from '@testing-library/react';
-import { getStave, toc } from '../../content';
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { toc } from '../../content';
 import { loadHelp } from '../../content/help';
 import { useSettings } from '../../store/settings';
 import { renderApp } from '../../test/render';
 
 await loadHelp(1);
-afterEach(() => act(() => useSettings.setState({ explain: 'none', norwegian: 'off' })));
+afterEach(() => act(() => useSettings.setState({ explain: 'none', norwegian: false })));
 
 const NO = /^Marley var død, for å begynne med det/;
 const SOME = /^«Good upon ’Change»/;
 const MORE = /^Den som sørget mest over Marley/;
+const first = () => document.getElementById('marley-was-dead-1')!;
 
 it('viser bare boka når hjelpen er av', () => {
   renderApp('/stave/1');
-  for (const t of [NO, SOME, MORE]) expect(screen.queryByText(t)).not.toBeInTheDocument();
+  fireEvent.click(first());
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(document.querySelector('.help-mark')).toBeNull();
 });
 
-it('viser mer forklaring for hvert nivå', async () => {
+it('merker avsnitt med forklaring, og viser den i en popup', async () => {
+  act(() => useSettings.setState({ explain: 'some' }));
   const { user } = renderApp('/stave/1');
-  await user.click(screen.getByRole('button', { name: 'Reading settings' }));
-  await user.click(screen.getByRole('button', { name: 'Some' }));
-  expect(await screen.findByText(SOME)).toBeInTheDocument();
+  const [mark] = await screen.findAllByRole('button', { name: 'Explanation' });
+  expect(screen.queryByText(SOME)).not.toBeInTheDocument();
+  await user.click(mark!);
+  expect(within(screen.getByRole('region', { name: 'Explanation' })).getByText(SOME)).toBeInTheDocument();
   expect(screen.queryByText(MORE)).not.toBeInTheDocument();
-  await user.click(screen.getByRole('button', { name: 'More' }));
-  expect(screen.getByText(MORE)).toBeInTheDocument();
   expect(screen.queryByText(NO)).not.toBeInTheDocument();
+  await user.keyboard('{Escape}');
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
-it('oversetter avsnittet man trykker på, og skjuler det igjen', async () => {
-  act(() => useSettings.setState({ norwegian: 'tap' }));
-  const { user } = renderApp('/stave/1');
-  const [button] = await screen.findAllByRole('button', { name: 'Norwegian translation' });
-  const p = document.getElementById('marley-was-dead-1')!;
-  fireEvent.click(p);
-  expect(screen.getByText(NO)).toHaveAttribute('class', 'help-no');
-  expect(button).toHaveAttribute('aria-expanded', 'true');
-  await user.click(button!);
-  expect(screen.queryByText(NO)).not.toBeInTheDocument();
-});
-
-it('har hele staven på norsk når man vil ha det', async () => {
-  act(() => useSettings.setState({ norwegian: 'always' }));
+it('skiller oversettelsen fra forklaringen', async () => {
+  act(() => useSettings.setState({ explain: 'more', norwegian: true }));
   renderApp('/stave/1');
-  expect(await screen.findByText(NO)).toBeInTheDocument();
-  const count = getStave(1)!.sections.reduce((n, s) => n + s.paragraphs.length, 0);
-  expect(document.querySelectorAll('.help-no')).toHaveLength(count);
+  await screen.findAllByRole('button', { name: 'Explanation' });
+  fireEvent.click(first());
+  const no = within(await screen.findByRole('region', { name: 'Norwegian translation' }));
+  const why = within(screen.getByRole('region', { name: 'Explanation' }));
+  expect(no.getByText(NO)).toBeInTheDocument();
+  expect(why.getByText(SOME)).toBeInTheDocument();
+  expect(why.getByText(MORE)).toBeInTheDocument();
+  fireEvent.click(first());
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+it('beholder valget fra da oversettelsen hadde tre nivåer', async () => {
+  localStorage.setItem('carol-settings', JSON.stringify({ state: { norwegian: 'always' }, version: 1 }));
+  await act(() => useSettings.persist.rehydrate());
+  expect(useSettings.getState().norwegian).toBe(true);
+  localStorage.setItem('carol-settings', JSON.stringify({ state: { norwegian: 'off' }, version: 1 }));
+  await act(() => useSettings.persist.rehydrate());
+  expect(useSettings.getState().norwegian).toBe(false);
 });
 
 it('finnes i alle stavene', async () => {

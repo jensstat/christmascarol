@@ -16,14 +16,7 @@ import { Switch } from '../../components/Switch';
 import { getAudio } from '../../content';
 import { hasHelp } from '../../content/help';
 import { useSystemDark } from '../../lib/useSystemDark';
-import {
-  resolveTheme,
-  useSettings,
-  type Explain,
-  type FontSize,
-  type Norwegian,
-  type Theme,
-} from '../../store/settings';
+import { resolveTheme, useSettings, type Explain, type FontSize, type Theme } from '../../store/settings';
 import { usePlayer, type Sleep } from '../../store/player';
 import { RoomVolume } from '../fire/RoomVolume';
 import { useFire } from '../fire/useFireSound';
@@ -120,6 +113,12 @@ export function SettingsMenu() {
             />
             {hasHelp(stave) && (
               <>
+                <Switch
+                  label="Norwegian translation"
+                  note="Tap a paragraph to see it in Norwegian"
+                  on={norwegian}
+                  onChange={setNorwegian}
+                />
                 <SegmentedControl<Explain>
                   label="Explanations in Norwegian"
                   value={explain}
@@ -130,17 +129,9 @@ export function SettingsMenu() {
                     { value: 'more', label: 'More' },
                   ]}
                 />
-                <SegmentedControl<Norwegian>
-                  label="Norwegian translation"
-                  value={norwegian}
-                  onChange={setNorwegian}
-                  options={[
-                    { value: 'off', label: 'Off' },
-                    { value: 'tap', label: 'On tap' },
-                    { value: 'always', label: 'Always' },
-                  ]}
-                />
-                {norwegian === 'tap' && <p className="seg-note">Tap a paragraph to see it in Norwegian.</p>}
+                {explain !== 'none' && (
+                  <p className="seg-note">Tap a paragraph marked * to see the explanation.</p>
+                )}
               </>
             )}
             <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
