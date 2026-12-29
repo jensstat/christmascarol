@@ -249,49 +249,72 @@
   font-weight: 400;
 }
 
-.lfh {
-  position: absolute;
-  left: -48px;
-  top: 2px;
-  width: var(--tap);
-  height: var(--tap);
+/* Knappene for et avsnitt: lytt eller pause, forklaring og oversettelse. */
+.tools {
+  float: right;
+  display: flex;
+  margin: 0 0 0 6px;
+  line-height: 1;
+}
+
+.tools button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: none;
   color: var(--mute);
-  opacity: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.para:hover .lfh,
-.lfh:focus-visible,
+.tools .explanation {
+  color: var(--acc);
+}
+
+.tools button[aria-expanded='true'] {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+
+.para.on {
+  cursor: pointer;
+}
+
 .para.on .lfh {
-  opacity: 1;
+  color: inherit;
 }
 
-/* Med mus: i margen til høyre for teksten, synlig ved hover. */
-@media (hover: hover) and (max-width: 1320px) {
-  .lfh {
-    left: auto;
-    right: -46px;
-  }
-}
-
-/* Berøringsskjerm: ingen hover, så knappen må synes – men dempet og uten å ta en hel linje. */
-@media (hover: none) {
-  .lfh {
-    position: static;
-    float: right;
-    opacity: 0.55;
-    width: 36px;
-    height: 36px;
-    margin: 0 0 0 6px;
+@media (hover: hover) {
+  .tools button:hover {
+    color: inherit;
   }
 
+  .tools button[aria-expanded='true']:hover {
+    color: var(--on-acc);
+  }
+
+  .lfh {
+    opacity: 0;
+  }
+
+  .para:hover .lfh,
+  .lfh:focus-visible,
   .para.on .lfh {
     opacity: 1;
+  }
+}
+
+/* Bred skjerm: i venstremargen, der de ikke tar plass fra teksten. */
+@media (min-width: 1321px) {
+  .tools {
+    float: none;
+    position: absolute;
+    right: calc(100% + 2px);
+    top: 2px;
+    margin: 0;
   }
 }
 
@@ -311,14 +334,6 @@
 
   .para {
     margin-left: -8px;
-  }
-}
-
-/* Smalt vindu med mus: ingen marg å legge knappen i. */
-@media (hover: hover) and (max-width: 900px) {
-  .lfh {
-    right: 0;
-    background: var(--paper);
   }
 }
 
@@ -448,10 +463,11 @@
   line-height: 0;
 }
 
-@media (hover: hover) and (min-width: 1321px) {
-  /* «Listen from here» står til venstre på så brede skjermer; merket står utenfor den. */
+@media (min-width: 1321px) {
+  /* Knappene (.tools) står til venstre på så brede skjermer, så merket står til høyre. */
   .bm {
-    left: -66px;
+    left: auto;
+    right: -22px;
   }
 }
 

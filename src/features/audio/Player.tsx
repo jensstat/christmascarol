@@ -9,6 +9,7 @@ import { formatTime, positionAt, timeAt } from './audiobook';
 import { speechSupported } from './speech';
 import { useAudiobook } from './useAudiobook';
 import { useListening } from './useListening';
+import { useSpaceKey } from './useSpaceKey';
 import { useSpeech } from './useSpeech';
 import './player.css';
 
@@ -28,6 +29,7 @@ export function Player({ staveLabel, paragraphs, audio, onEnd = nothing }: Props
   useAudiobook(audio, ids, onEnd);
   useListening(audio, staveLabel);
   useSpeech(paragraphs, !audio);
+  useSpaceKey();
   const { index, playing, fraction, seek, sleep, sleepLeft, play, pause, goTo } = usePlayer();
   const rate = useSettings((s) => s.rate);
   const cycleRate = useSettings((s) => s.cycleRate);

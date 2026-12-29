@@ -16,14 +16,7 @@ import { Switch } from '../../components/Switch';
 import { getAudio } from '../../content';
 import { hasHelp } from '../../content/help';
 import { useSystemDark } from '../../lib/useSystemDark';
-import {
-  resolveTheme,
-  useSettings,
-  type Explain,
-  type FontSize,
-  type Norwegian,
-  type Theme,
-} from '../../store/settings';
+import { resolveTheme, useSettings, type Explain, type FontSize, type Theme } from '../../store/settings';
 import { usePlayer, type Sleep } from '../../store/player';
 import { RoomVolume } from '../fire/RoomVolume';
 import { useFire } from '../fire/useFireSound';
@@ -103,15 +96,6 @@ export function SettingsMenu() {
                 { value: 'dark', label: 'Dark' },
               ]}
             />
-            <SegmentedControl<'all' | 'reveal'>
-              label="The text appears"
-              value={reveal ? 'reveal' : 'all'}
-              onChange={(v) => setReveal(v === 'reveal')}
-              options={[
-                { value: 'all', label: 'All at once' },
-                { value: 'reveal', label: 'As you read' },
-              ]}
-            />
             <Switch
               label="Word help"
               note="Meanings and Norwegian translations for underlined words"
@@ -120,6 +104,12 @@ export function SettingsMenu() {
             />
             {hasHelp(stave) && (
               <>
+                <Switch
+                  label="Norwegian translation"
+                  note="A button beside each paragraph"
+                  on={norwegian}
+                  onChange={setNorwegian}
+                />
                 <SegmentedControl<Explain>
                   label="Explanations in Norwegian"
                   value={explain}
@@ -130,42 +120,47 @@ export function SettingsMenu() {
                     { value: 'more', label: 'More' },
                   ]}
                 />
-                <SegmentedControl<Norwegian>
-                  label="Norwegian translation"
-                  value={norwegian}
-                  onChange={setNorwegian}
-                  options={[
-                    { value: 'off', label: 'Off' },
-                    { value: 'tap', label: 'On tap' },
-                    { value: 'always', label: 'Always' },
-                  ]}
-                />
-                {norwegian === 'tap' && <p className="seg-note">Tap a paragraph to see it in Norwegian.</p>}
+                {explain !== 'none' && (
+                  <p className="seg-note">Tap * beside a paragraph to see the explanation.</p>
+                )}
               </>
             )}
-            <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
-            {audio && (
-              <>
-                <Switch
-                  label="Fireside"
-                  note="The sound of a fire while you read"
-                  on={fire}
-                  onChange={setFire}
-                />
-                {fire && <RoomVolume label="Fireside volume" />}
-                <SegmentedControl<'book' | 'stave' | 'time'>
-                  label="The audiobook stops after"
-                  value={sleep === null ? 'book' : sleep === 'stave' ? 'stave' : 'time'}
-                  onChange={(v) => setSleep(sleepFrom(v))}
-                  options={[
-                    { value: 'book', label: 'The book' },
-                    { value: 'stave', label: 'This stave' },
-                    { value: 'time', label: '30 minutes' },
-                  ]}
-                />
-              </>
-            )}
-            {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
+            {/* Det man sjelden endrer, ligger sammenslått, så menyen er kort. */}
+            <details className="more">
+              <summary>More settings</summary>
+              <SegmentedControl<'all' | 'reveal'>
+                label="The text appears"
+                value={reveal ? 'reveal' : 'all'}
+                onChange={(v) => setReveal(v === 'reveal')}
+                options={[
+                  { value: 'all', label: 'All at once' },
+                  { value: 'reveal', label: 'As you read' },
+                ]}
+              />
+              <Switch label="Candle" note="Burns down as you read" on={candle} onChange={setCandle} />
+              {audio && (
+                <>
+                  <Switch
+                    label="Fireside"
+                    note="The sound of a fire while you read"
+                    on={fire}
+                    onChange={setFire}
+                  />
+                  {fire && <RoomVolume label="Fireside volume" />}
+                  <SegmentedControl<'book' | 'stave' | 'time'>
+                    label="The audiobook stops after"
+                    value={sleep === null ? 'book' : sleep === 'stave' ? 'stave' : 'time'}
+                    onChange={(v) => setSleep(sleepFrom(v))}
+                    options={[
+                      { value: 'book', label: 'The book' },
+                      { value: 'stave', label: 'This stave' },
+                      { value: 'time', label: '30 minutes' },
+                    ]}
+                  />
+                </>
+              )}
+              {audio && <OfflineAudio key={stave} audio={audio} label={`Stave ${ROMAN[stave - 1]}`} />}
+            </details>
           </div>
         </FloatingFocusManager>
       )}

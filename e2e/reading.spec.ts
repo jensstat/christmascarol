@@ -64,7 +64,7 @@ test.describe('lesing', () => {
   test('spiller av og markerer avsnittet', async ({ page }) => {
     await page.goto('/stave/1');
     await page.getByRole('button', { name: 'Play', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible();
     await expect(page.locator('#marley-was-dead-1')).toHaveAttribute('aria-current', 'true');
   });
 
